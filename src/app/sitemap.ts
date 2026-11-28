@@ -38,5 +38,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       images: [absoluteUrl("/images/skin_dermatology/skin-hero.jpg")],
     },
+    ...[
+      { path: "/treatments/hair", image: "/images/treatments_hub/hair-scalp.jpg" },
+      { path: "/treatments/laser", image: "/images/treatments_hub/laser-energy.jpg" },
+      { path: "/treatments/skin-rejuvenation", image: "/images/treatments_hub/skin-rejuvenation.jpg" },
+      { path: "/treatments/body-contouring", image: "/images/treatments_hub/body-contouring.png" },
+    ].map((p) => ({
+      url: absoluteUrl(p.path),
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      images: [absoluteUrl(p.image)],
+    })),
   ];
 }

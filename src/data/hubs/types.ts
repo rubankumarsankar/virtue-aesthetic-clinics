@@ -1,0 +1,62 @@
+export type Img = { src: string; alt: string };
+
+export type HubService = {
+  group: string;
+  title: string;
+  text: string;
+  /** Clinic fact still to confirm, shown highlighted, e.g. "[Name the laser type, e.g. diode.]" */
+  tbc?: string;
+  cta: string;
+  /** URL slug when it differs from the slugified title (per the internal-linking spec). */
+  slug?: string;
+  alt: string;
+  image?: Img;
+};
+
+export type HubCard = {
+  title: string;
+  text?: string;
+  /** Bullet points; "Label: rest" renders the label in bold. */
+  list?: string[];
+};
+
+export type HubContent = {
+  /** Route, e.g. "/treatments/hair" */
+  path: string;
+  /** Breadcrumb / short name */
+  name: string;
+  meta: { title: string; description: string };
+  hero: {
+    kicker: string;
+    /** Headline words; `true` = italic teal accent */
+    words: [string, boolean?][];
+    size: number;
+    lead: string;
+    bookLabel: string;
+    servicesLabel: string;
+    revline?: string;
+    image?: Img;
+    imageAlt: string;
+    tint: string;
+    chipKicker: string;
+    chipTitle: string;
+    badge: string;
+  };
+  intro: { kicker: string; title: string; paragraphs: string[] };
+  services: { anchor: string; kicker: string; title: string; text: string; groups: string[]; items: HubService[] };
+  assess: { kicker: string; title: string; image?: Img; imageAlt: string; tint: string; badge: string; rows: { title: string; text: string }[] };
+  expect: { kicker: string; title: string; cards: HubCard[] };
+  approach: { title: string; text: string };
+  faqTitle: string;
+  faqs: { q: string; a: string }[];
+  cta: { title: string; text: string };
+};
+
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const serviceHref = (hubPath: string, title: string, slug?: string) => `${hubPath}/${slug ?? slugify(title)}`;

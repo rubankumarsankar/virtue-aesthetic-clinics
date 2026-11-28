@@ -36,7 +36,16 @@ export const siteConfig = {
 export const absoluteUrl = (path = "/") => new URL(path, `${siteConfig.url}/`).toString();
 
 /** Routes that exist. Add new pages here (and in sitemap.ts) as they are built. */
-export const liveRoutes = new Set(["/", "/contact", "/treatments", "/treatments/skin"]);
+export const liveRoutes = new Set([
+  "/",
+  "/contact",
+  "/treatments",
+  "/treatments/skin",
+  "/treatments/hair",
+  "/treatments/laser",
+  "/treatments/skin-rejuvenation",
+  "/treatments/body-contouring",
+]);
 const normalise = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
 /** Absolute URL only if the page exists — avoids pointing crawlers at 404s. */
 export const liveUrl = (path: string) => (liveRoutes.has(normalise(path)) ? absoluteUrl(normalise(path)) : undefined);
