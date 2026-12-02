@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { hubServiceEntries, hubs } from "@/data/hubs";
 
 /** Bump when page content meaningfully changes (a static date keeps the sitemap prerenderable). */
 const LAST_UPDATED = new Date("2026-11-24");
@@ -50,5 +51,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       images: [absoluteUrl(p.image)],
     })),
+    ...hubs.flatMap((h) =>
+      hubServiceEntries(h).map(({ slug, service }) => ({
+        url: absoluteUrl(`${h.path}/${slug}`),
+        lastModified: LAST_UPDATED,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+        ...(service.image && { images: [absoluteUrl(service.image.src)] }),
+      })),
+    ),
   ];
 }

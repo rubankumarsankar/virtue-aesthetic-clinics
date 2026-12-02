@@ -14,6 +14,10 @@ import {
   updateService,
   type ServiceInput,
 } from "@/lib/services";
+import { clientIp, hit, isLimited, reset } from "@/lib/rate-limit";
+
+const LOGIN_MAX_FAILURES = 8;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
 const text = (fd: FormData, key: string) => {
   const v = fd.get(key);
@@ -33,6 +37,12 @@ export async function loginAction(_prev: LoginState, fd: FormData): Promise<Logi
   const password = typeof fd.get("password") === "string" ? (fd.get("password") as string) : "";
   if (!username || !password) return { error: "Enter your username and password." };
 
+  // Lock out an IP after repeated failures (counted per IP, not per username, so attackers can't lock out the owner by name).
+  const rlKey = `login:${await clientIp()}`;
+  if (isLimited(rlKey, LOGIN_MAX_FAILURES)) {
+    return { error: "Too many failed attempts. Please wait 15 minutes and try again." };
+  }
+
   let email: string | null = null;
   try {
     email = await verifyCredentials(username, password);
@@ -41,10 +51,12 @@ export async function loginAction(_prev: LoginState, fd: FormData): Promise<Logi
     return { error: "Admin login is not configured on the server. See .env.example." };
   }
   if (!email) {
+    hit(rlKey, LOGIN_MAX_FAILURES, LOGIN_WINDOW_MS);
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
     return { error: "Incorrect email or password." };
   }
 
+  reset(rlKey);
   await createSession(email);
   const next = text(fd, "next");
   redirect(next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin");

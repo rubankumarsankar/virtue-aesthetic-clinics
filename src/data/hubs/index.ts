@@ -2,7 +2,7 @@ import { hairHub } from "./hair";
 import { laserHub } from "./laser";
 import { rejuvenationHub } from "./rejuvenation";
 import { skinHub } from "./skin";
-import { serviceHref } from "./types";
+import { serviceHref, type HubContent } from "./types";
 
 export { hairHub, laserHub, rejuvenationHub, skinHub };
 
@@ -17,3 +17,12 @@ export const serviceIndex: Record<string, string> = Object.fromEntries([
 ]);
 
 export const hrefForService = (title: string) => serviceIndex[title] ?? "/treatments";
+
+/** Every service of a hub with its URL slug (the last path segment of its page). */
+export const hubServiceEntries = (hub: HubContent) =>
+  hub.services.items.map((service) => ({ slug: serviceHref(hub.path, service.title, service.slug).split("/").pop() ?? "", service }));
+
+export const findHubService = (hub: HubContent, slug: string) => hubServiceEntries(hub).find((e) => e.slug === slug)?.service;
+
+/** Paths of every individual service page (used by the sitemap and liveRoutes). */
+export const servicePagePaths = hubs.flatMap((h) => hubServiceEntries(h).map((e) => `${h.path}/${e.slug}`));

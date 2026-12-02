@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot from "@/components/ui/Honeypot";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState, type ComponentType } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
@@ -115,6 +116,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 
       <form className="bk-main" action={formAction} noValidate>
         <input type="hidden" name="source" value="booking-modal" />
+        <Honeypot />
         <input type="hidden" name="concern" value={concern} />
         <input type="hidden" name="date" value={date === "flexible" ? "" : date} />
         <input type="hidden" name="time" value={time} />

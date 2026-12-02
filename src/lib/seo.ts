@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { clinic, USING_DUMMY_CONTACTS } from "@/data/site";
 import { categories, doctors } from "@/data/home";
 import type { PublicService } from "@/lib/services";
+import { servicePagePaths } from "@/data/hubs";
 
 /** Canonical origin. Set NEXT_PUBLIC_SITE_URL (e.g. https://www.yourclinic.in) in production. */
 const resolveSiteUrl = (): string => {
@@ -45,6 +46,7 @@ export const liveRoutes = new Set([
   "/treatments/laser",
   "/treatments/skin-rejuvenation",
   "/treatments/body-contouring",
+  ...servicePagePaths,
 ]);
 const normalise = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
 /** Absolute URL only if the page exists — avoids pointing crawlers at 404s. */

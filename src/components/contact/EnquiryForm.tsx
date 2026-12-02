@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot from "@/components/ui/Honeypot";
 import Link from "next/link";
 import { useActionState } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
@@ -32,6 +33,7 @@ export default function EnquiryForm() {
   return (
     <form className="enq-card" action={formAction} noValidate>
       <input type="hidden" name="source" value="contact-page" />
+      <Honeypot />
       {state.status === "error" && (
         <p className="form-alert" role="alert">
           {state.message}
