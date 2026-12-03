@@ -5,8 +5,9 @@ import { headers } from "next/headers";
  * Small in-memory fixed-window rate limiter. State lives in this server process only, so it is
  * per instance: good enough for a single-server deployment; swap for Redis/MySQL if you scale out.
  */
-const globalForRl = globalThis as unknown as { __vacRateLimit?: Map<string, { count: number; resetAt: number }> };
-const buckets = (globalForRl.__vacRateLimit ??= new Map());
+type Bucket = { count: number; resetAt: number };
+const globalForRl: typeof globalThis & { __vacRateLimit?: Map<string, Bucket> } = globalThis;
+const buckets = (globalForRl.__vacRateLimit ??= new Map<string, Bucket>());
 
 const MAX_KEYS = 10_000;
 

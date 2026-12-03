@@ -1,11 +1,12 @@
 import { whys } from "@/data/home";
 import BookButton from "@/components/booking/BookButton";
+import Words from "@/components/ui/Words";
 
 const bodyText = { fontSize: 16, lineHeight: 1.7, color: "#C9DBD7" } as const;
 
 export default function WhyChoose() {
   return (
-    <section className="sec" style={{ paddingBlock: 120, background: "#173532", color: "#fff" }}>
+    <section className="sec hx-band hx-spot" style={{ paddingBlock: 120, background: "#173532", color: "#fff" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
         <div className="rv g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, .9fr)", gap: 48, alignItems: "end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -13,7 +14,7 @@ export default function WhyChoose() {
               Why choose Virtue Aesthetic Clinic?
             </span>
             <h2 className="h2" style={{ fontSize: 56, lineHeight: 1.02, fontWeight: 600 }}>
-              Why Consider Virtue Aesthetic Clinic for Your Skin &amp; Hair Concerns?
+              <Words text="Why Consider Virtue Aesthetic Clinic for Your Skin & Hair Concerns?" />
             </h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

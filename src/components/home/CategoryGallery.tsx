@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories } from "@/data/home";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import Words from "@/components/ui/Words";
 
 export default function CategoryGallery() {
   return (
@@ -10,7 +11,7 @@ export default function CategoryGallery() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <span className="kick">Treatment categories</span>
             <h2 className="h2" style={{ fontSize: 60, lineHeight: 1, fontWeight: 600 }}>
-              Explore Our Skin, Hair &amp; Aesthetic Treatments
+              <Words text="Explore Our Skin, Hair & Aesthetic Treatments" />
             </h2>
           </div>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>

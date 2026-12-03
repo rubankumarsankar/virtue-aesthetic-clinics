@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import Words from "./Words";
 
 type SectionIntroProps = {
   kicker?: string;
@@ -24,7 +25,7 @@ export default function SectionIntro({
     <div className={className} style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth, ...style }}>
       {kicker && <span className="kick">{kicker}</span>}
       <h2 className="h2" style={{ fontSize: titleSize, lineHeight: 1, fontWeight: 600 }}>
-        {title}
+        {typeof title === "string" ? <Words text={title} /> : title}
       </h2>
       {text && <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>{text}</p>}
     </div>

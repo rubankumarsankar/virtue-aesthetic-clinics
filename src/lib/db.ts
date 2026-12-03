@@ -21,7 +21,7 @@ function readConfig(): DbConfig {
 }
 
 // Survive dev hot-reloads without leaking connections.
-const globalForDb = globalThis as unknown as { __vacPool?: Pool; __vacReady?: Promise<void> };
+const globalForDb: typeof globalThis & { __vacPool?: Pool; __vacReady?: Promise<void> } = globalThis;
 
 function getPool(): Pool {
   if (!globalForDb.__vacPool) {

@@ -1,12 +1,16 @@
 import { pillars } from "@/data/home";
+import Words from "@/components/ui/Words";
 
 export default function Pillars() {
   return (
-    <section id="about" className="sec" style={{ paddingBlock: 100, background: "#EEF4F2" }}>
+    <section id="about" className="sec hx-band" style={{ paddingBlock: 100, background: "#EEF4F2" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 64 }}>
         <div className="rv g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 48, alignItems: "end" }}>
           <h2 className="h2" style={{ fontSize: 60, lineHeight: 1, fontWeight: 600 }}>
-            Care That Begins with <span style={{ color: "#316863", fontStyle: "italic" }}>Understanding</span>
+            <Words text="Care That Begins with" />{" "}
+            <span style={{ color: "#316863", fontStyle: "italic" }}>
+              <Words text="Understanding" start={4} />
+            </span>
           </h2>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>
             Choosing a clinic for your skin, hair or aesthetic concerns is an important decision. At Virtue Aesthetic Clinic, the focus is

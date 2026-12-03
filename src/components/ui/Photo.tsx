@@ -14,7 +14,7 @@ type PhotoProps = {
 
 /**
  * Fills its `.img` parent (position:relative + overflow:hidden). While a lazy image loads, the
- * parent's tinted background + shimmer shows through; once loaded the photo fades in.
+ * parent's tinted background shows through; once loaded the photo fades in.
  * Eager (hero) images skip the fade so Largest Contentful Paint isn't delayed.
  */
 export default function Photo({ src, alt, sizes, eager, objectPosition = "center" }: PhotoProps) {

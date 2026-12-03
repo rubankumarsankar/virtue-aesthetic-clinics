@@ -2,6 +2,7 @@ import Link from "next/link";
 import { blogs } from "@/data/home";
 import Button from "@/components/ui/Button";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import Words from "@/components/ui/Words";
 
 const cardTitle = { fontSize: 44, lineHeight: 1.05, fontWeight: 600 } as const;
 
@@ -37,7 +38,7 @@ function PatientStoriesCard() {
           Patient stories
         </span>
         <h2 className="h2" style={cardTitle}>
-          Patient Experiences at Virtue Aesthetic Clinic
+          <Words text="Patient Experiences at Virtue Aesthetic Clinic" />
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.7, color: "#C9DBD7" }}>
           Every patient&apos;s experience is different. Read feedback shared by patients about their consultations and experiences at
@@ -74,7 +75,7 @@ function BlogsCard() {
     >
       <span className="kick">Learn · Phase 2</span>
       <h2 className="h2" style={cardTitle}>
-        Learn More About Your Skin &amp; Hair
+        <Words text="Learn More About Your Skin & Hair" />
       </h2>
       <p style={{ fontSize: 16, lineHeight: 1.7, color: "#4A5F5C" }}>
         Understanding your skin and hair concerns can help you have more informed conversations during a consultation. Explore

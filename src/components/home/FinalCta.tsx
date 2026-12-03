@@ -1,4 +1,5 @@
 import BookButton from "@/components/booking/BookButton";
+import Words from "@/components/ui/Words";
 
 const marquee = [
   { text: "Book a consultation" },
@@ -9,7 +10,7 @@ const marquee = [
 
 export default function FinalCta() {
   return (
-    <section id="book" style={{ background: "#173532", color: "#fff", overflow: "hidden", paddingTop: 110 }}>
+    <section id="book" className="hx-band hx-spot" style={{ background: "#173532", color: "#fff", overflow: "hidden", paddingTop: 110 }}>
       <div
         className="wrap rv"
         style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 24, paddingBottom: 72 }}
@@ -18,7 +19,7 @@ export default function FinalCta() {
           Begin with a conversation
         </span>
         <h2 className="h2" style={{ fontSize: 64, lineHeight: 1, fontWeight: 600, maxWidth: 1000 }}>
-          Take the First Step Towards Understanding Your Skin &amp; Hair Concerns
+          <Words text="Take the First Step Towards Understanding Your Skin & Hair Concerns" />
         </h2>
         <p style={{ fontSize: 18, lineHeight: 1.7, color: "#C9DBD7", maxWidth: 700 }}>
           Whether you are exploring options for a skin condition, hair concern or aesthetic procedure, begin with a conversation.

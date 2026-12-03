@@ -11,6 +11,7 @@ import "@/styles/not-found.css";
 import "@/styles/header.css";
 import "@/styles/treatments.css";
 import "@/styles/hub.css";
+import "@/styles/home-motion.css";
 import "@/styles/admin.css";
 
 const display = Bricolage_Grotesque({

@@ -12,20 +12,18 @@ export type OpeningHours = {
 };
 
 /**
- * DUMMY contact details, address and opening hours for development/preview. While `true`, these are shown on the pages
- * but deliberately LEFT OUT of structured data (JSON-LD) and /llms.txt, so search engines and
- * AI assistants never repeat a fake number. Replace the values below with the real ones and
- * set this to `false` before going live.
+ * Set to `true` only while the contact details below are placeholders: they are then shown on the pages
+ * but LEFT OUT of structured data (JSON-LD) and /llms.txt, so search engines never repeat a fake number.
  */
-export const USING_DUMMY_CONTACTS = true;
+export const USING_DUMMY_CONTACTS = false;
 
-const phone: ContactPoint = { display: "+91 90000 00000", href: "tel:+919000000000" };
-const whatsapp: ContactPoint = { display: "+91 90000 00001", href: "https://wa.me/919000000001" };
-// `.example` is a reserved domain (RFC 2606) — it can never deliver to a real inbox.
-const email: ContactPoint = { display: "hello@virtueclinic.example", href: "mailto:hello@virtueclinic.example" };
+const phone: ContactPoint = { display: "+91 75300 30580", href: "tel:+917530030580" };
+// Same number as the phone line — change here if WhatsApp uses a different number.
+const whatsapp: ContactPoint = { display: "+91 75300 30580", href: "https://wa.me/917530030580" };
+const email: ContactPoint = { display: "virtueaestheticambattur@gmail.com", href: "mailto:virtueaestheticambattur@gmail.com" };
 
 /** Full postal address shown on the site (one place to change it). */
-const address = "No. 12, Example Street, Ambattur, Chennai, Tamil Nadu 600053";
+const address = "1st Floor, No. 67/B, N Park St., Secretariat Colony, Venkatapuram, Ambattur, Chennai, Tamil Nadu 600053";
 
 // A dummy street cannot be pinned on a real map, so until real details are set the map shows the Ambattur area.
 const mapQuery = encodeURIComponent(
@@ -39,11 +37,11 @@ export const clinic = {
   whatsapp,
   emailContact: email,
   address,
-  hours: "Mon – Sat: 10:00 AM – 8:00 PM · Sunday: By appointment",
+  hours: "Mon – Sun: 10:30 AM – 8:30 PM (Open 7 Days)",
 
   /** Structured address parts — add streetAddress / postalCode once verified. */
   postalAddress: {
-    streetAddress: "No. 12, Example Street" as string | undefined,
+    streetAddress: "1st Floor, No. 67/B, N Park St., Secretariat Colony, Venkatapuram" as string | undefined,
     postalCode: "600053" as string | undefined,
     locality: "Ambattur",
     city: "Chennai",
@@ -55,7 +53,7 @@ export const clinic = {
   geo: undefined as { latitude: number; longitude: number } | undefined,
   /** Verified opening hours for search results, e.g. [{ days: ["Monday", ...], opens: "10:00", closes: "20:00" }]. */
   openingHours: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" },
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:30", closes: "20:30" },
   ] as OpeningHours[],
   /** Official profiles (Google Business Profile, Instagram, Facebook…) — strengthens entity recognition. */
   sameAs: [] as string[],

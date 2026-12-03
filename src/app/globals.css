@@ -44,7 +44,6 @@ p{margin:0}
 @keyframes marq{to{transform:translateX(-50%)}}
 @keyframes panel{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes sheen{0%{background-position:-150% 0}100%{background-position:250% 0}}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
 .f1{animation:fade .9s cubic-bezier(.2,.8,.2,1) .7s both}
@@ -56,7 +55,8 @@ p{margin:0}
 }
 @keyframes parx{from{transform:translateY(60px)}to{transform:translateY(-60px)}}
 .img{position:relative;overflow:hidden;background:linear-gradient(160deg,#DCE9E6,#B9D3CD)}
-.img::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:sheen 7s ease-in-out infinite}
+/* empty overlay layer, used only by the hover shine below (no always-on sheen) */
+.img::after{content:"";position:absolute;inset:0;pointer-events:none}
 .lbl{position:absolute;left:16px;bottom:16px;z-index:2;padding:7px 12px;border-radius:999px;background:rgba(23,53,50,.8);color:#fff;font-size:12px;font-weight:500}
 .arch{border-radius:999px 999px 28px 28px}
 .badge{animation:spin 18s linear infinite}
@@ -180,17 +180,10 @@ html{scroll-padding-top:100px}
 /* room for italic overhang inside the word-reveal mask (no layout shift) */
 .w{padding-right:.12em;margin-right:-.12em}
  
-/* ---- image loading: shimmer behind, fade the photo in once loaded (only when JS can mark it loaded) ---- */
-@keyframes phShimmer{0%{background-position:-150% 0}100%{background-position:250% 0}}
+/* ---- image loading: fade the photo in once loaded (only when JS can mark it loaded) ---- */
 @media (scripting: enabled){
   img.ph{opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
   img.ph.is-loaded{opacity:1}
-}
-/* stronger shimmer on the placeholder only while its photo is still loading */
-.img:has(> img.ph:not(.is-loaded))::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-  background-size:250% 100%;animation:phShimmer 1.4s ease-in-out infinite
 }
  
 /* ---- hover shine: a bright white light sweeps across the photo once per hover ---- */

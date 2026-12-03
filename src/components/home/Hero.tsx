@@ -15,7 +15,7 @@ const headline = [
 
 export default function Hero() {
   return (
-    <section id="top" className="sec" style={{ paddingBlock: "64px 100px", overflow: "hidden" }}>
+    <section id="top" className="sec hx-hero" style={{ paddingBlock: "64px 100px", overflow: "hidden" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 28 }}>
         <span className="kick f1" style={{ animationDelay: ".05s" }}>
           Expert Skin &amp; Aesthetic Care in Ambattur

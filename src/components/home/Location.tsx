@@ -1,5 +1,6 @@
 import { clinicMap, contactDetails } from "@/data/home";
 import Button from "@/components/ui/Button";
+import Words from "@/components/ui/Words";
 
 export default function Location() {
   return (
@@ -9,7 +10,7 @@ export default function Location() {
           <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "16px 0" }}>
             <span className="kick">Find us</span>
             <h2 className="h2" style={{ fontSize: 52, lineHeight: 1.02, fontWeight: 600 }}>
-              Visit Virtue Aesthetic Clinic in Ambattur, Chennai
+              <Words text="Visit Virtue Aesthetic Clinic in Ambattur, Chennai" />
             </h2>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: "#4A5F5C" }}>
               Looking for a skin and aesthetic clinic in Ambattur? Visit Virtue Aesthetic Clinic to discuss your skin, hair or aesthetic
