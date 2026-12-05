@@ -7,6 +7,7 @@ import HubHero from "./HubHero";
 import HubIntro from "./HubIntro";
 import HubServices from "./HubServices";
 import HubAssessment from "./HubAssessment";
+import HubConsult from "./HubConsult";
 import HubCards from "./HubCards";
 import HubApproach from "./HubApproach";
 import HubFaq from "./HubFaq";
@@ -65,9 +66,15 @@ export default function HubPage({ hub: h }: { hub: HubContent }) {
       <HubIntro kicker={h.intro.kicker} title={h.intro.title} paragraphs={h.intro.paragraphs} />
       <HubServices hubPath={h.path} {...h.services} />
       <HubAssessment {...h.assess} />
+      <HubConsult steps={h.consult} bookLabel={h.hero.bookLabel} />
       <HubCards kicker={h.expect.kicker} title={h.expect.title} cards={h.expect.cards} bookLabel={h.hero.bookLabel} />
       <HubApproach title={h.approach.title} text={h.approach.text} />
-      <HubFaq title={h.faqTitle} faqs={h.faqs} />
+      <HubFaq
+        kicker="Common questions"
+        title={h.faqTitle}
+        faqs={h.faqs}
+        note="Still unsure? Ask during your consultation. The doctor can explain what applies to you."
+      />
       <HubCta title={h.cta.title} text={h.cta.text} bookLabel={h.hero.bookLabel} />
     </>
   );

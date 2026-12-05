@@ -159,11 +159,9 @@ export const treatmentPageHeroes = {
 } satisfies Record<string, ImageRef>;
 
 export const contactDetails: { label: string; value: string; href?: string; wide?: boolean }[] = [
-  { label: "Clinic", value: clinic.name, wide: true },
-  { label: "Phone", value: clinic.phone.display, href: clinic.phone.href },
-  { label: "WhatsApp", value: clinic.whatsapp.display, href: clinic.whatsapp.href },
-  { label: "Email", value: clinic.emailContact.display, href: clinic.emailContact.href },
-  { label: "Opening hours", value: clinic.hours },
+  { label: "Phone", value: clinic.phone.display, href: clinic.phone.href, wide: true },
+  { label: "Email", value: clinic.emailContact.display, href: clinic.emailContact.href, wide: true },
+  { label: "Opening hours", value: clinic.hours, wide: true },
   { label: "Address", value: clinic.address, wide: true },
 ];
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import BookButton from "@/components/booking/BookButton";
+import RotatingBadge from "@/components/booking/RotatingBadge";
 import Photo from "@/components/ui/Photo";
 import { ArrowDown, CheckIcon } from "@/components/ui/Icons";
 import type { Img } from "@/data/hubs/types";
@@ -27,7 +28,8 @@ export type HubHeroProps = {
 /** Hub hero: breadcrumb, word-reveal headline, lead + actions, wide photo with two floating cards. */
 export default function HubHero(p: HubHeroProps) {
   return (
-    <section id="top" className="sec" style={{ paddingBlock: "40px 90px", overflow: "hidden" }}>
+    <section id="top" className="sec" style={{ paddingBlock: "40px 90px", overflow: "hidden", position: "relative", isolation: "isolate" }}>
+      <div className="cv-glow" aria-hidden="true" style={{ width: 860, height: 860, right: -300, top: -320, zIndex: -1 }} />
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 36 }}>
         <nav aria-label="Breadcrumb" className="hb-crumbs f1" style={{ animationDelay: "0s" }}>
           {p.crumbs.map((c, i) => (
@@ -91,6 +93,7 @@ export default function HubHero(p: HubHeroProps) {
               {p.badge}
             </span>
           </div>
+          <RotatingBadge id="ring-hub" trackLocation="hub_badge" style={{ right: 48, bottom: -52 }} />
         </div>
       </div>
     </section>

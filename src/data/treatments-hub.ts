@@ -72,8 +72,8 @@ export const interimTreatmentUrls: Record<string, string> = {
 export type HubCategoryCard = {
   hub: HubContent;
   text: string;
-  /** Number of services per the brief — update if the clinic removes a service before launch. */
-  serviceCount: number;
+  /** Number of services listed on the hub page (derived, so it never drifts from the list). */
+  readonly serviceCount: number;
   includes: string[];
   cta: string;
   image: Img;
@@ -84,7 +84,7 @@ export const hubCategories: HubCategoryCard[] = [
   {
     hub: skinHub,
     text: "Medical and cosmetic care for acne, scars, pigmentation, melasma, eczema, psoriasis, vitiligo, warts, skin tags, tanning and stretch marks.",
-    serviceCount: 11,
+    get serviceCount() { return this.hub.services.items.length; },
     includes: ["Acne Treatment", "Pigmentation Treatment", "Eczema Treatment"],
     cta: "Explore Skin Treatments",
     image: { src: "/images/treatments_hub/skin-dermatology.jpg", alt: "Dermatologist consulting a patient" },
@@ -93,7 +93,7 @@ export const hubCategories: HubCategoryCard[] = [
   {
     hub: hairHub,
     text: "Assessment and treatment for hair fall, thinning and hair restoration, from PRP and hair boosters (mesotherapy and exosomes) to hair transplant and scalp micropigmentation.",
-    serviceCount: 5,
+    get serviceCount() { return this.hub.services.items.length; },
     includes: ["Hair Fall & Hair Loss Treatment", "Hair Boosters", "Hair Transplant"],
     cta: "Explore Hair Treatments",
     image: { src: "/images/treatments_hub/hair-scalp.jpg", alt: "Hair and scalp assessment at the clinic" },
@@ -102,7 +102,7 @@ export const hubCategories: HubCategoryCard[] = [
   {
     hub: laserHub,
     text: "Laser, radiofrequency and ultrasound procedures for hair reduction, acne scars (including RF microneedling, also called MNRF), pigmentation, tattoos and skin tightening.",
-    serviceCount: 8,
+    get serviceCount() { return this.hub.services.items.length; },
     includes: ["Laser Hair Removal", "CO2 Laser Treatment", "HIFU Treatment"],
     cta: "Explore Laser Treatments",
     image: { src: "/images/treatments_hub/laser-energy.jpg", alt: "The clinic's laser equipment" },
@@ -111,7 +111,7 @@ export const hubCategories: HubCategoryCard[] = [
   {
     hub: rejuvenationHub,
     text: "Facials including the ZO medical-grade celebrity facial, peels, dermaplaning, injectables (Botox, dermal fillers, thread lift and skin boosters), skin tightening and lifting, brow, lash and lip enhancement, and pre-bridal and age reversal programmes.",
-    serviceCount: 17,
+    get serviceCount() { return this.hub.services.items.length; },
     includes: ["Skin Boosters", "Botox (Anti-Wrinkle Injections)", "Celebrity Facial (ZO Medical-Grade)"],
     cta: "Explore Skin Rejuvenation",
     image: { src: "/images/treatments_hub/skin-rejuvenation.jpg", alt: "Skin rejuvenation consultation" },
@@ -125,6 +125,12 @@ export const bodyContouringCard = {
   href: "/treatments/body-contouring",
   text: "Non-surgical contouring for selected areas of the body and face, using cryolipolysis, radiofrequency and ultrasound cavitation, plus lipolysis injections and double chin reduction. These are not weight-loss treatments.",
   includes: ["Body Contouring", "Lipolysis Treatment", "Double Chin Reduction"],
+  /** One-line summary per service, shown on the Treatments hub cards. */
+  summaries: {
+    "Body Contouring": "Non-surgical contouring for selected areas of the body, using cryolipolysis, radiofrequency and ultrasound cavitation.",
+    "Lipolysis Treatment": "Lipolysis injections that may be considered for stubborn fat in specific areas, after assessment.",
+    "Double Chin Reduction": "Non-surgical options for a double chin, discussed with you after assessment.",
+  } as Record<string, string>,
   cta: "Explore Body Contouring",
   image: { src: "/images/treatments_hub/body-contouring.png", alt: "Body contouring consultation at Virtue Aesthetic Clinic" },
 };

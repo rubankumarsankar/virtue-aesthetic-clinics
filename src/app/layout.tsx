@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { clinic } from "@/data/site";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
@@ -13,18 +13,23 @@ import "@/styles/treatments.css";
 import "@/styles/hub.css";
 import "@/styles/home-motion.css";
 import "@/styles/admin.css";
+import "@/styles/canvas.css";
+import "@/styles/chrome-motion.css";
 
-const display = Bricolage_Grotesque({
+/** Headings: Instrument Serif (one weight, with a true italic for accent words). */
+const display = Instrument_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const body = DM_Sans({
+/** Body and UI: Instrument Sans (variable weight). */
+const body = Instrument_Sans({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

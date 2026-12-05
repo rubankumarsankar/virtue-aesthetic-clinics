@@ -7,19 +7,22 @@ import SmartLink from "@/components/ui/SmartLink";
 // Static on purpose: `new Date()` in a prerendered Server Component breaks Cache Components.
 const COPYRIGHT_YEAR = 2026;
 
-const headingStyle = { fontSize: 15, fontWeight: 600, color: "#D9B98A", paddingBottom: 6 } as const;
+const headingStyle = { fontFamily: "var(--body)", fontSize: 12.5, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#D9B98A", paddingBottom: 6 } as const;
 const columnStyle = { display: "flex", flexDirection: "column", gap: 12 } as const;
 const infoStyle = { fontSize: 14, color: "#C9DBD7" } as const;
 
 export default function Footer() {
   return (
     <footer className="foot" style={{ background: "#0F2624", color: "#fff", padding: "80px 0 32px" }}>
+      <span className="foot-line" aria-hidden="true" />
+      <div className="cv-glow" aria-hidden="true" />
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
         <div className="foot-g" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))", gap: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <Image
               src="/images/logo-footer.png"
               alt="Virtue Aesthetic Clinic"
+              className="foot-logo"
               width={104}
               height={60}
               style={{ height: 60, width: "auto", alignSelf: "flex-start" }}
@@ -63,18 +66,8 @@ export default function Footer() {
             <h4 style={headingStyle}>Contact</h4>
             <span style={infoStyle}>{clinic.address}</span>
             {clinic.phone.href ? <a href={clinic.phone.href}>{clinic.phone.display}</a> : <span style={infoStyle}>{clinic.phone.display}</span>}
-            {clinic.whatsapp.href ? (
-              <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                WhatsApp {clinic.whatsapp.display}
-              </a>
-            ) : (
-              <span style={infoStyle}>{clinic.whatsapp.display}</span>
-            )}
             <a href={clinic.emailContact.href}>{clinic.emailContact.display}</a>
             <span style={infoStyle}>{clinic.hours}</span>
-            <a href={clinic.map.directionsUrl} target="_blank" rel="noopener noreferrer">
-              Google Maps directions
-            </a>
           </address>
         </div>
 

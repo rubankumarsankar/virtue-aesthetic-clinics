@@ -67,6 +67,11 @@ export const skinHub: HubContent = {
       { title: "Signs That Need Prompt Attention", text: "See a doctor soon if a mole or spot changes in size, shape or colour, becomes painful, itchy, bleeds or crusts, or if a new mark does not go away within a few weeks." },
     ],
   },
+  consult: [
+    { title: "Tell Us What You Have Noticed", text: "Share the concern, how long it has been there, and any creams, medicines or treatments you have already tried." },
+    { title: "A Dermatologist Examines Your Skin", text: "Your skin tone, history and the concern itself are assessed, so the cause can be understood before any treatment is discussed." },
+    { title: "Understand Your Options", text: "If treatment is suitable, the doctor explains the options that may be considered, the likely number of visits, possible side effects and aftercare, so you can decide in your own time." },
+  ],
   expect: {
     kicker: "Realistic expectations",
     title: "What to Expect From Skin Treatment",

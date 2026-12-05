@@ -39,9 +39,9 @@ export default function Home() {
       />
       <Hero />
       <ScrollReveal>
+        <CategoryGallery />
         <Pillars />
         <Concerns />
-        <CategoryGallery />
         <WhyChoose />
         <Doctors />
         <FeaturedTreatments />

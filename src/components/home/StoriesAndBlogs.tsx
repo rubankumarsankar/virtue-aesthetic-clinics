@@ -95,7 +95,7 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
             padding: "16px 0",
             borderTop: "1px solid #C4D8D4",
             textDecoration: "none",
-            font: "500 17px var(--display)",
+            font: "400 22px/1.2 var(--display)",
           }}
         >
           {b.title} <ArrowUpRight size={18} />

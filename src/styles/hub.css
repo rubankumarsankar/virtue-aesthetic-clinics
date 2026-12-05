@@ -16,7 +16,7 @@
 .hb-float-top{right:40px;top:-28px}
 .hb-float-bottom{left:40px;bottom:-28px;animation-delay:-3s;background:#173532;color:#fff;flex-direction:row;align-items:center;gap:12px}
 .hb-float-k{font-size:12px;font-weight:600;letter-spacing:.1em;color:#316863;text-transform:uppercase}
-.hb-float-t{font:600 18px var(--display);letter-spacing:-.01em}
+.hb-float-t{font:400 22px var(--display);letter-spacing:-.01em}
 .hb-float-dot{width:36px;height:36px;border-radius:50%;background:#D9B98A;color:#173532;display:grid;place-items:center;flex:none}
 
 /* lead paragraphs: first one darker */
@@ -49,12 +49,12 @@
 .hb-assess-media{position:absolute;inset:0 70px 70px 0;border-radius:32px}
 .hb-lensbadge{position:absolute;right:0;bottom:0;width:250px;height:250px;border-radius:50%;background:#173532;display:grid;place-items:center;border:10px solid #fff;z-index:3}
 .hb-lens{position:absolute;inset:18px;border-radius:50%;border:1.5px dashed rgba(217,185,138,.6);animation:spin 24s linear infinite}
-.hb-lensbadge span{position:relative;font:600 18px/1.25 var(--display);color:#fff;text-align:center;padding:0 40px}
+.hb-lensbadge span{position:relative;font:400 22px/1.25 var(--display);color:#fff;text-align:center;padding:0 40px}
 .hb-arow{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:#EEF4F2;transition:all .4s}
 .hb-arow:hover{background:#173532;color:#fff}.hb-arow:hover p{color:#C9DBD7}
-.hb-arow h3{font-size:20px;font-weight:600}
+.hb-arow h3{font-size:24px;font-weight:400;line-height:1.2}
 .hb-arow p{font-size:15px;line-height:1.6;color:#4A5F5C;transition:color .4s}
-.hb-an{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font:600 15px var(--display);flex:none;transition:all .4s;color:#173532}
+.hb-an{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font:400 18px var(--display);flex:none;transition:all .4s;color:#173532}
 .hb-arow:hover .hb-an{background:#D9B98A}
 
 /* numbered cards */
@@ -62,9 +62,9 @@
 .hb-chs{background:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:12px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .hb-chs.ring{box-shadow:inset 0 0 0 1.5px #DCE9E6}
 .hb-chs:hover{transform:translateY(-5px);box-shadow:0 30px 60px -36px rgba(23,53,50,.45)}
-.hb-chs h3{font-size:22px;font-weight:600;line-height:1.25}
+.hb-chs h3{font-size:26px;font-weight:400;line-height:1.25}
 .hb-chs p{font-size:15px;line-height:1.65;color:#4A5F5C}
-.hb-chn{font:600 15px var(--display);color:#316863;width:44px;height:44px;border-radius:14px;background:#EEF4F2;display:grid;place-items:center;transition:all .4s}
+.hb-chn{font:400 18px var(--display);color:#316863;width:44px;height:44px;border-radius:14px;background:#EEF4F2;display:grid;place-items:center;transition:all .4s}
 .hb-chs:hover .hb-chn{background:#173532;color:#D9B98A}
 .hb-clist{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .hb-clist li{font-size:15px;line-height:1.55;color:#4A5F5C;padding-left:22px;position:relative}
@@ -124,7 +124,7 @@
 .hb-ctable td{padding:18px 24px;border-top:1px solid #EEF4F2;font-size:15px;vertical-align:top;transition:background .25s}
 .hb-ctable tbody tr{animation:hbCardIn .45s cubic-bezier(.2,.8,.2,1) both}
 .hb-ctable tbody tr:hover td{background:#F6FAF9}
-.hb-ctable td.cq{font:600 17px var(--display);color:#173532;width:32%}
+.hb-ctable td.cq{font:400 21px var(--display);color:#173532;width:32%}
 .hb-start{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff;background:#316863;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;transition:background .25s}
 .hb-start:hover{background:#173532;color:#fff}
 .hb-rel{display:flex;flex-wrap:wrap;gap:6px}
@@ -147,9 +147,9 @@
 @supports (animation-timeline: view()){.hb-sline i{animation:fill linear both;animation-timeline:view();animation-range:entry 10% cover 45%}}
 .hb-vstep{display:flex;flex-direction:column;gap:12px;padding:30px;border-radius:28px;background:#fff;position:relative;transition:transform .4s}
 .hb-vstep:hover{transform:translateY(-5px)}
-.hb-vstep h3{font-size:22px;font-weight:600}
+.hb-vstep h3{font-size:25px;font-weight:400}
 .hb-vstep p{font-size:15px;line-height:1.65;color:#4A5F5C}
-.hb-snum{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px #DCE9E6;display:grid;place-items:center;font:600 17px var(--display);margin-bottom:8px;transition:all .4s}
+.hb-snum{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px #DCE9E6;display:grid;place-items:center;font:400 21px var(--display);margin-bottom:8px;transition:all .4s}
 .hb-snum.first,.hb-vstep:hover .hb-snum{background:#173532;color:#D9B98A}
 .hb-risk{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:20px;background:#fff;border:1.5px solid #DCE9E6}
 .hb-rk{width:38px;height:38px;border-radius:12px;background:#FCEBDF;color:#8A3B12;display:grid;place-items:center;flex:none}
@@ -185,3 +185,16 @@
   .hb-pulse{width:420px;height:420px;margin:-210px 0 0 -210px}
 }
  
+/* how a consultation works (dark band, three steps joined by a line) */
+.hb-consult{background:#173532;color:#fff}
+.hb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
+.hb-steps::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:2px;background:linear-gradient(90deg,#D9B98A,rgba(255,255,255,.16))}
+.hb-step{position:relative;display:flex;flex-direction:column;gap:14px}
+.hb-snum{width:56px;height:56px;border-radius:50%;background:#173532;color:#D9B98A;box-shadow:0 0 0 6px #173532,0 0 0 7px rgba(255,255,255,.22);display:grid;place-items:center;font:400 21px var(--display);margin-bottom:10px;transition:background .4s,color .4s}
+.hb-step:hover .hb-snum{background:#D9B98A;color:#173532}
+.hb-step h3{font-size:26px;font-weight:600;line-height:1.15}
+.hb-step p{font-size:16px;line-height:1.65;color:#C9DBD7}
+@media (max-width:960px){
+  .hb-steps{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hb-steps::before{display:none}
+}

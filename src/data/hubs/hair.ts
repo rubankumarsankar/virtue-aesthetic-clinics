@@ -58,6 +58,11 @@ export const hairHub: HubContent = {
       { title: "When to See a Doctor Promptly", text: "Book an assessment soon if hair falls out suddenly, comes out in patches, or comes with an itchy, painful or scaly scalp." },
     ],
   },
+  consult: [
+    { title: "Share Your Hair History", text: "Note when the hair fall started, any recent illness, stress or change in medicines, and whether hair loss runs in your family." },
+    { title: "Hair and Scalp Assessment", text: "The doctor looks at the pattern of hair loss and the health of your scalp, and may suggest blood tests to help find the cause." },
+    { title: "Understand Your Options", text: "Medical, in-clinic, surgical or cosmetic options are explained after assessment, with realistic timelines, possible risks and aftercare." },
+  ],
   expect: {
     kicker: "Choosing a treatment",
     title: "Choosing Between Hair Treatments",

@@ -45,17 +45,19 @@
 .hfx #stories .rv:last-child { --hx-x: 200px; --hx-y: 60px; --hx-s: 0.8; --hx-rot: 6deg; --hx-blur: 0px; }
 
 /* FAQ rows slide in */
-.hfx .faq { --hx-x: -90px; --hx-y: 0px; --hx-s: 0.96; --hx-blur: 0px; }
+.hfx .cv-qa { --hx-x: -90px; --hx-y: 0px; --hx-s: 0.96; --hx-blur: 0px; }
+.hfx .wlead { --hx-x: -140px; --hx-y: 40px; --hx-s: 0.9; --hx-rot: -3deg; }
+.hfx .wlist > .rv { --hx-x: 160px; --hx-y: 0px; --hx-s: 0.94; }
 
 /* final call to action zooms up from far away */
-.hfx #book .rv { --hx-y: 160px; --hx-s: 0.55; --hx-blur: 14px; }
+.hfx #book .rv { --hx-y: 160px; --hx-s: 0.55; --hx-blur: 0px; }
 
 /* fallback stagger */
-.hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(2) { --hx-td: 0.12s; }
-.hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(3) { --hx-td: 0.24s; }
-.hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(4) { --hx-td: 0.36s; }
-.hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(5) { --hx-td: 0.48s; }
-.hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(n + 6) { --hx-td: 0.6s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { --hx-td: 0.12s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { --hx-td: 0.24s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { --hx-td: 0.36s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(5) { --hx-td: 0.48s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 6) { --hx-td: 0.6s; }
 
 /* ---------- keyframes ---------- */
 
@@ -65,7 +67,7 @@
     translate: var(--hx-x, 0px) var(--hx-y, 120px);
     scale: var(--hx-s, 0.78);
     rotate: var(--hx-rot, 0deg);
-    filter: blur(var(--hx-blur, 10px));
+    filter: blur(var(--hx-blur, 0px));
   }
   to { opacity: 1; translate: none; scale: none; rotate: none; filter: none; }
 }
@@ -117,16 +119,16 @@
     .hfx .loc-g > * {
       animation: hxIn linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 0% cover 25%;
     }
     /* grids whose children animate individually don't move as a whole */
     .hfx :is(.gal, .steps, .loc-g).rv { animation: none; }
 
     /* stagger cards across a row */
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(2) { animation-range: entry 6% cover 40%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(3) { animation-range: entry 12% cover 46%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(4) { animation-range: entry 18% cover 52%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(n + 5) { animation-range: entry 24% cover 58%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { animation-range: entry 4% cover 29%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { animation-range: entry 8% cover 33%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { animation-range: entry 12% cover 37%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 5) { animation-range: entry 16% cover 41%; }
 
     /* photo frames */
     .hfx .img:not(.bob):not(.par) {
@@ -400,7 +402,9 @@
   .hfx .loc-g > :last-child { --hx-x: 40px; --hx-s: 0.95; }
   .hfx #stories .rv:first-child { --hx-x: -48px; --hx-y: 40px; --hx-s: 0.92; --hx-rot: -2deg; }
   .hfx #stories .rv:last-child { --hx-x: 48px; --hx-y: 40px; --hx-s: 0.92; --hx-rot: 2deg; }
-  .hfx .faq { --hx-x: -28px; --hx-s: 1; }
+  .hfx .cv-qa { --hx-x: -28px; --hx-s: 1; }
+  .hfx .wlead { --hx-x: -36px; --hx-y: 30px; --hx-s: 0.95; --hx-rot: 0deg; }
+  .hfx .wlist > .rv { --hx-x: 40px; --hx-s: 0.96; }
   .hfx #book .rv { --hx-y: 70px; --hx-s: 0.85; --hx-blur: 0px; }
 
   /* headings: words rise less and without blur */
@@ -414,10 +418,10 @@
     .hfx .gal > .gc,
     .hfx .steps > *,
     .hfx .loc-g > * { animation-range: entry 0% cover 20%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(2) { animation-range: entry 4% cover 24%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(3) { animation-range: entry 8% cover 28%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(4) { animation-range: entry 12% cover 32%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps) > :nth-child(n + 5) { animation-range: entry 16% cover 36%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { animation-range: entry 4% cover 24%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { animation-range: entry 8% cover 28%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { animation-range: entry 12% cover 32%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 5) { animation-range: entry 16% cover 36%; }
     .hfx .img:not(.bob):not(.par) { animation-range: entry 0% cover 30%; }
     .hfx .img > img { animation-range: entry 0% cover 45%; }
   }

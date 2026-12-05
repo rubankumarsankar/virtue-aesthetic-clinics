@@ -61,6 +61,11 @@ export const laserHub: HubContent = {
       { title: "When Treatment Is Postponed", text: "Laser treatment may be delayed if you have a recent tan, an active skin infection or cold sore in the area, are pregnant, or take certain acne medicines or medicines that make your skin sun-sensitive. Tell the doctor about all your medicines." },
     ],
   },
+  consult: [
+    { title: "Tell Us the Concern and Area", text: "Share what you would like treated, any recent sun exposure or tanning, and all the medicines you take." },
+    { title: "Skin and Suitability Check", text: "The doctor checks your skin tone and history to decide whether a laser or device is suitable for you, and how it may be set." },
+    { title: "Plan, Sessions and Aftercare", text: "If treatment is suitable, the doctor explains the device, the likely number of sessions, downtime and sun protection, or tells you if laser is not the right option." },
+  ],
   expect: {
     kicker: "Choosing a device",
     title: "Choosing a Laser or Device",

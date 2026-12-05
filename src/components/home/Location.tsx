@@ -4,7 +4,7 @@ import Words from "@/components/ui/Words";
 
 export default function Location() {
   return (
-    <section id="contact" className="sec" style={{ paddingBlock: "0 120px" }}>
+    <section id="contact" className="sec" style={{ paddingBlock: 120 }}>
       <div className="wrap">
         <div className="loc-g rv" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 28 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "16px 0" }}>
@@ -30,13 +30,13 @@ export default function Location() {
                     gridColumn: c.wide ? "1 / -1" : undefined,
                   }}
                 >
-                  <span className="kick" style={{ fontSize: 11 }}>
+                  <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#316863" }}>
                     {c.label}
                   </span>
                   {c.href ? (
                     <a
                       href={c.href}
-                      style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.4, textDecoration: "none", overflowWrap: "anywhere" }}
+                      style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.4, textDecoration: "none", overflowWrap: "break-word" }}
                       {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                     >
                       {c.value}

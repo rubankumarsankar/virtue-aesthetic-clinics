@@ -24,7 +24,7 @@ export default function FeaturedTreatmentsList({ services }: { services: PublicS
   const shown = services.filter((s) => filter === "All" || s.category === filter);
 
   return (
-    <section className="sec" style={{ paddingBlock: 120, background: "#fff" }}>
+    <section className="sec cv-mist" style={{ paddingBlock: 120, background: "#EEF4F2" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
         <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 32 }}>
           <SectionIntro
@@ -49,23 +49,24 @@ export default function FeaturedTreatmentsList({ services }: { services: PublicS
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid #DCE9E6" }}>
+        <div className="cv-fgrid">
           {shown.map((t, i) => (
-            // filter in the key remounts rows so the staggered fade-in replays on every filter change
-            <Link key={`${filter}-${t.slug}`} className="trow" href={t.link || "/contact"} style={{ animationDelay: `${i * 0.07}s` }}>
-              <div className="img" style={{ height: 80, borderRadius: 16, background: tints[i % tints.length] }}>
-                {t.imageUrl && <Photo src={t.imageUrl} alt={t.imageAlt} sizes="(max-width: 960px) 100vw, 120px" />}
+            // filter in the key remounts cards so the staggered pop-in replays on every filter change
+            <Link key={`${filter}-${t.slug}`} className="cv-fcard cv-pop" href={t.link || "/contact"} style={{ animationDelay: `${i * 0.07}s` }}>
+              <div className="fi img" style={{ background: tints[i % tints.length] }}>
+                {t.imageUrl && <Photo src={t.imageUrl} alt={t.imageAlt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" />}
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span className="kick" style={{ fontSize: 12 }}>
-                  {t.category}
+              <div className="fb">
+                <span className="fk">{t.category}</span>
+                <h3>{t.title}</h3>
+                <p>{t.summary}</p>
+                <span className="fa">
+                  Learn more{" "}
+                  <span aria-hidden="true">
+                    <ArrowRight size={16} />
+                  </span>
                 </span>
-                <h3 style={{ fontSize: 28, fontWeight: 600 }}>{t.title}</h3>
               </div>
-              <p style={{ fontSize: 15, lineHeight: 1.6, color: "#4A5F5C" }}>{t.summary}</p>
-              <span className="ra" aria-hidden="true">
-                <ArrowRight size={20} strokeWidth={2} />
-              </span>
             </Link>
           ))}
         </div>

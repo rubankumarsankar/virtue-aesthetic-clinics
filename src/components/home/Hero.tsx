@@ -1,28 +1,28 @@
 import BookButton from "@/components/booking/BookButton";
-import BookTrigger from "@/components/booking/BookTrigger";
+import RotatingBadge from "@/components/booking/RotatingBadge";
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
 
 const headline = [
-  { word: "Dermatologist-Led", delay: ".1s" },
-  { word: "Skin", delay: ".18s" },
-  { word: "&", delay: ".26s" },
-  { word: "Aesthetic", delay: ".34s", accent: true },
-  { word: "Care", delay: ".42s", accent: true },
-  { word: "in", delay: ".5s" },
-  { word: "Ambattur", delay: ".58s" },
+  { word: "Understand", delay: ".1s" },
+  { word: "Your", delay: ".17s" },
+  { word: "Skin.", delay: ".24s" },
+  { word: "Then", delay: ".31s", accent: true },
+  { word: "Choose", delay: ".38s" },
+  { word: "Your", delay: ".45s" },
+  { word: "Care.", delay: ".52s" },
 ];
 
 export default function Hero() {
   return (
-    <section id="top" className="sec hx-hero" style={{ paddingBlock: "64px 100px", overflow: "hidden" }}>
-      <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 28 }}>
+    <section id="top" className="sec hx-hero" style={{ paddingBlock: "56px 100px", overflow: "hidden" }}>
+      <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 26 }}>
         <span className="kick f1" style={{ animationDelay: ".05s" }}>
-          Expert Skin &amp; Aesthetic Care in Ambattur
+          Dermatologist-Led Skin &amp; Aesthetic Care in Ambattur
         </span>
-        <h1 className="h1" style={{ fontSize: 96, lineHeight: 0.98, fontWeight: 600, maxWidth: 1100 }}>
+        <h1 className="h1" style={{ fontSize: "clamp(52px, 7vw, 108px)", lineHeight: 0.95, maxWidth: 1120 }}>
           {headline.map(({ word, delay, accent }, i) => (
-            <span key={word}>
+            <span key={`${word}-${i}`}>
               {i > 0 && " "}
               <span className="w">
                 <span style={{ animationDelay: delay, ...(accent && { color: "#316863", fontStyle: "italic" }) }}>{word}</span>
@@ -30,22 +30,22 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p className="f1" style={{ fontSize: 19, lineHeight: 1.65, color: "#4A5F5C", maxWidth: 680 }}>
-          Your skin and hair concerns deserve the right attention. At Virtue Aesthetic Clinic, Ambattur, consultations begin with an
-          assessment of your concerns, followed by treatment options suited to your individual needs.
+        <p className="f1" style={{ fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.62, color: "#4A5F5C", maxWidth: 700 }}>
+          Consultations at Virtue Aesthetic Clinic begin with a dermatologist-led assessment, so you understand your skin, hair or
+          aesthetic concern, and the options that may suit you, before deciding anything.
         </p>
         <div className="f2" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
-          <BookButton />
+          <BookButton trackLocation="hero" />
           <Button href="/treatments" variant="b2">
             Explore Treatments
           </Button>
         </div>
       </div>
 
-      <div className="wrap f3" style={{ position: "relative", marginTop: 64 }}>
+      <div className="wrap f3" style={{ position: "relative", marginTop: 72 }}>
         <div
           className="hero-imgs"
-          style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr)", gap: 20, alignItems: "end" }}
+          style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr)", gap: 20, alignItems: "end" }}
         >
           <div className="img arch bob" style={{ height: 400, marginTop: 80 }}>
             <Photo
@@ -74,44 +74,19 @@ export default function Hero() {
             />
           </div>
         </div>
-        <RotatingBadge />
+        <span className="cv-chip hero-chip" style={{ left: "30%", bottom: 40 }}>
+          <i />
+          Consultations by appointment
+        </span>
+        <span className="cv-chip hero-chip" style={{ right: "26%", top: 60, animationDelay: "-3.5s" }}>
+          <i />
+          Ambattur, Chennai
+        </span>
+        <RotatingBadge id="ring-home" trackLocation="hero_badge" style={{ left: "50%", top: -74, marginLeft: -74 }} />
       </div>
-    </section>
-  );
-}
 
-function RotatingBadge() {
-  return (
-    <BookTrigger
-      aria-label="Book a consultation"
-      style={{
-        position: "absolute",
-        left: "50%",
-        top: -60,
-        marginLeft: -70,
-        width: 140,
-        height: 140,
-        borderRadius: "50%",
-        background: "#173532",
-        display: "grid",
-        placeItems: "center",
-        boxShadow: "0 20px 40px -16px rgba(23,53,50,.6)",
-        border: 0,
-        padding: 0,
-        cursor: "pointer",
-      }}
-    >
-      <svg className="badge" width={124} height={124} viewBox="0 0 124 124" aria-hidden="true" style={{ position: "absolute" }}>
-        <defs>
-          <path id="circ" d="M62,62 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
-        </defs>
-        <text fill="#D9B98A" fontSize={11.5} fontWeight={600} letterSpacing={2.6} style={{ fontFamily: "var(--body)" }}>
-          <textPath href="#circ">BOOK A CONSULTATION • AMBATTUR • </textPath>
-        </text>
-      </svg>
-      <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-        <path d="M7 17L17 7M8 7h9v9" />
-      </svg>
-    </BookTrigger>
+      {/* slow rotating glow behind the hero (last child so the scroll-linked headline rule still matches) */}
+      <div className="cv-glow" aria-hidden="true" style={{ width: 1000, height: 1000, left: "50%", top: -560, marginLeft: -500, zIndex: -1 }} />
+    </section>
   );
 }

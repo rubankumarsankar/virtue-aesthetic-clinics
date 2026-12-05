@@ -16,11 +16,14 @@ import HubFaq from "@/components/hub/HubFaq";
 import HubCta from "@/components/hub/HubCta";
 import TreatmentCategories from "@/components/treatments/TreatmentCategories";
 import BrowseByConcern from "@/components/treatments/BrowseByConcern";
+import TreatmentsBento from "@/components/treatments/TreatmentsBento";
 
 const title = "Skin, Hair & Aesthetic Treatments in Ambattur";
 const description =
   "Explore skin, hair, laser and aesthetic treatments at Virtue Aesthetic Clinic in Ambattur. Find the right service and arrange a dermatologist consultation.";
 const heroAlt = "Skin hair and aesthetic treatment consultation at Virtue Clinic Ambattur";
+/** Quick links under the hero; each jumps to Browse by Concern. */
+const popularConcerns = ["Pimples", "Acne scars", "Dark spots", "Hair fall", "Fine lines", "Double chin"];
 
 export const metadata: Metadata = pageMetadata({
   title: "Skin, Hair & Aesthetic Treatments in Ambattur | Virtue",
@@ -35,7 +38,7 @@ export const metadata: Metadata = pageMetadata({
  */
 function resolveTreatmentHrefs(): Record<string, string> {
   const names = new Set([
-    ...hubCategories.flatMap((c) => c.includes),
+    ...hubCategories.flatMap((c) => [...c.includes, ...c.hub.services.items.map((s) => s.title)]),
     ...bodyContouringCard.includes,
     ...concernRows.flatMap((r) => [r.start, ...r.related]),
   ]);
@@ -86,7 +89,17 @@ export default function TreatmentsPage() {
         chipKicker="Treatments"
         chipTitle={`${hubCategories.length} categories · ${totalServices} services`}
         badge="Find yours in one click"
-      />
+      >
+        <div className="cv-qrow">
+          <span style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase", color: "#5F7471" }}>Popular concerns</span>
+          {popularConcerns.map((c) => (
+            <a key={c} className="cv-qc" href="#browse-by-concern">
+              {c}
+            </a>
+          ))}
+        </div>
+      </HubHero>
+      <TreatmentsBento />
       <HubIntro
         kicker="Start here"
         title="How Our Treatments Are Organised"

@@ -45,6 +45,8 @@ export type HubContent = {
   intro: { kicker: string; title: string; paragraphs: string[] };
   services: { anchor: string; kicker: string; title: string; text: string; groups: string[]; items: HubService[] };
   assess: { kicker: string; title: string; image?: Img; imageAlt: string; tint: string; badge: string; rows: { title: string; text: string }[] };
+  /** "How a Consultation Works": three steps, shown between the assessment and the expectations cards. */
+  consult: { title: string; text: string }[];
   expect: { kicker: string; title: string; cards: HubCard[] };
   approach: { title: string; text: string };
   faqTitle: string;

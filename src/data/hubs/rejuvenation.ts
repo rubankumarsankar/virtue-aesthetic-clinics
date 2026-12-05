@@ -23,7 +23,7 @@ export const rejuvenationHub: HubContent = {
     badge: "Planned around your timeline",
   },
   intro: {
-    kicker: "What this covers",
+    kicker: "About this category",
     title: "Rejuvenation and Aesthetic Care",
     paragraphs: [
       "This category is for improving how your skin looks and feels: dullness, rough texture, congested pores, fine lines or early loss of firmness. It also includes cosmetic enhancements for brows, lashes and lips.",
@@ -61,6 +61,11 @@ export const rejuvenationHub: HubContent = {
       { title: "Medical Procedures and Cosmetic Services", text: "Peels, PRP and mesotherapy are medical procedures planned by a doctor. Brow, lash and lip enhancements are cosmetic services. [Confirm who performs each cosmetic service and their training.]" },
     ],
   },
+  consult: [
+    { title: "Share Your Goals", text: "Tell us what bothers you most about your skin, and whether you have a wedding or event coming up." },
+    { title: "Skin Assessment", text: "The doctor checks your skin type, concerns and history before suggesting any treatment." },
+    { title: "A Plan Around Your Timeline", text: "Options that may be considered are explained after assessment, with downtime, maintenance and possible side effects, so you can decide whether to proceed." },
+  ],
   expect: {
     kicker: "Planning",
     title: "Planning Your Rejuvenation Treatment",
