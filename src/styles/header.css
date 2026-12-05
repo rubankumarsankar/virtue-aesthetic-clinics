@@ -57,8 +57,12 @@
 .mm-wrap:hover .mm-grid li:nth-child(4),.mm-wrap:focus-within .mm-grid li:nth-child(4){transition-delay:.24s}
 
 .mm-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 24px;border-top:1px solid #DCE9E6}
-.mm-also{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:#4A5F5C;text-decoration:none;text-underline-offset:4px}
-.mm-also:hover{color:#173532;text-decoration:underline}
+/* "Body & Face Contouring": a label (not a hub) with three standalone pages */
+.mm-also{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14px;color:#4A5F5C}
+.mm-also-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#316863}
+.mm-also-links{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.mm-also-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #DCE9E6;color:#173532;font-weight:500;text-decoration:none;transition:background .25s,border-color .25s}
+.mm-also-links a:hover,.mm-also-links a:focus-visible{background:#EEF4F2;border-color:#B9D3CD}
 .mm-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#EEF4F2;color:#173532;font-size:14px;font-weight:600;text-decoration:none;transition:background .3s,color .3s}
 .mm-all:hover,.mm-all:focus-visible{background:#173532;color:#fff}
 
@@ -78,6 +82,10 @@
 .mnav-acc a small{font-size:12.5px;color:#8FB0AA}
 .mnav-acc a:hover{color:#fff}
 .mnav-acc a.mnav-all{color:#D9B98A;font-weight:600}
+.mnav-group{padding:10px 0 4px}
+.mnav-group-label{display:block;padding:0 0 4px 16px;border-left:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8FB0AA}
+.mnav-group ul{list-style:none;margin:0;padding:0}
+.mnav-group a{padding-left:28px;font-size:15px}
 .mnav-cta{width:100%}
 
 @media (max-width:960px){

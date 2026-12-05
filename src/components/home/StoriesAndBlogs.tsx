@@ -1,18 +1,28 @@
 import Link from "next/link";
-import { blogs } from "@/data/home";
+import { blogs, PATIENT_STORIES_PUBLISHED } from "@/data/home";
 import Button from "@/components/ui/Button";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import Words from "@/components/ui/Words";
 
 const cardTitle = { fontSize: 44, lineHeight: 1.05, fontWeight: 600 } as const;
 
+/**
+ * Patient stories + Phase 2 blog teaser. The stories card stays unpublished until genuine, permissioned
+ * feedback is supplied (PATIENT_STORIES_PUBLISHED); the blog card then fills the row on its own.
+ */
 export default function StoriesAndBlogs() {
   return (
-    <section id="stories" className="sec" style={{ paddingBlock: 120 }}>
-      <div className="wrap g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 28 }}>
-        <PatientStoriesCard />
-        <BlogsCard />
-      </div>
+    <section id={PATIENT_STORIES_PUBLISHED ? "stories" : undefined} className="sec" style={{ paddingBlock: 120 }}>
+      {PATIENT_STORIES_PUBLISHED ? (
+        <div className="wrap g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 28 }}>
+          <PatientStoriesCard />
+          <BlogsCard />
+        </div>
+      ) : (
+        <div className="wrap">
+          <BlogsCard wide />
+        </div>
+      )}
     </section>
   );
 }
@@ -45,18 +55,7 @@ function PatientStoriesCard() {
           Virtue Aesthetic Clinic.
         </p>
       </div>
-      <div
-        style={{
-          border: "1.5px dashed rgba(255,255,255,.3)",
-          borderRadius: 20,
-          padding: 20,
-          fontSize: 14,
-          lineHeight: 1.6,
-          color: "#C9DBD7",
-        }}
-      >
-        Slot for genuine, permissioned patient feedback — keep hidden until approved stories are supplied.
-      </div>
+      {/* Add approved, permissioned patient feedback here — faithful to what the patient said, no implied typical outcomes. */}
       <div>
         <Button href="/patient-stories/" variant="b3">
           Read Patient Stories
@@ -66,14 +65,10 @@ function PatientStoriesCard() {
   );
 }
 
-function BlogsCard() {
-  return (
-    <div
-      id="blogs"
-      className="rv card-pad"
-      style={{ background: "#EEF4F2", borderRadius: 32, padding: 48, display: "flex", flexDirection: "column", gap: 20 }}
-    >
-      <span className="kick">Learn · Phase 2</span>
+function BlogsCard({ wide = false }: { wide?: boolean }) {
+  const intro = (
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <span className="kick">Learn</span>
       <h2 className="h2" style={cardTitle}>
         <Words text="Learn More About Your Skin & Hair" />
       </h2>
@@ -81,29 +76,58 @@ function BlogsCard() {
         Understanding your skin and hair concerns can help you have more informed conversations during a consultation. Explore
         educational articles covering common skin conditions, hair concerns, aesthetic procedures and treatment-related questions.
       </p>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        {blogs.map((b) => (
-          <Link
-            key={b.title}
-            href="/blogs/"
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 16,
-              padding: "16px 0",
-              borderTop: "1px solid #C4D8D4",
-              textDecoration: "none",
-              font: "500 17px var(--display)",
-            }}
-          >
-            {b.title} <ArrowUpRight size={18} />
-          </Link>
-        ))}
-      </div>
-      <Link href="/blogs/" style={{ fontWeight: 600, fontSize: 15 }}>
+      {wide && <ExploreArticles />}
+    </div>
+  );
+
+  // Phase 2: suggested topics only — every card points to the /blogs/ placeholder until articles are published.
+  const list = (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      {blogs.map((b) => (
+        <Link
+          key={b.title}
+          href="/blogs/"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 16,
+            padding: "16px 0",
+            borderTop: "1px solid #C4D8D4",
+            textDecoration: "none",
+            font: "500 17px var(--display)",
+          }}
+        >
+          {b.title} <ArrowUpRight size={18} />
+        </Link>
+      ))}
+    </div>
+  );
+
+  return (
+    <div
+      id="blogs"
+      className={`rv card-pad${wide ? " learn-wide" : ""}`}
+      style={{
+        background: "#EEF4F2",
+        borderRadius: 32,
+        padding: 48,
+        ...(!wide && { display: "flex", flexDirection: "column", gap: 20 }),
+      }}
+    >
+      {intro}
+      {list}
+      {!wide && <ExploreArticles />}
+    </div>
+  );
+}
+
+function ExploreArticles() {
+  return (
+    <div>
+      <Button href="/blogs/" variant="b2">
         Explore More Articles
-      </Link>
+      </Button>
     </div>
   );
 }

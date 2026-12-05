@@ -6,12 +6,14 @@ import BookTrigger from "@/components/booking/BookTrigger";
 import { ArrowRight, SearchIcon } from "@/components/ui/Icons";
 import { concernRows } from "@/data/treatments-hub";
 
-/** Searchable concern → treatment guide. Hrefs are resolved on the server and passed in. */
+/**
+ * Searchable concern → treatment guide, built as a real table (cards on mobile).
+ * Hrefs are resolved on the server and list only built pages; other names render as plain text.
+ */
 export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, string> }) {
   const [q, setQ] = useState("");
   const query = useDeferredValue(q).trim().toLowerCase();
   const rows = concernRows.filter((r) => !query || `${r.concern} ${r.start} ${r.related.join(" ")}`.toLowerCase().includes(query));
-  const href = (name: string) => hrefs[name] ?? "/treatments";
 
   return (
     <section id="browse-by-concern" className="sec" style={{ paddingBlock: 110, background: "#EEF4F2" }}>
@@ -57,18 +59,28 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
                       {r.concern}
                     </td>
                     <td data-label="Start here">
-                      <Link className="hb-start" href={href(r.start)} data-track="concern_table_click" data-track-label={`${r.concern} → ${r.start}`}>
-                        {r.start} <ArrowRight size={14} />
-                      </Link>
+                      {hrefs[r.start] ? (
+                        <Link className="hb-start" href={hrefs[r.start]} data-track="concern_table_click" data-track-label={`${r.concern} → ${r.start}`}>
+                          {r.start} <ArrowRight size={14} />
+                        </Link>
+                      ) : (
+                        <span className="hb-start off">{r.start}</span>
+                      )}
                     </td>
                     <td data-label="Related treatments">
                       {r.related.length ? (
                         <div className="hb-rel">
-                          {r.related.map((n) => (
-                            <Link key={n} href={href(n)} data-track="concern_table_click" data-track-label={`${r.concern} → ${n}`}>
-                              {n}
-                            </Link>
-                          ))}
+                          {r.related.map((n) =>
+                            hrefs[n] ? (
+                              <Link key={n} href={hrefs[n]} data-track="concern_table_click" data-track-label={`${r.concern} → ${n}`}>
+                                {n}
+                              </Link>
+                            ) : (
+                              <span key={n} className="hb-inc-off">
+                                {n}
+                              </span>
+                            ),
+                          )}
                         </div>
                       ) : (
                         <span className="hb-none">–</span>

@@ -54,10 +54,11 @@ export default function Hero() {
               sizes="(max-width: 960px) 100vw, 360px"
             />
           </div>
+          {/* Banner image: replace with the real clinic reception photograph (alt text is from the approved SEO brief) */}
           <div className="img" style={{ height: 500, borderRadius: 36, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)" }}>
             <Photo
               src="/hero/02-center-dermatology-consultation.png"
-              alt="Dermatologist discussing skincare with a patient at Virtue Aesthetic Clinic, Ambattur"
+              alt="Virtue Aesthetic Clinic in Ambattur Chennai clinic reception"
               sizes="(max-width: 960px) 100vw, 540px"
               eager
             />

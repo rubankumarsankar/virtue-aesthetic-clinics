@@ -1,9 +1,79 @@
-import { BODY_CONTOURING_PATH, hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
+import { bodyFaceContouring } from "./home";
+import { hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
 import type { HubContent, Img } from "./hubs/types";
+
+/**
+ * Treatments hub (/treatments) — content per the 03-Dec-2026 brief.
+ * Treatment names are resolved to URLs with `treatmentUrls` (brief, section 8). The page only renders a link when
+ * that page exists (see `resolveTreatmentHrefs` in the page), so names light up automatically as pages are built.
+ */
+
+/** Brief section 8: link text → destination. IV Glutathione is deliberately absent until medically approved. */
+export const treatmentUrls: Record<string, string> = {
+  // Skin & Dermatology
+  "Acne Treatment": "/treatments/skin/acne-treatment",
+  "Acne Scar Treatment": "/treatments/skin/acne-scar-treatment",
+  "Pigmentation Treatment": "/treatments/skin/pigmentation-treatment",
+  "Melasma Treatment": "/treatments/skin/melasma-treatment",
+  "Eczema Treatment": "/treatments/skin/eczema-treatment",
+  "Psoriasis Treatment": "/treatments/skin/psoriasis-treatment",
+  "Vitiligo Treatment": "/treatments/skin/vitiligo-treatment",
+  "Scar Revision": "/treatments/skin/scar-revision",
+  "Wart & Skin Tag Removal": "/treatments/skin/wart-skin-tag-removal",
+  "Tan Removal": "/treatments/skin/tan-removal",
+  "Stretch Mark Treatment": "/treatments/skin/stretch-mark-treatment",
+  // Hair & Scalp
+  "Hair Fall & Hair Loss Treatment": "/treatments/hair/hair-loss-treatment",
+  "Hair Transplant": "/treatments/hair/hair-transplant",
+  "PRP Hair Treatment": "/treatments/hair/prp-hair-treatment",
+  "Scalp Micropigmentation": "/treatments/hair/scalp-micropigmentation",
+  "Hair Boosters": "/treatments/hair/hair-boosters",
+  // Laser & Energy-Based
+  "Laser Hair Removal": "/treatments/laser/laser-hair-reduction",
+  "CO2 Laser Treatment": "/treatments/laser/co2-laser-treatment",
+  "Pico Laser Treatment": "/treatments/laser/pico-laser-treatment",
+  "Carbon Laser Treatment": "/treatments/laser/carbon-laser-treatment",
+  "Laser Tattoo Removal": "/treatments/laser/laser-tattoo-removal",
+  "HIFU Treatment": "/treatments/laser/hifu-treatment",
+  "RF Skin Tightening": "/treatments/laser/radiofrequency-skin-treatment",
+  "RF Microneedling (MNRF)": "/treatments/laser/rf-microneedling",
+  // Skin Rejuvenation & Aesthetics
+  "Chemical Peel Treatment": "/treatments/skin-rejuvenation/chemical-peel-treatment",
+  "Facial Treatments": "/treatments/skin-rejuvenation/facial-treatments",
+  Dermaplaning: "/treatments/skin-rejuvenation/dermaplaning",
+  "PRP Facial Treatment": "/treatments/skin-rejuvenation/prp-facial",
+  "Celebrity Facial (ZO Medical-Grade)": "/treatments/skin-rejuvenation/celebrity-facial",
+  "Skin Boosters": "/treatments/skin-rejuvenation/skin-boosters",
+  "Botox (Anti-Wrinkle Injections)": "/treatments/skin-rejuvenation/botox-treatment",
+  "Dermal Fillers": "/treatments/skin-rejuvenation/dermal-fillers",
+  "Thread Lift": "/treatments/skin-rejuvenation/thread-lift",
+  "Anti-Aging Treatments": "/treatments/skin-rejuvenation/anti-aging-treatments",
+  "Skin Tightening & Lifting": "/treatments/skin-rejuvenation/skin-tightening-lifting",
+  "Brow Enhancement": "/treatments/skin-rejuvenation/brow-enhancement",
+  "Lash Enhancement": "/treatments/skin-rejuvenation/lash-enhancement",
+  "Lip Pigmentation Treatment": "/treatments/skin-rejuvenation/lip-pigmentation",
+  "Pre-Bridal & Pre-Wedding Treatment": "/treatments/skin-rejuvenation/pre-bridal-treatment",
+  "Celebrity Age Reversal": "/treatments/skin-rejuvenation/celebrity-age-reversal",
+  // Body & Face Contouring (standalone pages, no hub)
+  "Body Contouring": "/treatments/body-contouring",
+  "Lipolysis Treatment": "/treatments/lipolysis-treatment",
+  "Double Chin Reduction": "/treatments/double-chin-reduction",
+};
+
+/**
+ * Interim targets while a renamed service still lives at its earlier URL. Used only when the brief's URL is not
+ * built yet; delete an entry once the hub data moves the service to its new slug.
+ */
+export const interimTreatmentUrls: Record<string, string> = {
+  "Wart & Skin Tag Removal": "/treatments/skin/wart-removal",
+  "Skin Tightening & Lifting": "/treatments/skin-rejuvenation/skin-tightening",
+};
 
 export type HubCategoryCard = {
   hub: HubContent;
   text: string;
+  /** Number of services per the brief — update if the clinic removes a service before launch. */
+  serviceCount: number;
   includes: string[];
   cta: string;
   image: Img;
@@ -13,7 +83,8 @@ export type HubCategoryCard = {
 export const hubCategories: HubCategoryCard[] = [
   {
     hub: skinHub,
-    text: "Medical and cosmetic care for acne, scars, pigmentation, melasma, eczema, psoriasis, vitiligo, warts, tanning and stretch marks.",
+    text: "Medical and cosmetic care for acne, scars, pigmentation, melasma, eczema, psoriasis, vitiligo, warts, skin tags, tanning and stretch marks.",
+    serviceCount: 11,
     includes: ["Acne Treatment", "Pigmentation Treatment", "Eczema Treatment"],
     cta: "Explore Skin Treatments",
     image: { src: "/images/treatments_hub/skin-dermatology.jpg", alt: "Dermatologist consulting a patient" },
@@ -21,15 +92,17 @@ export const hubCategories: HubCategoryCard[] = [
   },
   {
     hub: hairHub,
-    text: "Assessment and treatment for hair fall, thinning and hair restoration, from PRP and mesotherapy to hair transplant and scalp micropigmentation.",
-    includes: ["Hair Fall & Hair Loss Treatment", "PRP Hair Treatment", "Hair Transplant"],
+    text: "Assessment and treatment for hair fall, thinning and hair restoration, from PRP and hair boosters (mesotherapy and exosomes) to hair transplant and scalp micropigmentation.",
+    serviceCount: 5,
+    includes: ["Hair Fall & Hair Loss Treatment", "Hair Boosters", "Hair Transplant"],
     cta: "Explore Hair Treatments",
     image: { src: "/images/treatments_hub/hair-scalp.jpg", alt: "Hair and scalp assessment at the clinic" },
     tint: "linear-gradient(160deg,#F1E4D4,#D2A98F)",
   },
   {
     hub: laserHub,
-    text: "Laser, radiofrequency and ultrasound procedures for hair reduction, scars, pigmentation, tattoos and skin tightening.",
+    text: "Laser, radiofrequency and ultrasound procedures for hair reduction, acne scars (including RF microneedling, also called MNRF), pigmentation, tattoos and skin tightening.",
+    serviceCount: 8,
     includes: ["Laser Hair Removal", "CO2 Laser Treatment", "HIFU Treatment"],
     cta: "Explore Laser Treatments",
     image: { src: "/images/treatments_hub/laser-energy.jpg", alt: "The clinic's laser equipment" },
@@ -37,44 +110,51 @@ export const hubCategories: HubCategoryCard[] = [
   },
   {
     hub: rejuvenationHub,
-    text: "Peels, facials, PRP facials and other options for dull, ageing or congested skin, plus brow, lash and lip enhancement.",
-    includes: ["Chemical Peel Treatment", "Anti-Aging Treatments", "Skin Tightening Treatment"],
+    text: "Facials including the ZO medical-grade celebrity facial, peels, dermaplaning, injectables (Botox, dermal fillers, thread lift and skin boosters), skin tightening and lifting, brow, lash and lip enhancement, and pre-bridal and age reversal programmes.",
+    serviceCount: 17,
+    includes: ["Skin Boosters", "Botox (Anti-Wrinkle Injections)", "Celebrity Facial (ZO Medical-Grade)"],
     cta: "Explore Skin Rejuvenation",
     image: { src: "/images/treatments_hub/skin-rejuvenation.jpg", alt: "Skin rejuvenation consultation" },
     tint: "linear-gradient(160deg,#D5E6E2,#8DB8B0)",
   },
 ];
 
+/** Body & Face Contouring: a label grouping three standalone pages — not a fifth category, no hub page. */
 export const bodyContouringCard = {
-  title: "Body Contouring",
-  href: BODY_CONTOURING_PATH,
-  text: "Body contouring for selected areas of the body, offered as a standalone service. It is not a weight-loss treatment. [Confirm the technology used.]",
+  title: bodyFaceContouring.label,
+  href: "/treatments/body-contouring",
+  text: "Non-surgical contouring for selected areas of the body and face, using cryolipolysis, radiofrequency and ultrasound cavitation, plus lipolysis injections and double chin reduction. These are not weight-loss treatments.",
+  includes: ["Body Contouring", "Lipolysis Treatment", "Double Chin Reduction"],
   cta: "Explore Body Contouring",
   image: { src: "/images/treatments_hub/body-contouring.png", alt: "Body contouring consultation at Virtue Aesthetic Clinic" },
 };
 
-export const totalServices = hubCategories.reduce((n, c) => n + c.hub.services.items.length, 0);
+export const totalServices = hubCategories.reduce((n, c) => n + c.serviceCount, 0);
 
-/** Concern → first page to read → related options a doctor may discuss. */
+/** Brief section 5: concern → first page to read → related options a doctor may discuss. */
 export const concernRows: { concern: string; start: string; related: string[] }[] = [
-  { concern: "Pimples and breakouts", start: "Acne Treatment", related: ["Chemical Peel Treatment", "Skin Exfoliation & Extraction"] },
-  { concern: "Acne scars", start: "Acne Scar Treatment", related: ["CO2 Laser Treatment", "RF Microneedling", "MNRF Treatment"] },
+  { concern: "Pimples and breakouts", start: "Acne Treatment", related: ["Chemical Peel Treatment", "Facial Treatments"] },
+  { concern: "Acne scars", start: "Acne Scar Treatment", related: ["CO2 Laser Treatment", "RF Microneedling (MNRF)"] },
   { concern: "Scars from injury or surgery", start: "Scar Revision", related: ["CO2 Laser Treatment"] },
   { concern: "Dark spots and uneven tone", start: "Pigmentation Treatment", related: ["Melasma Treatment", "Pico Laser Treatment", "Chemical Peel Treatment"] },
-  { concern: "Oily skin and enlarged pores", start: "Carbon Laser Treatment", related: ["Chemical Peel Treatment", "Skin Exfoliation & Extraction"] },
+  { concern: "Oily skin and enlarged pores", start: "Carbon Laser Treatment", related: ["Chemical Peel Treatment", "Facial Treatments"] },
   { concern: "Sun tan", start: "Tan Removal", related: ["Chemical Peel Treatment"] },
   { concern: "Itchy, dry or scaly skin", start: "Eczema Treatment", related: ["Psoriasis Treatment"] },
   { concern: "White patches on the skin", start: "Vitiligo Treatment", related: [] },
-  { concern: "Warts or skin growths", start: "Wart Removal", related: [] },
+  { concern: "Warts, skin tags or skin growths", start: "Wart & Skin Tag Removal", related: [] },
   { concern: "Stretch marks", start: "Stretch Mark Treatment", related: [] },
-  { concern: "Hair fall or thinning", start: "Hair Fall & Hair Loss Treatment", related: ["PRP Hair Treatment", "Hair Mesotherapy"] },
+  { concern: "Hair fall or thinning", start: "Hair Fall & Hair Loss Treatment", related: ["Hair Boosters", "PRP Hair Treatment"] },
   { concern: "Bald patches or a receding hairline", start: "Hair Transplant", related: ["Scalp Micropigmentation"] },
   { concern: "Unwanted body or facial hair", start: "Laser Hair Removal", related: [] },
   { concern: "A tattoo you want removed", start: "Laser Tattoo Removal", related: ["Pico Laser Treatment"] },
-  { concern: "Fine lines and dull skin", start: "Anti-Aging Treatments", related: ["PRP Facial Treatment", "Facial Mesotherapy", "Facial Treatments"] },
-  { concern: "Loose or sagging skin", start: "Skin Tightening Treatment", related: ["HIFU Treatment", "RF Skin Tightening"] },
+  { concern: "Fine lines and wrinkles", start: "Anti-Aging Treatments", related: ["Botox (Anti-Wrinkle Injections)", "Skin Boosters", "Celebrity Age Reversal"] },
+  { concern: "Dull, tired or rough skin", start: "Facial Treatments", related: ["Celebrity Facial (ZO Medical-Grade)", "Dermaplaning", "PRP Facial Treatment"] },
+  { concern: "Lost volume, thin lips or hollow under-eyes", start: "Dermal Fillers", related: ["Skin Boosters"] },
+  { concern: "Loose or sagging skin", start: "Skin Tightening & Lifting", related: ["HIFU Treatment", "RF Skin Tightening", "Thread Lift"] },
   { concern: "Brows, lashes or lip colour", start: "Brow Enhancement", related: ["Lash Enhancement", "Lip Pigmentation Treatment"] },
-  { concern: "Body shape in specific areas", start: "Body Contouring", related: [] },
+  { concern: "Preparing for a wedding", start: "Pre-Bridal & Pre-Wedding Treatment", related: ["Celebrity Facial (ZO Medical-Grade)", "Skin Boosters"] },
+  { concern: "Stubborn fat in specific body areas", start: "Body Contouring", related: ["Lipolysis Treatment"] },
+  { concern: "Double chin", start: "Double Chin Reduction", related: ["Lipolysis Treatment"] },
 ];
 
 export const treatmentsHubFaqs = [

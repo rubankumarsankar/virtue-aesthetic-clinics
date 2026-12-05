@@ -1,4 +1,5 @@
-import { BODY_CONTOURING_PATH, hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
+import { bodyFaceContouring } from "./home";
+import { hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
 
 export type NavItem = { label: string; href: string };
 
@@ -7,8 +8,7 @@ export const mainNav: NavItem[] = [
   { label: "About Us", href: "/#about" },
   { label: "Treatments", href: "/treatments" },
   { label: "Our Doctors", href: "/#doctors" },
-  { label: "Patient Stories", href: "/#stories" },
-  { label: "Blogs", href: "/#blogs" },
+  { label: "Patient Stories", href: "/patient-stories/" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -19,7 +19,7 @@ export type MegaCategory = {
   href: string;
 };
 
-/** The four treatment categories shown in the mega menu (Body Contouring is listed separately, not as a fifth category). */
+/** The four treatment categories shown in the mega menu (Body & Face Contouring is a separate label, not a fifth category). */
 export const megaCategories: MegaCategory[] = [
   {
     title: "Skin & Dermatology",
@@ -29,7 +29,7 @@ export const megaCategories: MegaCategory[] = [
   },
   {
     title: "Hair & Scalp",
-    description: "Hair loss, hair transplant, PRP and scalp treatments",
+    description: "Hair loss, hair boosters, PRP and hair transplant",
     serviceCount: hairHub.services.items.length,
     href: "/treatments/hair",
   },
@@ -41,11 +41,15 @@ export const megaCategories: MegaCategory[] = [
   },
   {
     title: "Skin Rejuvenation & Aesthetics",
-    description: "Peels, facials, PRP facial, anti-ageing and more",
+    description: "Facials, peels, skin boosters, injectables and more",
     serviceCount: rejuvenationHub.services.items.length,
     href: "/treatments/skin-rejuvenation",
   },
 ];
 
 export const treatmentsHub: NavItem = { label: "View All Treatments", href: "/treatments" };
-export const bodyContouring: NavItem = { label: "Body Contouring", href: BODY_CONTOURING_PATH };
+/** "Body & Face Contouring": a label with three standalone pages (no hub page). */
+export const bodyContouringGroup: { label: string; links: NavItem[] } = {
+  label: bodyFaceContouring.label,
+  links: bodyFaceContouring.links.map((l) => ({ label: l.label, href: l.link })),
+};

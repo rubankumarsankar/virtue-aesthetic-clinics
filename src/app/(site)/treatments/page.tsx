@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import { hubCategories, treatmentsHubFaqs, totalServices } from "@/data/treatments-hub";
-import { BODY_CONTOURING_PATH, serviceIndex } from "@/data/hubs";
-import { absoluteUrl, breadcrumbSchema, faqSchema, graph, liveUrl, pageMetadata, webPageSchema } from "@/lib/seo";
+import {
+  bodyContouringCard,
+  concernRows,
+  hubCategories,
+  interimTreatmentUrls,
+  totalServices,
+  treatmentsHubFaqs,
+  treatmentUrls,
+} from "@/data/treatments-hub";
+import { absoluteUrl, breadcrumbSchema, faqSchema, graph, isLiveRoute, liveUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import HubHero from "@/components/hub/HubHero";
 import HubIntro from "@/components/hub/HubIntro";
@@ -12,16 +19,38 @@ import BrowseByConcern from "@/components/treatments/BrowseByConcern";
 
 const title = "Skin, Hair & Aesthetic Treatments in Ambattur";
 const description =
-  "Browse skin & dermatology, hair & scalp, laser and skin rejuvenation treatments at Virtue Aesthetic Clinic, Ambattur — by category or by concern — and understand what to discuss during your consultation.";
+  "Explore skin, hair, laser and aesthetic treatments at Virtue Aesthetic Clinic in Ambattur. Find the right service and arrange a dermatologist consultation.";
+const heroAlt = "Skin hair and aesthetic treatment consultation at Virtue Clinic Ambattur";
 
 export const metadata: Metadata = pageMetadata({
   title: "Skin, Hair & Aesthetic Treatments in Ambattur | Virtue",
-  description: "Explore skin, hair, laser and aesthetic treatments at Virtue Aesthetic Clinic in Ambattur. Find the right service and arrange a dermatologist consultation.",
+  description,
   path: "/treatments",
   absoluteTitle: true,
 });
 
+/**
+ * Treatment name → URL, only for pages that are built (brief URL first, then an interim URL for renamed services).
+ * Names without a built page render as plain text, so the page never links to a 404.
+ */
+function resolveTreatmentHrefs(): Record<string, string> {
+  const names = new Set([
+    ...hubCategories.flatMap((c) => c.includes),
+    ...bodyContouringCard.includes,
+    ...concernRows.flatMap((r) => [r.start, ...r.related]),
+  ]);
+  const hrefs: Record<string, string> = {};
+  for (const name of names) {
+    const href = [treatmentUrls[name], interimTreatmentUrls[name]].find((u) => u && isLiveRoute(u));
+    if (href) hrefs[name] = href;
+  }
+  return hrefs;
+}
+
 export default function TreatmentsPage() {
+  const hrefs = resolveTreatmentHrefs();
+  const doctorsHref = isLiveRoute("/doctors") ? "/doctors" : "/#doctors";
+
   return (
     <>
       <JsonLd
@@ -36,9 +65,9 @@ export default function TreatmentsPage() {
             "@id": `${absoluteUrl("/treatments")}#categories`,
             name: "Treatment categories at Virtue Aesthetic Clinic",
             itemListElement: [
-              ...hubCategories.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.hub.name, description: c.text, url: liveUrl(c.hub.path) })),
-              { "@type": "ListItem", position: hubCategories.length + 1, name: "Body Contouring", url: liveUrl(BODY_CONTOURING_PATH) },
-            ],
+              ...hubCategories.map((c) => ({ name: c.hub.name, description: c.text, url: liveUrl(c.hub.path) })),
+              ...bodyContouringCard.includes.map((name) => ({ name, url: liveUrl(treatmentUrls[name] ?? "") })),
+            ].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
           },
           faqSchema(treatmentsHubFaqs, absoluteUrl("/treatments")),
         )}
@@ -51,8 +80,8 @@ export default function TreatmentsPage() {
         lead="Browse treatment options by concern and understand what to discuss during your consultation."
         bookLabel="Book a Consultation"
         secondary={{ label: "Browse by Concern", href: "#browse-by-concern" }}
-        image={{ src: "/images/treatments_hub/treatments-hero.jpg", alt: "Skin, hair and aesthetic treatment consultation at Virtue Clinic, Ambattur" }}
-        imageAlt="Skin, hair and aesthetic treatment consultation at Virtue Clinic, Ambattur"
+        image={{ src: "/images/treatments_hub/treatments-hero.jpg", alt: heroAlt }}
+        imageAlt={heroAlt}
         tint="linear-gradient(120deg,#B9D3CD 0%,#6FA39B 60%,#316863 100%)"
         chipKicker="Treatments"
         chipTitle={`${hubCategories.length} categories · ${totalServices} services`}
@@ -62,7 +91,7 @@ export default function TreatmentsPage() {
         kicker="Start here"
         title="How Our Treatments Are Organised"
         paragraphs={[
-          "Treatments at Virtue Aesthetic Clinic, Ambattur, are grouped into four categories, with Body Contouring offered as a separate service. Choose a category if you know the type of care you want. If you only know the concern, use Browse by Concern below.",
+          "Treatments at Virtue Aesthetic Clinic, Ambattur, are grouped into four categories, with Body Contouring, Lipolysis and Double Chin Reduction offered as standalone body and face contouring services. Choose a category if you know the type of care you want. If you only know the concern, use Browse by Concern below.",
         ]}
         padding="90px 40px"
         after={
@@ -76,14 +105,14 @@ export default function TreatmentsPage() {
           </div>
         }
       />
-      <TreatmentCategories />
-      <BrowseByConcern hrefs={serviceIndex} />
+      <TreatmentCategories hrefs={hrefs} />
+      <BrowseByConcern hrefs={hrefs} />
       <HubFaq title="Questions About Choosing a Treatment" faqs={treatmentsHubFaqs} />
       <HubCta
         title="Not Sure Where to Start?"
         text="Book a consultation and describe your concern. The doctor will explain which of these options, if any, suits you."
         bookLabel="Book a Consultation"
-        extraLink={{ label: "Meet Our Doctors →", href: "/#doctors" }}
+        extraLink={{ label: "Meet Our Doctors →", href: doctorsHref }}
       />
     </>
   );

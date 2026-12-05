@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, quickLinks } from "@/data/home";
+import { bodyFaceContouring, categories, quickLinks } from "@/data/home";
 import { clinic } from "@/data/site";
 import SmartLink from "@/components/ui/SmartLink";
 
@@ -41,11 +41,22 @@ export default function Footer() {
 
           <div style={columnStyle}>
             <h4 style={headingStyle}>Treatments</h4>
-            {categories.map((c) => (
-              <Link key={c.title} href={c.link}>
-                {c.title}
-              </Link>
-            ))}
+            {categories
+              .filter((c) => !c.subLinks)
+              .map((c) => (
+                <Link key={c.title} href={c.link}>
+                  {c.title}
+                </Link>
+              ))}
+            {/* Body & Face Contouring is a label (no hub page) grouping three standalone pages */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span style={{ fontSize: 14, color: "#fff" }}>{bodyFaceContouring.label}</span>
+              {bodyFaceContouring.links.map((l) => (
+                <Link key={l.link} href={l.link} style={{ paddingLeft: 12, borderLeft: "1px solid rgba(255,255,255,.18)" }}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           <address style={{ ...columnStyle, fontStyle: "normal" }}>

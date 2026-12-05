@@ -16,9 +16,9 @@ export const siteConfig = {
   shortName: "Virtue Clinic",
   locale: "en_IN",
   language: "en-IN",
-  title: "Skin & Aesthetic Clinic in Ambattur, Chennai | Virtue",
+  title: "Virtue Aesthetic Clinic | Dermatologist in Ambattur, Chennai",
   description:
-    "Dermatologist-led skin, hair and aesthetic care in Ambattur, Chennai. Consultations for acne, pigmentation, hair loss, laser treatments and skin rejuvenation.",
+    "Consult dermatologists at Virtue Aesthetic Clinic, Ambattur for skin, hair and aesthetic concerns. Explore treatments and book a consultation.",
   keywords: [
     "skin clinic in Ambattur",
     "dermatologist in Ambattur",
@@ -49,6 +49,8 @@ export const liveRoutes = new Set([
   ...servicePagePaths,
 ]);
 const normalise = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+/** True if the route is built (trailing slash ignored). */
+export const isLiveRoute = (path: string) => liveRoutes.has(normalise(path));
 /** Absolute URL only if the page exists — avoids pointing crawlers at 404s. */
 export const liveUrl = (path: string) => (liveRoutes.has(normalise(path)) ? absoluteUrl(normalise(path)) : undefined);
 

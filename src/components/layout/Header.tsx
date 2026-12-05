@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, type KeyboardEvent } from "react";
 import BookButton from "@/components/booking/BookButton";
 import { ArrowRight, ChevronDown, CloseIcon, MenuIcon } from "@/components/ui/Icons";
-import { bodyContouring, mainNav, megaCategories, treatmentsHub } from "@/data/navigation";
+import { bodyContouringGroup, mainNav, megaCategories, treatmentsHub } from "@/data/navigation";
 import { track } from "@/lib/track";
 
 /** Real routes get the "current page" pill; home-page anchors ("/#about") never do. */
@@ -101,9 +101,26 @@ export default function Header() {
                     </ul>
                   </div>
                   <div className="mm-bar">
-                    <Link href={bodyContouring.href} className="mm-also" onClick={closeMega}>
-                      Also available: {bodyContouring.label} <span aria-hidden="true">→</span>
-                    </Link>
+                    <div className="mm-also" role="group" aria-labelledby="mm-bfc-label">
+                      <span id="mm-bfc-label" className="mm-also-label">
+                        {bodyContouringGroup.label}
+                      </span>
+                      <ul className="mm-also-links">
+                        {bodyContouringGroup.links.map((l) => (
+                          <li key={l.href}>
+                            <Link
+                              href={l.href}
+                              onClick={() => {
+                                track("mega_menu_category_click", { category: l.label });
+                                closeMega();
+                              }}
+                            >
+                              {l.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                     <Link
                       href={treatmentsHub.href}
                       className="mm-all"
@@ -184,10 +201,25 @@ export default function Header() {
                             </Link>
                           </li>
                         ))}
-                        <li>
-                          <Link href={bodyContouring.href} onClick={() => setMenuOpen(false)}>
-                            {bodyContouring.label}
-                          </Link>
+                        <li className="mnav-group">
+                          <span className="mnav-group-label" id="mnav-bfc-label">
+                            {bodyContouringGroup.label}
+                          </span>
+                          <ul aria-labelledby="mnav-bfc-label">
+                            {bodyContouringGroup.links.map((l) => (
+                              <li key={l.href}>
+                                <Link
+                                  href={l.href}
+                                  onClick={() => {
+                                    track("mega_menu_category_click", { category: l.label, location: "mobile_menu" });
+                                    setMenuOpen(false);
+                                  }}
+                                >
+                                  {l.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </li>
                         <li>
                           <Link
