@@ -12,8 +12,9 @@ import { track } from "@/lib/track";
 /** Real routes get the "current page" pill; home-page anchors ("/#about") never do. */
 const isCurrent = (href: string, pathname: string) => {
   if (href.includes("#")) return false;
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const h = href.replace(/\/+$/, "") || "/";
+  if (h === "/") return pathname === "/";
+  return pathname === h || pathname.startsWith(`${h}/`);
 };
 
 export default function Header() {
@@ -27,7 +28,8 @@ export default function Header() {
 
   const setMenuOpen = (open: boolean) => {
     setMenuOpenedOn(open ? pathname : null);
-    if (!open) setTreatmentsOpen(false);
+    // On a treatments page, open the category list so the current category is visible.
+    setTreatmentsOpen(open && isCurrent(treatmentsHub.href, pathname));
   };
 
   const closeMega = () => {
@@ -84,13 +86,17 @@ export default function Header() {
                         <li key={c.title}>
                           <Link
                             href={c.href}
-                            className="mm-cat"
+                            className={`mm-cat${isCurrent(c.href, pathname) ? " on" : ""}`}
+                            aria-current={isCurrent(c.href, pathname) ? "page" : undefined}
                             onClick={() => {
                               track("mega_menu_category_click", { category: c.title });
                               closeMega();
                             }}
                           >
-                            <span className="mm-cat-title">{c.title}</span>
+                            <span className="mm-cat-title">
+                              {c.title}
+                              {isCurrent(c.href, pathname) && <span className="mm-here">You are here</span>}
+                            </span>
                             <span className="mm-cat-desc">{c.description}</span>
                             <span className="mm-cat-count">
                               {c.serviceCount} services <span aria-hidden="true">→</span>
@@ -110,6 +116,8 @@ export default function Header() {
                           <li key={l.href}>
                             <Link
                               href={l.href}
+                              className={isCurrent(l.href, pathname) ? "on" : undefined}
+                              aria-current={isCurrent(l.href, pathname) ? "page" : undefined}
                               onClick={() => {
                                 track("mega_menu_category_click", { category: l.label });
                                 closeMega();
@@ -191,6 +199,7 @@ export default function Header() {
                           <li key={c.title}>
                             <Link
                               href={c.href}
+                              aria-current={isCurrent(c.href, pathname) ? "page" : undefined}
                               onClick={() => {
                                 track("mega_menu_category_click", { category: c.title, location: "mobile_menu" });
                                 setMenuOpen(false);
@@ -210,6 +219,7 @@ export default function Header() {
                               <li key={l.href}>
                                 <Link
                                   href={l.href}
+                                  aria-current={isCurrent(l.href, pathname) ? "page" : undefined}
                                   onClick={() => {
                                     track("mega_menu_category_click", { category: l.label, location: "mobile_menu" });
                                     setMenuOpen(false);

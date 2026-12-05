@@ -7,22 +7,25 @@
 @keyframes chSlideL { from { opacity: 0; translate: -24px 0; } to { opacity: 1; translate: none; } }
 @keyframes chSlideR { from { opacity: 0; translate: 24px 0; } to { opacity: 1; translate: none; } }
 @keyframes chItem { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: none; } }
-@keyframes chCondense { to { background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 14px 34px -26px rgba(15, 38, 36, 0.55); } }
+@keyframes chCondense { to { background-color: #fff; box-shadow: 0 14px 34px -26px rgba(15, 38, 36, 0.55); } }
 @keyframes chLogo { to { scale: 0.86; } }
 @keyframes chSheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @keyframes chRise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: none; } }
 
-/* ---------- header: entrance on page load ---------- */
-.hdr-logo { animation: chSlideL 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.navpill { animation: chDrop 0.8s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.navpill > * { animation: chItem 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* ---------- header: entrance on page load ----------
+   fill-mode "backwards" (not "both"): an animation still in effect after it ends
+   would make these elements the containing block of the absolutely positioned
+   mega menu, which must size against the whole header. */
+.hdr-logo { animation: chSlideL 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.navpill { animation: chDrop 0.8s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.navpill > * { animation: chItem 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .navpill > :nth-child(1) { animation-delay: 0.18s; }
 .navpill > :nth-child(2) { animation-delay: 0.24s; }
 .navpill > :nth-child(3) { animation-delay: 0.3s; }
 .navpill > :nth-child(4) { animation-delay: 0.36s; }
 .navpill > :nth-child(5) { animation-delay: 0.42s; }
 .navpill > :nth-child(6) { animation-delay: 0.48s; }
-.hdr-actions { animation: chSlideR 0.8s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hdr-actions { animation: chSlideR 0.8s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 
 /* ---------- header: firms up and the logo tightens as the page scrolls ---------- */
 .hdr { box-shadow: 0 0 0 transparent; }
@@ -35,7 +38,7 @@
 /* ---------- header: nav links get a sand dot that grows on hover ---------- */
 .navpill a.nl { position: relative; }
 .navpill a.nl:not(.mm-trigger)::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #d9b98a; scale: 0; transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.navpill a.nl:not(.mm-trigger):hover::after, .navpill a.nl.on:not(.mm-trigger)::after { scale: 1; }
+.navpill a.nl:not(.mm-trigger):not(.on):hover::after { scale: 1; }
 
 /* header book button: soft sheen sweeps across on hover */
 .hcta { position: relative; overflow: hidden; }
@@ -43,19 +46,14 @@
 .hcta:hover::after { translate: 120% 0; }
 
 /* ---------- mega menu: categories cascade in when it opens ---------- */
-.mm-grid > li, .mm-bar { opacity: 0; translate: 0 12px; transition: opacity 0.45s, translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.mm-wrap:hover .mm-grid > li, .mm-wrap:focus-within .mm-grid > li, .mm-wrap:hover .mm-bar, .mm-wrap:focus-within .mm-bar { opacity: 1; translate: none; }
-.mm-wrap.mm-off .mm-grid > li, .mm-wrap.mm-off .mm-bar { opacity: 0; translate: 0 12px; }
-.mm-wrap:is(:hover, :focus-within) .mm-grid > li:nth-child(1) { transition-delay: 0.06s; }
-.mm-wrap:is(:hover, :focus-within) .mm-grid > li:nth-child(2) { transition-delay: 0.12s; }
-.mm-wrap:is(:hover, :focus-within) .mm-grid > li:nth-child(3) { transition-delay: 0.18s; }
-.mm-wrap:is(:hover, :focus-within) .mm-grid > li:nth-child(4) { transition-delay: 0.24s; }
-.mm-wrap:is(:hover, :focus-within) .mm-bar { transition-delay: 0.3s; }
+.mm-bar { opacity: 0; translate: 0 12px; transition: opacity 0.45s, translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mm-wrap:is(:hover, :focus-within) .mm-bar { opacity: 1; translate: none; transition-delay: 0.3s; }
+.mm-wrap.mm-off .mm-bar { opacity: 0; translate: 0 12px; }
 .mm-cat { transition: background 0.3s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .mm-cat:hover { translate: 0 -3px; }
 
 /* ---------- mobile menu: links rise in one after another ---------- */
-.mnav-list > li { animation: chItem 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mnav-list > li { animation: chItem 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .mnav-list > li:nth-child(1) { animation-delay: 0.05s; }
 .mnav-list > li:nth-child(2) { animation-delay: 0.1s; }
 .mnav-list > li:nth-child(3) { animation-delay: 0.15s; }
