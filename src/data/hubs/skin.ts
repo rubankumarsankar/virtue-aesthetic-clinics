@@ -25,6 +25,8 @@ export const skinHub: HubContent = {
     chipKicker: "Skin & Dermatology",
     chipTitle: "11 services in 3 groups",
     badge: "Diagnosis comes first",
+    variant: "orbit",
+    orbit: ["Acne", "Pigmentation", "Melasma", "Eczema", "Psoriasis", "Vitiligo", "Scars", "Warts & skin tags"],
   },
   intro: {
     kicker: "Start with the concern",

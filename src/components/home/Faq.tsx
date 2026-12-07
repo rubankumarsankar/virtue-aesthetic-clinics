@@ -1,6 +1,8 @@
 import { faqs } from "@/data/home";
 import FaqList from "@/components/ui/FaqList";
+import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
+import { homeImages } from "@/data/home";
 
 export default function Faq() {
   return (
@@ -18,6 +20,9 @@ export default function Faq() {
             Have questions before visiting Virtue Aesthetic Clinic? Here are a few general points to help you understand consultations,
             treatments and appointments.
           </p>
+          <div className="img faq-visual" aria-hidden="true">
+            <Photo src={homeImages.faq.src} alt="" sizes="300px" />
+          </div>
         </div>
         <FaqList faqs={faqs} />
       </div>

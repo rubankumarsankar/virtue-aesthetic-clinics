@@ -21,6 +21,11 @@ export const hairHub: HubContent = {
     chipKicker: "Hair & Scalp",
     chipTitle: "5 services in 2 groups",
     badge: "Find the cause first",
+    variant: "full",
+    glass: [
+      { kicker: "Treating hair loss", text: "Hair loss treatment · PRP · Hair boosters" },
+      { kicker: "Restoring appearance", text: "Hair transplant · Scalp micropigmentation" },
+    ],
   },
   intro: {
     kicker: "Understand the cause",
@@ -39,7 +44,7 @@ export const hairHub: HubContent = {
     items: [
       { group: "Treating Hair Loss", title: "Hair Fall & Hair Loss Treatment", slug: "hair-loss-treatment", text: "The starting point if you notice more shedding, thinning or patches. The doctor identifies the type and likely cause of your hair loss, including tests where needed, before recommending treatment.", tbc: "[Confirm assessment methods, e.g. trichoscopy, blood tests.]", cta: "Explore Hair Loss Treatment", alt: "Doctor examining hair density at the crown", image: { src: "/treatment-thumbnails/03-hair-loss-treatment.png", alt: "Doctor examining hair density at the crown" } },
       { group: "Treating Hair Loss", title: "PRP Hair Treatment", text: "PRP (platelet-rich plasma) is prepared from a small sample of your own blood and injected into the scalp. It may be considered for some types of thinning, often as part of a wider plan. Results vary between people.", cta: "Explore PRP Hair Treatment", alt: "PRP preparation in a clinic setting", image: { src: "/additional-treatments/prp-treatment.png", alt: "PRP sample tubes in a clinic setting" } },
-      { group: "Treating Hair Loss", title: "Hair Mesotherapy", text: "Fine injections deliver a solution into the scalp. The doctor should explain the exact ingredients, the number of sessions and whether it suits your type of hair loss before you start.", cta: "Explore Hair Mesotherapy", alt: "Scalp treatment in a clinic room" },
+      { group: "Treating Hair Loss", title: "Hair Boosters (Mesotherapy & Exosomes)", slug: "hair-boosters", text: "Hair boosters are scalp injections that aim to support thinning hair. They include mesotherapy, which delivers a blend of nutrients, and exosome therapy, a newer option with limited evidence so far. The doctor explains the product, sessions and suitability for your type of hair loss.", tbc: "[Confirm products used.]", cta: "Explore Hair Boosters", alt: "Scalp booster treatment in a clinic room", image: { src: "/hero/03-right-hair-portrait.png", alt: "Woman with flowing dark hair in elegant profile" } },
       { group: "Restoring Appearance", title: "Hair Transplant", text: "A surgical procedure that moves hair follicles from a donor area, usually the back of the head, to thinning or bald areas. Suitability depends on the type of hair loss, the donor hair available and your expectations.", tbc: "[Confirm technique (e.g. FUE) and the operating surgeon.]", cta: "Explore Hair Transplant", alt: "Hair transplant procedure room", image: { src: "/treatment-thumbnails/06-hair-transplant.png", alt: "Hairline check before a hair transplant" } },
       { group: "Restoring Appearance", title: "Scalp Micropigmentation", text: "A cosmetic procedure that places fine pigment dots in the scalp to create the look of short hair or greater density. It does not grow hair, and touch-ups are usually needed over time.", cta: "Explore Scalp Micropigmentation", alt: "Scalp micropigmentation equipment" },
     ],

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /** Buttons that lean towards the pointer. */
 const MAGNETIC = ".hx-hero .btn, .hfx .btn";
 /** Cards that tilt in 3D under the pointer. */
-const TILT = ".hfx .doc-g > .rv, .hfx #stories .card-pad, .hfx .jn-card";
+const TILT = ".hfx .doc-g > .rv, .hfx #stories .card-pad, .hfx .jn-card, .hfx .cv-gal.photo .cv-tile, .hfx .cv-fcard, .hfx .cv-hcard, .hfx .blog-card";
 /** Dark sections with a soft light that follows the pointer. */
 const SPOT = ".hx-spot";
 /** Headings revealed word by word. */

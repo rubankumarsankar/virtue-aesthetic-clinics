@@ -89,8 +89,10 @@ export default function TreatmentsPage() {
         chipKicker="Treatments"
         chipTitle={`${hubCategories.length} categories · ${totalServices} services`}
         badge="Find yours in one click"
+        variant="center"
+        below={<TreatmentsBento image={{ src: "/images/treatments_hub/treatments-hero.jpg", alt: heroAlt }} />}
       >
-        <div className="cv-qrow">
+        <div className="cv-qrow" style={{ justifyContent: "center" }}>
           <span style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase", color: "#5F7471" }}>Popular concerns</span>
           {popularConcerns.map((c) => (
             <a key={c} className="cv-qc" href="#browse-by-concern">
@@ -99,7 +101,6 @@ export default function TreatmentsPage() {
           ))}
         </div>
       </HubHero>
-      <TreatmentsBento />
       <HubIntro
         kicker="Start here"
         title="How Our Treatments Are Organised"

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { journeySteps } from "@/data/home";
 import BookButton from "@/components/booking/BookButton";
+import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
 
 const STEPS = journeySteps.length;
@@ -123,7 +124,12 @@ export default function Journey() {
                   <span className="bar">
                     <i />
                   </span>
-                  <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: ".1em" }}>STEP 0{i + 1}</span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, fontWeight: 600, letterSpacing: ".1em" }}>
+                    <span className="img still jn-icon" aria-hidden="true">
+                      <Photo src={s.icon} alt="" sizes="48px" objectPosition="center top" />
+                    </span>
+                    STEP 0{i + 1}
+                  </span>
                   <span className="st">{s.title}</span>
                 </button>
               ))}
@@ -138,7 +144,12 @@ export default function Journey() {
                     className={`jn-card${i === step ? " on" : ""}`}
                     aria-label={`Step ${i + 1} of ${STEPS}: ${s.title}`}
                   >
-                    <span className="jn-num">0{i + 1}</span>
+                    <div className="jn-side">
+                      <span className="jn-num">0{i + 1}</span>
+                      <div className="img still jn-bigicon" aria-hidden="true">
+                        <Photo src={s.icon} alt="" sizes="120px" objectPosition="center top" />
+                      </div>
+                    </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                       <h3 style={{ fontSize: 36, fontWeight: 600 }}>{s.title}</h3>
                       <p style={{ fontSize: 18, lineHeight: 1.65, color: "#4A5F5C" }}>{s.text}</p>

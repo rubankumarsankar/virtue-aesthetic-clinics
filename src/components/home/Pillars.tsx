@@ -1,4 +1,5 @@
 import { pillars } from "@/data/home";
+import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
 
 export default function Pillars() {
@@ -26,6 +27,9 @@ export default function Pillars() {
           </div>
           {pillars.map((p) => (
             <div key={p.n} className="cv-hcard rv">
+              <div className="img still hc-pic">
+                <Photo src={p.image.src} alt={p.image.alt} sizes="(max-width: 960px) 100vw, 260px" />
+              </div>
               <span className="hn" aria-hidden="true">
                 0{p.n}
               </span>

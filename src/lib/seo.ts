@@ -121,7 +121,7 @@ export function clinicSchema(services: readonly PublicService[]): Thing {
       })),
     },
     employee: doctors.map((d) => ({ "@id": ids.doctor(slugOf(d.link)) })),
-    sameAs: clinic.sameAs,
+    sameAs: [...Object.values(clinic.social).filter(Boolean), ...clinic.sameAs],
   });
 }
 

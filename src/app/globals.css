@@ -31,7 +31,8 @@ p{margin:0;text-wrap:pretty}
 .plain{padding:0 26px}
 
 /* header */
-.top{background:#173532;color:#DCE9E6;font-size:13px}
+.top{background:#0F2624;color:#C9DBD7;font-size:13px}
+.top a{color:#EEF4F2;text-decoration:none}.top a:hover{color:#D9B98A}
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .navpill{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#EEF4F2}
 .navpill a.nl{padding:10px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:#173532;transition:background .3s}
@@ -223,3 +224,85 @@ html{scroll-padding-top:100px}
 /* category gallery tiles on the home page aren't .img boxes, so give them a sweep layer */
 .gal .gc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
  
+/* home: doctor — arch portrait beside the intro + profile card */
+.doc-g2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px);align-items:center}
+.doc-arch{height:560px}
+.doc-card{background:#EEF4F2;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:10px}
+@media (max-width:960px){.doc-g2{grid-template-columns:minmax(0,1fr)}.doc-arch{height:440px}}
+@media (max-width:640px){.doc-arch{height:380px}.doc-card{padding:24px}}
+
+/* ================= Home page photography (public/images/home) ================= */
+/* home category tiles: photo fills the tile, text sits on a dark fade at the bottom */
+.cv-gal.photo{grid-auto-rows:minmax(330px,auto)}
+.cv-gal.photo .cv-tile{min-height:330px}
+.cv-gal.photo .cv-tile .media{position:absolute;inset:0;height:auto;z-index:0;border-radius:0;background:var(--tile)}
+.cv-gal.photo .cv-tile .media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,38,36,0) 0%,rgba(15,38,36,.15) 30%,color-mix(in oklab,var(--tile) 88%,transparent) 62%,var(--tile) 100%)}
+.cv-gal.photo .cv-tile .tin{position:relative;z-index:1;justify-content:flex-end;padding-top:120px}
+.cv-gal.photo .cv-tile .gn{z-index:1;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.cv-gal.photo .cv-tile .tx{color:#E6EFED}
+@container (min-width:540px){.cv-gal.photo .cv-tile .tin{grid-template-rows:auto 1fr auto}}
+@media (max-width:960px){.cv-gal.photo{grid-auto-rows:auto}.cv-gal.photo .cv-tile{min-height:380px}}
+.wphoto{position:relative;height:220px;border-radius:22px;overflow:hidden;flex:none}
+.jn-side{display:flex;flex-direction:column;gap:22px}
+.jn-pic{position:relative;height:190px;border-radius:24px;overflow:hidden;background:#DCE9E6}
+.fc-pic{position:absolute;z-index:1;width:230px;height:300px;overflow:hidden;border-radius:999px 999px 28px 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);animation:bob 7s ease-in-out infinite}
+.fc-left{left:4%;top:140px;rotate:-6deg}
+.fc-right{right:4%;top:90px;rotate:6deg;animation-delay:-3.5s}
+@media (max-width:1240px){.fc-pic{display:none}}
+@media (max-width:960px){.jn-pic{height:170px}.wphoto{height:190px}}
+.wthumb{position:relative;flex:none;width:64px;height:64px;border-radius:18px;overflow:hidden;order:3;margin-left:auto;opacity:.92}
+.faq-visual{position:relative;width:100%;max-width:300px;aspect-ratio:298/121;border-radius:20px;overflow:hidden}
+.jn-pic{height:auto !important;aspect-ratio:212/120;max-width:240px}
+.fc-pic{height:auto;border-radius:999px}
+.fc-left{width:300px;aspect-ratio:303/123}
+.fc-right{width:182px;aspect-ratio:182/119}
+.tab-l{display:inline-flex;align-items:center;gap:14px;min-width:0}
+.tab-thumb{position:relative;flex:none;width:48px;height:36px;border-radius:10px;overflow:hidden}
+.jn-icon{position:relative;flex:none;width:44px;height:30px;border-radius:8px;overflow:hidden;background:#EEF4F2}
+.opt-strip{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.opt-strip .kick{margin-right:6px}
+.opt-card{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;background:#fff;text-decoration:none;font-weight:600;font-size:14.5px;color:#173532;transition:background .3s,color .3s}
+.opt-card:hover{background:#173532;color:#fff}
+.opt-pic{position:relative;flex:none;width:58px;height:42px;border-radius:999px;overflow:hidden}
+.hc-pic{position:relative;width:100%;aspect-ratio:212/120;max-height:150px;border-radius:18px;overflow:hidden;margin-bottom:6px}
+.jn-bigicon{position:relative;width:110px;height:72px;border-radius:22px;overflow:hidden;background:#EEF4F2}
+.fc-banner{position:absolute;right:0;top:0;width:min(42vw,560px);height:340px;z-index:0;opacity:.55;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%)}
+.story-pic{position:relative;width:100%;max-width:360px;aspect-ratio:182/119;border-radius:20px;overflow:hidden}
+@media (max-width:960px){.fc-banner{display:none}}
+/* concerns panel: photo fills the panel, copy on a dark fade */
+.conc-panel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:480px;border-radius:32px;overflow:hidden;background:#173532;color:#fff}
+.conc-media{position:absolute !important;inset:0}
+.conc-media::after{background:linear-gradient(180deg,rgba(15,38,36,0) 25%,rgba(15,38,36,.55) 55%,#0F2624 100%) !important}
+.conc-body{position:relative;z-index:1;padding:32px;display:flex;flex-direction:column;gap:14px}
+.conc-body h3{color:#fff}
+@media (max-width:960px){.conc-panel{min-height:440px}}
+/* why choose: lead card photo fills the card; list cards show their photo on the right */
+.wphoto-card{justify-content:flex-end !important;min-height:520px;padding:0 !important;background:#0F2624 !important}
+.wlead-media{position:absolute !important;inset:0;z-index:0}
+.wlead-media::after{background:linear-gradient(180deg,rgba(15,38,36,0) 20%,rgba(15,38,36,.55) 50%,#0F2624 92%) !important}
+.wphoto-card .wbody{position:relative;z-index:1;padding:32px}
+.wside{position:absolute !important;right:0;top:0;bottom:0;width:38%;z-index:0;opacity:.55;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+.wlist .cv-wcard .wn,.wlist .cv-wcard .wbody{position:relative;z-index:1}
+.wlist .cv-wcard .wbody{max-width:72%}
+@media (max-width:960px){.wphoto-card{min-height:440px}.wside{width:45%}.wlist .cv-wcard .wbody{max-width:none}}
+/* learn section: topic photo cards */
+.learn-wide{align-items:center}
+.blog-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blog-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:230px;padding:22px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:#173532;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.blog-card:hover{color:#fff;transform:translateY(-6px);box-shadow:0 30px 56px -34px rgba(15,38,36,.6)}
+.blog-media{position:absolute !important;inset:0;z-index:-1}
+.blog-media::after{background:linear-gradient(180deg,rgba(15,38,36,.05) 15%,rgba(15,38,36,.55) 55%,#0F2624 100%) !important}
+.blog-media>img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.blog-card:hover .blog-media>img{transform:scale(1.08)}
+.blog-tag{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#D9B98A}
+.blog-t{font:400 21px/1.15 var(--display);max-width:92%}
+.blog-go{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.blog-card:hover .blog-go{transform:rotate(-45deg);background:#D9B98A;color:#173532}
+@media (max-width:640px){.blog-g{grid-template-columns:minmax(0,1fr)}.blog-card{min-height:200px}}
+
+/* top strip: icon links on the right */
+.topr{display:flex;align-items:center;gap:8px}
+.top a.top-ic{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.07);transition:background .3s,color .3s}
+.top a.top-ic:hover{background:#D9B98A;color:#173532}
+.top-ic-t{font-size:13px}
+.top-sep{width:1px;height:16px;background:rgba(255,255,255,.18);margin:0 4px}

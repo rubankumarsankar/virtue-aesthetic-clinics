@@ -13,6 +13,8 @@ export type HubService = {
   image?: Img;
 };
 
+export type HeroVariant = "split" | "full" | "dark" | "mosaic" | "orbit";
+
 export type HubCard = {
   title: string;
   text?: string;
@@ -41,6 +43,19 @@ export type HubContent = {
     chipKicker: string;
     chipTitle: string;
     badge: string;
+    /**
+     * Hero layout: "split" (default: headline beside the lead, wide photo below), "full" (full-bleed photo with
+     * glass cards), "dark" (dark panel with a scanning photo and spec chips) or "mosaic" (photo mosaic + marquee).
+     */
+    variant?: HeroVariant;
+    /** "full" variant: frosted cards beside the headline. */
+    glass?: { kicker: string; text: string }[];
+    /** "dark" variant: spec chips under the photo. */
+    specs?: { label: string; value: string }[];
+    /** "mosaic" variant: two extra photos beside the main one. */
+    mosaic?: Img[];
+    /** "orbit" variant: concern labels circling the arch photo. */
+    orbit?: string[];
   };
   intro: { kicker: string; title: string; paragraphs: string[] };
   services: { anchor: string; kicker: string; title: string; text: string; groups: string[]; items: HubService[] };

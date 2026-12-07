@@ -1,0 +1,707 @@
+import type { ServiceDetail } from "./types";
+
+const careTeam = (dermatologist: string, cosmetologist: string): ServiceDetail["blocks"][number] => ({
+  type: "grid",
+  kicker: "Care team",
+  title: "Who Will Treat You",
+  cols: 2,
+  items: [`Dr. Abinaya RM, Dermatologist – ${dermatologist}`, `Dr. Akshayaa JC, Clinical Cosmetologist – ${cosmetologist}`],
+});
+
+/** Laser & Energy-Based service pages, keyed by URL slug. */
+export const laserDetails: Record<string, ServiceDetail> = {
+  "laser-hair-reduction": {
+    hero: {
+      kicker: "A More Considered Approach to Hair Reduction",
+      words: [["Laser"], ["Hair"], ["Removal", true], ["in"], ["Ambattur"]],
+      lead: "Understand the process, session planning, safety and aftercare.",
+      bookLabel: "Book a Laser Hair Removal Consultation",
+      badge: "Planned for Your Skin Tone",
+    },
+    quick: {
+      title: "Laser Hair Removal at a Glance",
+      text: "Laser hair removal uses light that is absorbed by the pigment in hair. The heat damages the follicle and slows regrowth. It works best on dark hair and can be used on brown skin when the laser type and settings are chosen for your skin tone. Most people need 4–8 sessions several weeks apart, and occasional maintenance sessions afterwards.",
+      points: [
+        "Reduces hair growth; some regrowth is common",
+        "Dark, coarse hair responds best; white, grey, blonde or red hair responds poorly",
+        "Stop waxing and plucking at least 4 weeks before; shave the day before",
+        "Excess facial hair in women may need a hormonal check first",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        side: true,
+        kicker: "Suitability",
+        title: "Is Laser Hair Removal Right for You?",
+        text: "Lasers commonly used for brown skin include the diode and long-pulsed Nd:YAG.",
+        headers: ["Usually responds well", "Responds poorly or needs caution"],
+        rows: [
+          ["Dark, coarse hair on the face, underarms, arms, legs, back or bikini line", "White, grey, blonde or red hair, which has little pigment for the laser to target"],
+          ["Brown skin, when a laser suited to darker skin is used", "Recently tanned skin, active infection or eczema in the area"],
+          ["People who can attend sessions on schedule", "Eyelids, eyebrows and tattooed skin, which are not treated"],
+        ],
+      },
+      {
+        type: "callout",
+        kicker: "Hormonal hair",
+        title: "Excess Facial or Body Hair in Women",
+        text: "New or increasing coarse hair on the chin, upper lip, chest or abdomen can be linked to hormonal conditions such as polycystic ovary syndrome (PCOS). Laser reduces the hair, but the hormones driving it may keep producing new hair. The dermatologist may suggest tests and medical treatment alongside laser, and more maintenance sessions are usually needed.",
+      },
+      {
+        type: "table",
+        kicker: "Sessions",
+        title: "How Many Sessions You May Need",
+        headers: ["Area", "Typical interval", "Notes"],
+        rows: [
+          ["Face (upper lip, chin, sides)", "About 4–6 weeks (approximate; confirmed by the doctor at diagnosis)", "Facial hair, especially hormonal hair, often needs more sessions and maintenance"],
+          ["Underarms and bikini line", "About 4–8 weeks (approximate; confirmed by the doctor at diagnosis)", "Coarse dark hair usually responds well"],
+          ["Arms, legs and back", "About 6–8 weeks (approximate; confirmed by the doctor at diagnosis)", "Larger areas take longer per session"],
+          ["All areas", "4–8 sessions to start", "Occasional maintenance sessions afterwards"],
+        ],
+        note: "Sessions are spaced to match the hair growth cycle, because the laser only affects hairs in the active growth phase.",
+      },
+      {
+        type: "grid",
+        kicker: "Preparation",
+        title: "How to Prepare for Your Session",
+        cols: 2,
+        items: [
+          "Stop waxing, plucking and threading at least 4 weeks before; shaving is fine",
+          "Shave the area the day before your session",
+          "Avoid sun exposure and tanning before treatment",
+          "Tell the doctor about all your medicines, including acne and hormonal treatments",
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Side effects",
+        title: "Side Effects and Aftercare",
+        items: [
+          "Common: redness, mild swelling around follicles and discomfort, usually settling within hours",
+          "Uncommon: blistering, crusting, colour change or scarring; tell the clinic straight away",
+          "Apply sunscreen daily on treated areas and avoid hot baths or saunas for a day or two",
+          "Use only the creams the clinic advises",
+        ],
+        cost: "Cost depends on the areas treated, their size, the number of sessions and maintenance needed. A plan and estimate are given after the consultation and patch test.",
+      },
+      careTeam(
+        "assesses your skin and hair, checks for hormonal causes of excess hair and sets the laser plan.",
+        "performs the laser sessions and reviews your progress.",
+      ),
+    ],
+    related: [],
+    faqTitle: "Frequently Asked Questions About Laser Hair Removal",
+    faqs: [
+      { q: "How many laser hair removal sessions do I need?", a: "Most people need 4–8 sessions, a few weeks apart, to see a large reduction. Facial and hormonal hair often needs more sessions and occasional maintenance." },
+      { q: "Can I shave between laser sessions?", a: "Yes. Shaving is fine and recommended before each session. Avoid waxing, plucking and threading, because the laser needs the hair root in place." },
+      { q: "Does laser hair removal work on white or grey hair?", a: "Usually not. Lasers target pigment in the hair, so white, grey, blonde and red hair respond poorly." },
+      { q: "Is laser hair removal effective for PCOS facial hair?", a: "It can reduce the hair, but hormonal hair tends to keep growing back. Combining laser with medical treatment for the hormonal cause and planning maintenance sessions gives better control." },
+      { q: "Can hair grow thicker after laser treatment?", a: "Rarely, laser can stimulate new hair growth near the treated area, usually on the face or neck. Tell the clinic if you notice this so the plan can be changed." },
+      { q: "Can men have laser hair removal on the back or beard line?", a: "Yes. Men commonly treat the back, chest, shoulders and neckline. Beard shaping needs careful planning because facial hair is dense and coarse." },
+    ],
+    cta: {
+      title: "Book a Laser Hair Removal Consultation",
+      text: "Find out if laser suits your skin and hair. The consultation includes a check of your skin tone and hair type, a discussion of any hormonal causes, and a patch test.",
+    },
+  },
+
+  "laser-tattoo-removal": {
+    hero: {
+      kicker: "Explore Your Tattoo Removal Options",
+      words: [["Laser"], ["Tattoo"], ["Removal", true], ["in"], ["Ambattur"]],
+      lead: "Understand the factors that influence treatment planning and results.",
+      bookLabel: "Book a Tattoo Removal Consultation",
+      badge: "Sessions & Results",
+    },
+    quick: {
+      title: "Laser Tattoo Removal at a Glance",
+      text: "Laser tattoo removal uses very short pulses of light to break tattoo ink into tiny fragments, which the body clears over the following weeks. It takes a series of sessions spaced 6–8 weeks apart. Amateur and single-colour black tattoos usually clear faster than large, multicoloured professional tattoos. Complete removal is not always possible.",
+      points: [
+        "Amateur (Indian ink) tattoos often need about 4–6 sessions",
+        "Professional tattoos often need 10–12 sessions; some need up to 20",
+        "Black and dark blue clear best; green, yellow and purple are harder",
+        "Fading for a cover-up usually takes fewer sessions",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        side: true,
+        kicker: "What affects sessions",
+        title: "What Decides How Many Sessions You Need",
+        text: "Doctors often use a scoring system (the Kirby-Desai scale) to estimate sessions at your first visit.",
+        headers: ["Factor", "Effect"],
+        rows: [
+          ["Type of tattoo", "Amateur tattoos have less ink and clear faster than professional ones"],
+          ["Ink colour", "Black and dark blue respond best; green, yellow, purple and light colours take longer"],
+          ["Ink density and layering", "Dense or covered-up tattoos need more sessions"],
+          ["Location", "Tattoos on the hands, feet and lower legs clear more slowly than those near the heart"],
+          ["Skin tone", "Brown skin needs gentler settings, which can mean more sessions"],
+          ["Age of tattoo", "Older tattoos have often faded and may clear faster"],
+        ],
+      },
+      {
+        type: "timeline",
+        kicker: "Process",
+        title: "What Happens During Treatment",
+        steps: [
+          { title: "Assessment and Test Patch", text: "The tattoo is photographed for your records and a small test area may be treated to check how your skin responds. [Confirm test-patch policy.]" },
+          { title: "The Session", text: "Numbing cream or cooling is used. Each laser pulse feels like a sharp snap. Sessions are short, often a few minutes for small tattoos. [Confirm laser used: Q-switched or Pico.]" },
+          { title: "Between Sessions", text: "The ink fades gradually over the weeks after each session, so sessions are spaced 6–8 weeks apart." },
+        ],
+      },
+      {
+        type: "grid",
+        kicker: "Special cases",
+        title: "Cover-Ups and Cosmetic Tattoos",
+        items: [
+          "Fading for a cover-up: a few sessions can lighten a tattoo enough for an artist to cover it",
+          "Eyebrow, eyeliner and lip tattoos: some cosmetic pigments can darken when lasered, so a test spot is essential and some cannot be treated safely",
+          "Allergic reactions to tattoo ink: tell the doctor, as laser can trigger a reaction in some cases",
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Risks and aftercare",
+        title: "Risks and Aftercare",
+        items: [
+          "Common: redness, swelling, pinpoint bleeding, blistering or scabbing for a few days",
+          "Skin lighter or darker than the surrounding area, which is more common in brown skin and may be lasting",
+          "Scarring or infection, which is uncommon when aftercare is followed",
+          "For the first 48 hours, avoid soap or perfumed products on the area; avoid strenuous exercise for a couple of days and swimming until scabs have fallen off",
+          "Not done during pregnancy",
+        ],
+        cost: "Cost depends on the size, colours and density of the tattoo and the number of sessions. An estimate is given after the tattoo is assessed.",
+      },
+    ],
+    related: ["Pico Laser Treatment", "Scar Revision", "Brow Enhancement"],
+    faqTitle: "Frequently Asked Questions About Laser Tattoo Removal",
+    faqs: [
+      { q: "How many sessions does it take to remove a tattoo?", a: "Amateur tattoos often need about four to six sessions, while professional tattoos often need ten to twelve, and some need more. Sessions are spaced six to eight weeks apart." },
+      { q: "Can coloured tattoos be removed?", a: "Many can be lightened, but green, yellow, purple and light colours are harder to clear than black. Some colours may not clear completely." },
+      { q: "Will laser tattoo removal leave a scar?", a: "Scarring is uncommon when aftercare is followed, but the skin can end up lighter or darker than the surrounding area, especially in brown skin." },
+      { q: "Can I fade a tattoo instead of removing it?", a: "Yes. A few sessions can lighten a tattoo enough for a cover-up. Agree the goal with the doctor and your tattoo artist before starting." },
+      { q: "Can eyebrow or lip tattoos be removed with laser?", a: "Sometimes, but some cosmetic pigments darken when lasered. A test spot is done first, and some cosmetic tattoos are not suitable for laser." },
+      { q: "Why are sessions spaced so far apart?", a: "Your body clears the broken-up ink over several weeks after each session, and the skin needs time to heal. Treating sooner adds risk without speeding results." },
+    ],
+    cta: {
+      title: "Book a Tattoo Removal Consultation in Ambattur",
+      text: "Bring your tattoo for an assessment. You will get an honest estimate of sessions and likely results, including whether full removal or fading is realistic.",
+    },
+  },
+
+  "co2-laser-treatment": {
+    hero: {
+      kicker: "Explore CO2 Laser Treatment",
+      words: [["CO2"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
+      lead: "Understand possible uses, suitability, downtime and aftercare.",
+      bookLabel: "Book a CO2 Laser Consultation",
+      badge: "Scars, Texture & Recovery",
+    },
+    quick: {
+      title: "CO2 Laser at a Glance",
+      text: "CO2 laser is an ablative laser: it removes thin layers of skin and heats the deeper skin to trigger new collagen. Fractional CO2 treats tiny columns of skin and leaves the skin between them intact, which speeds healing. It is used for acne scars, rough texture and fine lines, but not for sagging skin. It needs about a week of recovery, and brown skin has a higher risk of colour change.",
+      points: [
+        "New skin usually forms in about 7–10 days",
+        "Redness can last several weeks",
+        "Studies report about 30–50% improvement in acne scarring from one fractional session; results vary",
+        "Not suitable for keloids or sagging skin; deep ice-pick scars may change little",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        side: true,
+        kicker: "Uses and limits",
+        title: "What CO2 Laser Can and Cannot Do",
+        text: "The Acne Scar page explains how scar type decides the treatment. CO2 is often one part of a plan.",
+        headers: ["May help", "Limited or not suitable"],
+        rows: [
+          ["Rolling and boxcar acne scars", "Deep ice-pick scars (often need other procedures first)"],
+          ["Rough texture and enlarged-looking pores", "Keloid or thick raised scars"],
+          ["Fine lines and sun-damaged skin", "Sagging skin or loose jowls"],
+          ["Some surgical or injury scars", "Melasma (can worsen it)"],
+        ],
+      },
+      {
+        type: "grid",
+        kicker: "Who should avoid it",
+        title: "Who Should Not Have CO2 Laser",
+        items: [
+          "Isotretinoin (acne tablets) taken within the past year",
+          "Frequent cold sores or a recent outbreak, unless treated first",
+          "A history of keloids or poor wound healing",
+          "Pregnancy or breastfeeding",
+          "A recent tan, or very dark brown skin where the colour-change risk outweighs the benefit",
+        ],
+        note: "Tell the doctor about any autoimmune condition, previous laser resurfacing or radiation to the face.",
+      },
+      {
+        type: "timeline",
+        kicker: "Procedure",
+        title: "What Happens on the Day",
+        steps: [
+          { title: "Before", text: "Numbing cream is applied for about 45–60 minutes. [Confirm numbing method and whether an antiviral tablet is prescribed beforehand.]" },
+          { title: "During", text: "The laser is passed over the area in a grid. You feel heat and prickling. Treating the full face usually takes 15–30 minutes after numbing." },
+          { title: "After", text: "The skin looks red and feels like sunburn. A healing ointment is applied, and you go home the same day." },
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Recovery",
+        title: "CO2 Laser Recovery Timeline",
+        text: "Plan to take about a week away from work or social events.",
+        headers: ["Time after treatment", "What to expect"],
+        rows: [
+          ["Days 1–3", "Redness, swelling, warmth and small pinpoint marks; some oozing"],
+          ["Days 3–7", "Skin darkens, feels tight and starts to flake; do not pick"],
+          ["Days 7–10", "New skin covers the area; it looks pink"],
+          ["Weeks 2–8", "Pinkness fades gradually; makeup is usually possible once the skin has healed"],
+          ["Months 3–6", "Collagen keeps remodelling, so scars may keep improving"],
+        ],
+      },
+      {
+        type: "callout",
+        kicker: "Sessions",
+        title: "How Many Sessions You May Need",
+        text: "Fractional CO2 is usually done as a series, often 2–4 sessions spaced several weeks apart, depending on the scars and how your skin heals.",
+      },
+      {
+        type: "care",
+        kicker: "Risks and aftercare",
+        title: "Risks and Aftercare",
+        items: [
+          "Darkening (post-inflammatory hyperpigmentation) is the most common problem in brown skin and usually fades over weeks to months",
+          "Infection, including a cold sore flare, acne or milia",
+          "Lightening of skin or scarring, which is uncommon",
+          "Aftercare: gentle cleansing, the prescribed ointment, no scrubs or actives until healed, and strict sun protection for several weeks",
+        ],
+        cost: "Cost depends on the area treated, the number of sessions and any combined treatments for scars. An estimate is given after the consultation.",
+      },
+    ],
+    related: ["Acne Scar Treatment", "RF Microneedling (MNRF)", "Scar Revision"],
+    faqTitle: "Frequently Asked Questions About CO2 Laser",
+    faqs: [
+      { q: "How many CO2 laser sessions do I need for acne scars?", a: "Many people need two to four sessions spaced several weeks apart. The number depends on scar depth, scar type and how your skin heals." },
+      { q: "When can I go back to work after CO2 laser?", a: "Most people take about a week off, until the new skin has formed. Pinkness can last several weeks but can usually be covered with makeup once healed." },
+      { q: "Can CO2 laser remove acne scars completely?", a: "No. It can make scars less noticeable, often by about a third to a half after one session, but complete removal is unlikely, especially for deep ice-pick scars." },
+      { q: "Is CO2 laser safe for brown skin?", a: "It can be used with careful settings and preparation, but brown skin has a higher risk of darkening after treatment. Your doctor may suggest a gentler option if the risk is high." },
+      { q: "Can I have CO2 laser if I took isotretinoin?", a: "Doctors usually advise waiting until you have been off isotretinoin for at least a year before ablative laser resurfacing." },
+      { q: "When will I see results after CO2 laser?", a: "Texture looks smoother once the skin heals, but scar improvement continues for three to six months as new collagen forms." },
+    ],
+    cta: {
+      title: "Book a CO2 Laser Consultation in Ambattur",
+      text: "The doctor will check your scar types, skin tone and medical history, tell you whether CO2 laser suits you, and explain the recovery before you decide.",
+    },
+  },
+
+  "pico-laser-treatment": {
+    hero: {
+      kicker: "Precision-Led Laser Assessment",
+      words: [["Pico"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
+      lead: "Understand the technology, suitability and treatment expectations.",
+      bookLabel: "Book a Pico Laser Consultation",
+      badge: "Pigmentation & Dark Spots",
+    },
+    quick: {
+      title: "Pico Laser at a Glance",
+      text: "A Pico laser delivers energy in pulses lasting trillionths of a second (picoseconds). The pulse breaks pigment into tiny particles with less heat than older Q-switched lasers, which can lower the risk of darkening in brown skin. It is used for freckles, sun spots, some post-acne marks and deeper pigment such as nevus of Ota. Melasma can improve but tends to return.",
+      points: [
+        "The pigment type is diagnosed before treatment",
+        "Several sessions, a few weeks apart, are usually needed",
+        "Downtime is usually short: redness, and spots may darken or crust before flaking",
+        "Pico does not lighten your natural skin colour",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        kicker: "Technology",
+        title: "How Pico Laser Differs From Q-Switched Lasers",
+        headers: ["", "Pico laser", "Q-switched laser"],
+        rows: [
+          ["Pulse length", "Picoseconds (trillionths of a second)", "Nanoseconds (billionths of a second)"],
+          ["How it affects pigment", "Mainly a pressure effect that shatters pigment into very fine particles", "More heat-based"],
+          ["Darkening risk in brown skin", "Studies suggest a lower risk for some pigment types", "Higher risk; up to 25% reported in skin of colour"],
+          ["Device at the clinic", "[Model and wavelengths, e.g. 1064 nm / 532 nm / 755 nm]", "—"],
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Uses",
+        title: "Pigment Problems Pico May Help",
+        text: "In a meta-analysis of Asian patients, about 56% treated with picosecond lasers for pigment disorders were rated as having excellent clearance at least 3 months later. Results depend on the pigment type.",
+        headers: ["Pigment type", "What to expect"],
+        rows: [
+          ["Freckles and sun spots (lentigines)", "Often respond well in a few sessions"],
+          ["Dark marks after acne (post-inflammatory hyperpigmentation)", "May fade faster with low-energy treatment; daily sun protection is essential"],
+          ["Nevus of Ota and Hori's nevus (deeper bluish-brown pigment)", "Need a doctor's diagnosis and several sessions"],
+          ["Melasma", "Can improve, but tends to recur; used alongside creams and sun protection, never alone"],
+          ["Uneven texture and enlarged pores", "Only if the clinic has a fractional (lens) handpiece [confirm]"],
+        ],
+      },
+      {
+        type: "timeline",
+        kicker: "Sessions and recovery",
+        title: "Sessions, Downtime and Aftercare",
+        steps: [
+          { title: "Sessions", text: "Most pigment needs several sessions, spaced about [confirm, e.g. 3–6 weeks] apart. Deeper pigment needs more." },
+          { title: "Downtime", text: "Expect redness for a few hours to a day. Treated spots may darken or form fine crusts that flake off within about a week." },
+          { title: "Aftercare", text: "Use a gentle cleanser and moisturiser, avoid scrubs and strong actives for a few days, and use sunscreen every day." },
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Risks",
+        title: "Risks to Know About",
+        items: [
+          "Temporary darkening or lightening of treated skin",
+          "Melasma can flare or return after laser",
+          "Blistering or crusting, which is uncommon",
+          "Pigment that is not correctly diagnosed may not respond, which is why diagnosis comes first",
+        ],
+        cost: "Cost depends on the pigment type, the area and the number of sessions. An estimate is given after the consultation.",
+      },
+    ],
+    related: ["Pigmentation Treatment", "Melasma Treatment", "Laser Tattoo Removal"],
+    faqTitle: "Frequently Asked Questions About Pico Laser",
+    faqs: [
+      { q: "Is Pico laser better than Q-switched laser?", a: "For many pigment problems in brown skin, Pico lasers cause less heat and may carry a lower risk of darkening. The right choice depends on the pigment type and the device available." },
+      { q: "Can Pico laser treat melasma?", a: "It can improve melasma, but melasma often returns. It works best alongside prescription creams and strict sun protection, and is not used on its own." },
+      { q: "How many Pico sessions are needed for pigmentation?", a: "Freckles and sun spots may need a few sessions, while deeper pigment such as nevus of Ota needs more. Sessions are spaced a few weeks apart." },
+      { q: "Will pigmentation come back after Pico laser?", a: "Freckles and sun spots can return with sun exposure, and melasma often recurs. Daily sunscreen helps keep results." },
+      { q: "Does Pico laser lighten skin colour?", a: "No. Pico laser treats excess pigment in spots and patches. It does not change your natural skin tone and is not a skin-whitening treatment." },
+    ],
+    cta: {
+      title: "Book a Pico Laser Consultation in Ambattur",
+      text: "The doctor will identify your type of pigmentation first, then explain whether Pico laser is likely to help, how many sessions to expect and how to protect results.",
+    },
+  },
+
+  "carbon-laser-treatment": {
+    hero: {
+      kicker: "Explore Carbon Laser Options",
+      words: [["Carbon"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
+      lead: "Learn about the procedure, suitable concerns and aftercare.",
+      bookLabel: "Book a Carbon Laser Consultation",
+      badge: "Oily Skin & Pores",
+    },
+    quick: {
+      title: "Carbon Laser at a Glance",
+      text: "Carbon laser treatment (also called a carbon peel or carbon laser facial) applies a thin layer of carbon lotion to the skin, which is then treated with a laser, usually a Q-switched Nd:YAG. The carbon absorbs the laser energy and lifts away with surface oil and dead skin. It is used for oily skin, enlarged pores and dullness, with little downtime. Results are modest and need a series of sessions.",
+      points: [
+        "A session takes about 30 minutes",
+        "Mild redness may last a few hours",
+        "Small studies show reduced pore size and oiliness after several sessions",
+        "Not a treatment for scars, melasma or inflamed acne",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        side: true,
+        kicker: "Suitability",
+        title: "Who Carbon Laser Suits",
+        headers: ["May help", "Needs a different treatment"],
+        rows: [
+          ["Oily skin and shine", "Acne scars (see Acne Scar Treatment)"],
+          ["Enlarged-looking pores and blackheads", "Melasma and deep pigmentation"],
+          ["Dull, uneven-looking skin before an event", "Painful, inflamed acne (needs a doctor's treatment first)"],
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Procedure",
+        title: "How Carbon Laser Is Done",
+        headers: ["Step", "What happens"],
+        rows: [
+          ["1. Cleanse", "The skin is cleansed and dried"],
+          ["2. Carbon lotion", "A thin layer of carbon lotion is applied and left to dry"],
+          ["3. Laser", "The laser is passed over the skin; you feel warmth and light snapping as the carbon is lifted [confirm laser type]"],
+          ["4. Finish", "Sunscreen is applied; you can usually return to your day"],
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Sessions",
+        title: "Sessions, Downtime and Aftercare",
+        items: [
+          "A series of sessions is usually suggested, spaced [confirm, e.g. 2–4 weeks] apart",
+          "Mild redness or warmth may last a few hours",
+          "Avoid scrubs and strong actives for a day or two",
+          "Use sunscreen every day; results fade without regular skin care and maintenance",
+        ],
+        cost: "Cost depends on the number of sessions and whether carbon laser is combined with other skin treatments. An estimate is given after the consultation.",
+      },
+      careTeam(
+        "checks your skin first, especially if you have active acne or pigmentation, and decides whether carbon laser is suitable.",
+        "performs the carbon laser sessions and advises on skin care between sessions. [confirm from questionnaire]",
+      ),
+    ],
+    related: ["Acne Treatment", "Acne Scar Treatment", "Chemical Peel Treatment", "Pico Laser Treatment"],
+    faqTitle: "Frequently Asked Questions About Carbon Laser",
+    faqs: [
+      { q: "Is carbon laser the same as a chemical peel?", a: "No. A chemical peel uses acids to exfoliate the skin, while carbon laser uses a carbon lotion and laser energy. Both target the surface of the skin but suit different concerns." },
+      { q: "How many carbon laser sessions do I need?", a: "A series of several sessions a few weeks apart is usually suggested, with occasional maintenance. One session gives a short-term refresh." },
+      { q: "Can carbon laser treat acne?", a: "It may help oily skin and blackheads, but inflamed or painful acne needs medical treatment first. A doctor should assess active acne before any laser." },
+      { q: "Does carbon laser shrink pores permanently?", a: "No. It can make pores look smaller for a time, but results fade without regular skin care and maintenance sessions." },
+      { q: "Can I have carbon laser before an event?", a: "Yes, it is often chosen before events because downtime is short. Allow a day for any redness to settle." },
+    ],
+    cta: {
+      title: "Book a Carbon Laser Consultation in Ambattur",
+      text: "Find out if carbon laser suits your skin. Your skin is checked first, and if another treatment would help more, you will be told why.",
+    },
+  },
+
+  "rf-microneedling": {
+    hero: {
+      kicker: "Understand RF Microneedling",
+      words: [["RF"], ["Microneedling"], ["(MNRF)", true], ["in"], ["Ambattur"]],
+      lead: "Explore how the procedure works and what to discuss before treatment.",
+      bookLabel: "Book an RF Microneedling Consultation",
+      badge: "Acne Scars & Pores",
+    },
+    quick: {
+      title: "RF Microneedling (MNRF) at a Glance",
+      text: "RF microneedling, also called MNRF (microneedle radiofrequency), uses fine needles that deliver radiofrequency heat inside the skin. The tiny injuries and heat trigger new collagen, which can improve acne scars, enlarged pores and texture. Because the energy is delivered below the surface and is not targeted at pigment, it carries a lower risk of darkening than some lasers, which makes it a common choice for brown skin.",
+      points: [
+        "Usually 3–4 sessions, about 4–6 weeks apart",
+        "Redness and small grid marks for about 1–3 days",
+        "Improvement continues for up to 6 months after treatment",
+        "Darkening can still happen, so settings and aftercare matter",
+      ],
+    },
+    blocks: [
+      {
+        type: "grid",
+        kicker: "Uses",
+        title: "What RF Microneedling Is Used For",
+        cols: 2,
+        items: [
+          "Rolling and boxcar acne scars (see Acne Scar Treatment for scar types)",
+          "Enlarged pores and uneven texture",
+          "Mild skin laxity and fine lines",
+          "Sometimes combined with other procedures such as subcision or CO2 laser for deeper scars",
+        ],
+      },
+      {
+        type: "table",
+        kicker: "Versus microneedling",
+        title: "RF Microneedling vs Regular Microneedling",
+        headers: ["", "RF microneedling (MNRF)", "Regular microneedling"],
+        rows: [
+          ["What it uses", "Needles plus radiofrequency heat", "Needles only"],
+          ["Depth control", "Heat delivered at set depths", "Depends on needle length"],
+          ["Typical use", "Acne scars, pores, tightening", "Mild scars, texture, skin quality"],
+          ["Downtime", "1–3 days", "About 1–2 days"],
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Process and recovery",
+        title: "What to Expect From Treatment",
+        headers: ["Stage", "What happens"],
+        rows: [
+          ["Before", "Numbing cream for about 45–60 minutes [confirm]"],
+          ["During", "The handpiece is pressed over the area; you feel pressure, prickling and heat. [Confirm device: insulated or non-insulated needles]"],
+          ["Days 1–3", "Redness, swelling and small grid-pattern marks; avoid makeup for 24 hours"],
+          ["Weeks 4–6", "Next session if planned"],
+          ["Up to 6 months", "Collagen keeps remodelling and scars continue to improve"],
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Risks and aftercare",
+        title: "Risks and Aftercare",
+        items: [
+          "Darkening or grid marks that fade over weeks, more likely in brown skin if aftercare is missed",
+          "Acne-like breakouts, infection or prolonged redness, which are uncommon",
+          "Use a gentle cleanser and moisturiser, avoid actives and scrubs for a few days, and use sunscreen daily",
+          "Not done over active infection or during pregnancy; tell the doctor about isotretinoin or blood thinners [doctor to confirm contraindications]",
+        ],
+        cost: "Cost depends on the area, the number of sessions and any combined scar procedures. An estimate is given after the consultation.",
+      },
+    ],
+    related: ["Acne Scar Treatment", "CO2 Laser Treatment", "RF Skin Tightening", "HIFU Treatment"],
+    faqTitle: "Frequently Asked Questions About RF Microneedling (MNRF)",
+    faqs: [
+      { q: "How many MNRF sessions do I need for acne scars?", a: "Most people need three to four sessions about four to six weeks apart. Deeper scars may need more sessions or a combination with other procedures." },
+      { q: "What is the downtime after RF microneedling?", a: "Expect redness, mild swelling and small grid marks for about one to three days. Most people return to work within a day or two." },
+      { q: "When will I see results from RF microneedling?", a: "Skin texture can look smoother within weeks, but scar improvement builds over three to six months as new collagen forms." },
+      { q: "Is RF microneedling safe for brown skin?", a: "It is often chosen for brown skin because the risk of darkening is lower than with many lasers. Darkening can still happen, so careful settings and sun protection matter." },
+      { q: "Can I have RF microneedling if I still get pimples?", a: "Active, inflamed acne is usually treated first. Some devices can treat mild acne, but the doctor will decide after examining your skin." },
+      { q: "Can RF microneedling tighten skin?", a: "It can give mild tightening as a side benefit. For loose skin as the main concern, RF skin tightening or HIFU may suit better." },
+    ],
+    cta: {
+      title: "Book an RF Microneedling Consultation",
+      text: "The doctor will check your scar types and skin tone, explain whether MNRF alone or combined with other procedures suits you, and plan your sessions.",
+    },
+  },
+
+  "hifu-treatment": {
+    hero: {
+      kicker: "Understand Non-Surgical Skin Lifting",
+      words: [["HIFU"], ["Treatment", true], ["in"], ["Ambattur"]],
+      lead: "Learn how HIFU is assessed and what outcomes may realistically be expected.",
+      bookLabel: "Book a HIFU Consultation",
+      badge: "Non-Surgical Face Tightening",
+    },
+    quick: {
+      title: "HIFU at a Glance",
+      text: "HIFU (high-intensity focused ultrasound) sends focused ultrasound energy into the deeper layers under the skin, heating small points of tissue while leaving the surface intact. This triggers new collagen and gradual tightening. It suits mild to moderate sagging of the face and neck. Results build over 2–3 months, are modest compared with surgery, and usually last up to about a year.",
+      points: [
+        "Usually a single session, repeated about once a year if wanted",
+        "Little or no downtime; mild redness or swelling may occur",
+        "Suits early to moderate laxity, not heavy sagging",
+        "Heat and deep prickling are felt during treatment",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        side: true,
+        kicker: "Suitability",
+        title: "Who HIFU Suits",
+        headers: ["Usually suits", "Usually not suitable"],
+        rows: [
+          ["Mild to moderate loosening along the jawline, cheeks, brows or neck", "Heavy sagging or loose skin folds, where surgery gives a stronger result"],
+          ["People who want gradual change without downtime", "Active acne, infection or open wounds in the area"],
+          ["Those maintaining results from other treatments", "Pregnancy, metal implants in the area or certain medical conditions [doctor to confirm list]"],
+        ],
+      },
+      {
+        type: "timeline",
+        kicker: "Session",
+        title: "What a HIFU Session Involves",
+        steps: [
+          { title: "Planning", text: "The areas to treat are marked, and the skin is cleaned. Gel is applied." },
+          { title: "Treatment", text: "The handpiece delivers lines of ultrasound energy at set depths. You feel heat and a deep prickling, strongest over bony areas. A full face and neck usually takes 30–90 minutes. [Confirm device, cartridges/depths and numbing options.]" },
+          { title: "After", text: "You can return to normal activities. Skin may look a little red or feel tender for a few days." },
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Results",
+        title: "HIFU Results Timeline",
+        headers: ["Time", "What to expect"],
+        rows: [
+          ["Straight after", "Slight tightening for some people, partly from swelling"],
+          ["4–12 weeks", "Gradual firming as new collagen forms"],
+          ["2–3 months", "Results are usually most visible"],
+          ["Up to about 1 year", "Results fade gradually with natural ageing; a repeat session may be suggested"],
+        ],
+      },
+      {
+        type: "care",
+        kicker: "Side effects",
+        title: "Side Effects",
+        items: [
+          "Redness, mild swelling or tenderness for a few days",
+          "Tingling or temporary numbness in treated areas",
+          "Bruising, which is uncommon",
+          "Tell the clinic about any pain, burns or weakness of facial movement",
+        ],
+        cost: "Cost depends on the areas treated (full face, lower face, neck) and the device used. An estimate is given after the consultation.",
+      },
+      careTeam(
+        "assesses your degree of skin laxity and decides whether HIFU suits you or another option would work better.",
+        "performs the HIFU session and reviews results. [confirm from questionnaire]",
+      ),
+    ],
+    related: ["RF Skin Tightening", "Skin Tightening & Lifting", "Double Chin Reduction"],
+    faqTitle: "Frequently Asked Questions About HIFU",
+    faqs: [
+      { q: "How long does HIFU last?", a: "Results usually last up to about a year, fading gradually as the skin continues to age. Many people repeat treatment about once a year." },
+      { q: "How many HIFU sessions do I need?", a: "Most people need one session. Some benefit from a second session, depending on their skin and the device used." },
+      { q: "When will I see HIFU results?", a: "Some tightening may be visible early, but the main change develops over two to three months as new collagen forms." },
+      { q: "Is there downtime after HIFU?", a: "Usually very little. Mild redness, swelling or tenderness can last a few days, and most people return to work the same day." },
+      { q: "Can HIFU be combined with Botox or fillers?", a: "Yes, often. HIFU tightens deeper tissue, while Botox relaxes lines and fillers restore volume. The doctor will plan the order and spacing." },
+    ],
+    cta: {
+      title: "Book a HIFU Consultation in Ambattur",
+      text: "Find out whether your skin laxity is suited to HIFU. The doctor will explain the likely result and suggest alternatives if another option would suit you better.",
+    },
+  },
+
+  "radiofrequency-skin-treatment": {
+    hero: {
+      kicker: "Explore Radiofrequency Skin Treatment",
+      words: [["RF"], ["Skin"], ["Tightening", true], ["in"], ["Ambattur"]],
+      lead: "Understand treatment goals, suitability and aftercare.",
+      bookLabel: "Book an RF Skin Tightening Consultation",
+      badge: "Little or No Downtime",
+    },
+    quick: {
+      title: "RF Skin Tightening at a Glance",
+      text: "Radiofrequency (RF) skin tightening uses energy that warms the deeper layer of the skin. The heat tightens existing collagen and encourages new collagen, which can firm mildly loose skin over time. It feels like a warm massage, needs little or no downtime and is done as a course of sessions. Results are gradual and modest, and maintenance sessions help keep them.",
+      points: [
+        "Usually a course of several sessions",
+        "Little or no downtime; mild redness for a few hours",
+        "Low risk of colour change, as RF energy is not targeted at skin pigment",
+        "Not suitable with a pacemaker or other implanted electronic device",
+      ],
+    },
+    blocks: [
+      {
+        type: "table",
+        kicker: "Comparison",
+        title: "RF Skin Tightening vs HIFU vs RF Microneedling",
+        headers: ["", "RF skin tightening", "HIFU", "RF microneedling"],
+        rows: [
+          ["How energy reaches the skin", "Heats the skin from the surface, no needles", "Focused ultrasound to deeper layers", "Fine needles deliver RF inside the skin"],
+          ["Main use", "Mild laxity, crepey skin, maintenance", "Mild to moderate sagging of face and neck", "Acne scars, pores, texture, some tightening"],
+          ["Sessions", "A course of several", "Usually one", "Usually 3–4"],
+          ["Downtime", "None to a few hours", "Little", "1–3 days of redness"],
+        ],
+      },
+      {
+        type: "table",
+        side: true,
+        kicker: "Suitability",
+        title: "Who RF Skin Tightening Suits",
+        headers: ["Usually suits", "Should avoid"],
+        rows: [
+          ["Early loosening of the cheeks, jawline, neck or under-eye area", "A pacemaker, defibrillator or other implanted electronic device"],
+          ["Crepey skin on the face or body", "Pregnancy"],
+          ["People who cannot take time off", "Active skin infection, or metal implants in the treatment area"],
+        ],
+      },
+      {
+        type: "callout",
+        kicker: "Course",
+        title: "Sessions and What They Feel Like",
+        text: [
+          "A course usually involves several sessions spaced [confirm, e.g. 1–4 weeks] apart, depending on the device. [Confirm device type (monopolar, bipolar or multipolar) and areas treated, e.g. face, neck, abdomen, arms.]",
+          "Each session feels like a warm massage. The skin may look pink for a few hours afterwards. Results build over the following months, and maintenance sessions help keep them.",
+        ],
+      },
+      {
+        type: "cost",
+        text: "Cost depends on the area, the device and the number of sessions. An estimate is given after the consultation.",
+      },
+      careTeam(
+        "checks whether RF suits your skin and medical history.",
+        "performs the RF sessions and tracks progress. [confirm from questionnaire]",
+      ),
+    ],
+    related: ["HIFU Treatment", "RF Microneedling (MNRF)", "Double Chin Reduction", "Body Contouring"],
+    faqTitle: "Frequently Asked Questions About RF Skin Tightening",
+    faqs: [
+      { q: "How many RF skin tightening sessions do I need?", a: "Most devices need a course of several sessions a few weeks apart, followed by occasional maintenance. The exact number depends on the device and your skin." },
+      { q: "Is RF skin tightening safe for brown skin?", a: "Yes, generally. RF energy is not targeted at skin pigment, so the risk of darkening is low compared with many lasers." },
+      { q: "How long do RF skin tightening results last?", a: "Results develop over a few months and fade gradually with ageing. Maintenance sessions help keep them." },
+      { q: "Can I have RF treatment if I have a pacemaker?", a: "No. RF is not used in people with a pacemaker, defibrillator or other implanted electronic device." },
+      { q: "Does RF skin tightening reduce fat?", a: "RF skin tightening is aimed at firming skin, not removing fat. Fat under the chin or on the body is assessed for other treatments." },
+    ],
+    cta: {
+      title: "Book an RF Skin Tightening Consultation",
+      text: "Not sure whether RF, HIFU or RF microneedling suits you? The doctor will assess your skin and recommend the option that matches your concern and downtime.",
+    },
+  },
+};

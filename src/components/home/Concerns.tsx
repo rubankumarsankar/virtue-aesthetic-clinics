@@ -36,7 +36,12 @@ export default function Concerns() {
                 aria-controls="concern-panel"
                 onClick={() => setActive(i)}
               >
-                {c.title}
+                <span className="tab-l">
+                  <span className="img still tab-thumb" aria-hidden="true">
+                    <Photo src={c.image.src} alt="" sizes="48px" />
+                  </span>
+                  {c.title}
+                </span>
                 <ArrowRight className="ta" size={20} strokeWidth={2} />
               </button>
             ))}
@@ -46,30 +51,24 @@ export default function Concerns() {
           <div
             key={active}
             id="concern-panel"
-            className="panel"
+            className="panel conc-panel"
             role="tabpanel"
             aria-labelledby={`concern-tab-${active}`}
-            style={{
-              display: "grid",
-              gridTemplateRows: "minmax(0, 1fr) auto",
-              borderRadius: 32,
-              overflow: "hidden",
-              background: "#EEF4F2",
-              minHeight: 460,
-            }}
           >
-            <div className="img" aria-hidden={!current.image} style={{ background: current.bg, minHeight: 260 }}>
+            <div className="img still conc-media" aria-hidden={!current.image} style={{ background: current.bg }}>
               {current.image ? (
-                <Photo src={current.image.src} alt={current.image.alt} sizes="(max-width: 960px) 100vw, 680px" />
+                <Photo src={current.image.src} alt={current.image.alt} sizes="(max-width: 960px) 100vw, 720px" objectPosition="center 30%" />
               ) : (
                 <span className="lbl">Treatment-related image</span>
               )}
             </div>
-            <div style={{ padding: 32, display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="conc-body">
               <h3 style={{ fontSize: 32, fontWeight: 600 }}>{current.title}</h3>
-              <p style={{ fontSize: 16, lineHeight: 1.65, color: "#4A5F5C", maxWidth: 520 }}>{current.text}</p>
+              <p style={{ fontSize: 16, lineHeight: 1.65, color: "#E6EFED", maxWidth: 520 }}>{current.text}</p>
               <div style={{ paddingTop: 6 }}>
-                <Button href={current.link}>{current.cta}</Button>
+                <Button href={current.link} variant="b3">
+                  {current.cta}
+                </Button>
               </div>
             </div>
           </div>

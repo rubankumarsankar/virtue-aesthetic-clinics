@@ -21,6 +21,11 @@ export const rejuvenationHub: HubContent = {
     chipKicker: "Rejuvenation",
     chipTitle: "10 services in 4 groups",
     badge: "Planned around your timeline",
+    variant: "mosaic",
+    mosaic: [
+      { src: "/concerns/04-skin-ageing-and-rejuvenation.png", alt: "Glowing skin after a rejuvenation treatment" },
+      { src: "/additional-treatments/anti-ageing-treatment.png", alt: "Anti-ageing consultation at the clinic" },
+    ],
   },
   intro: {
     kicker: "About this category",

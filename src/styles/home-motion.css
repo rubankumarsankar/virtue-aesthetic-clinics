@@ -52,12 +52,32 @@
 /* final call to action zooms up from far away */
 .hfx #book .rv { --hx-y: 160px; --hx-s: 0.55; --hx-blur: 0px; }
 
+/* category photo tiles rise and fold up from the table, one after another */
+.hfx .cv-gal { perspective: 1600px; }
+.hfx .cv-gal > .rv { --hx-y: 150px; --hx-s: 0.84; --hx-rot: x 20deg; --hx-blur: 0px; transform-origin: 50% 100%; }
+.hfx .cv-gal > .rv:nth-child(even) { --hx-x: 60px; }
+
+/* "care that begins with understanding" cards tilt up like the pillars */
+.hfx .cv-how { perspective: 1400px; }
+.hfx .cv-how > .rv { --hx-y: 140px; --hx-s: 0.82; --hx-rot: x 30deg; --hx-blur: 0px; transform-origin: 50% 100%; }
+
+/* concerns: tab list from the left, photo panel from the right */
+.hfx .conc-g.rv { --hx-y: 80px; --hx-s: 0.92; }
+
+/* learn cards: drop in from alternating sides */
+.hfx .blog-g { perspective: 1400px; }
+.hfx .blog-g > .rv { --hx-y: 110px; --hx-s: 0.82; --hx-rot: x 22deg; --hx-blur: 0px; transform-origin: 50% 100%; }
+.hfx .blog-g > .rv:nth-child(odd) { --hx-x: -50px; }
+.hfx .blog-g > .rv:nth-child(even) { --hx-x: 50px; }
+/* the learn card itself only fades up gently, so its cards carry the motion */
+.hfx #blogs { --hx-y: 50px; --hx-s: 0.97; }
+
 /* fallback stagger */
-.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { --hx-td: 0.12s; }
-.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { --hx-td: 0.24s; }
-.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { --hx-td: 0.36s; }
-.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(5) { --hx-td: 0.48s; }
-.hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 6) { --hx-td: 0.6s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(2) { --hx-td: 0.12s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(3) { --hx-td: 0.24s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(4) { --hx-td: 0.36s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(5) { --hx-td: 0.48s; }
+.hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(n + 6) { --hx-td: 0.6s; }
 
 /* ---------- keyframes ---------- */
 
@@ -125,18 +145,18 @@
     .hfx :is(.gal, .steps, .loc-g).rv { animation: none; }
 
     /* stagger cards across a row */
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { animation-range: entry 4% cover 29%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { animation-range: entry 8% cover 33%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { animation-range: entry 12% cover 37%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 5) { animation-range: entry 16% cover 41%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(2) { animation-range: entry 4% cover 29%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(3) { animation-range: entry 8% cover 33%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(4) { animation-range: entry 12% cover 37%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(n + 5) { animation-range: entry 16% cover 41%; }
 
     /* photo frames */
-    .hfx .img:not(.bob):not(.par) {
+    .hfx .img:not(.bob):not(.par):not(.still) {
       animation: hxPhoto linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    .hfx .img > img {
+    .hfx .img:not(.still) > img {
       animation: hxSettle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 70%;
@@ -206,12 +226,12 @@
       transition-delay: var(--hx-td, 0s), var(--hx-td, 0s), var(--hx-td, 0s), var(--hx-td, 0s), 0s;
     }
 
-    .hfx.hx-js .img:not(.bob):not(.par) {
+    .hfx.hx-js .img:not(.bob):not(.par):not(.still) {
       clip-path: inset(var(--hx-clip, 24%) round var(--hx-round, 90px));
       scale: var(--hx-ps, 0.7);
       transition: clip-path 1.3s cubic-bezier(0.2, 0.8, 0.2, 1), scale 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .hfx.hx-js .img:not(.bob):not(.par) > img {
+    .hfx.hx-js .img:not(.bob):not(.par):not(.still) > img {
       scale: 1.5;
       transition: scale 1.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -418,11 +438,109 @@
     .hfx .gal > .gc,
     .hfx .steps > *,
     .hfx .loc-g > * { animation-range: entry 0% cover 20%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(2) { animation-range: entry 4% cover 24%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(3) { animation-range: entry 8% cover 28%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(4) { animation-range: entry 12% cover 32%; }
-    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist) > :nth-child(n + 5) { animation-range: entry 16% cover 36%; }
-    .hfx .img:not(.bob):not(.par) { animation-range: entry 0% cover 30%; }
-    .hfx .img > img { animation-range: entry 0% cover 45%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(2) { animation-range: entry 4% cover 24%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(3) { animation-range: entry 8% cover 28%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(4) { animation-range: entry 12% cover 32%; }
+    .hfx :is(.g4, .doc-g, .gal, .steps, .wlist, .cv-gal, .cv-how, .blog-g) > :nth-child(n + 5) { animation-range: entry 16% cover 36%; }
+    .hfx .img:not(.bob):not(.par):not(.still) { animation-range: entry 0% cover 30%; }
+    .hfx .img:not(.still) > img { animation-range: entry 0% cover 45%; }
+  }
+}
+
+/* =====================================================================
+   Motion upgrade (photo sections): pointer glare on tilting cards,
+   photo parallax inside frames, tab-change choreography, hover details.
+   Everything here is decorative and switched off for reduced motion.
+   ===================================================================== */
+
+/* tilting photo cards follow the pointer quickly, then ease back */
+.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card) { transform-style: preserve-3d; }
+.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card).hx-tilting { transition-duration: 0.15s, 0.55s; }
+/* soft glare that tracks the pointer (--gx/--gy come from HomeInteractions) */
+.hfx :is(.cv-fcard, .cv-hcard) { position: relative; }
+.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card).hx-tilting::after { opacity: 1; }
+
+@keyframes hxPar { from { translate: 0 -7%; } to { translate: 0 7%; } }
+@keyframes hxKen { from { scale: 1.14; filter: saturate(0.8); } to { scale: 1; filter: none; } }
+@keyframes hxRise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
+@keyframes hxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes hxBreathe { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
+@keyframes hxPop { from { opacity: 0; scale: 0.8; translate: 0 16px; } to { opacity: 1; scale: 1; translate: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* photos drift inside their frames while the page scrolls */
+  @supports (animation-timeline: view()) {
+    .hfx :is(.cv-gal.photo .media, .wlead-media, .hc-pic, .cv-fcard .fi) > img {
+      scale: 1.16;
+      animation: hxPar linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    /* "more options" pills and concern tabs pop in one after another */
+    .hfx :is(.opt-strip > *, [role="tablist"] > .tab) {
+      animation: hxPop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+
+  /* concerns: each tab change zooms the new photo out and lifts the copy in */
+  .conc-media > img { animation: hxKen 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .conc-body > * { animation: hxRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .conc-body > :nth-child(2) { animation-delay: 0.08s; }
+  .conc-body > :nth-child(3) { animation-delay: 0.16s; }
+
+  /* journey: the active step's icon floats */
+  .jn-card.on .jn-bigicon { animation: hxFloat 3.2s ease-in-out infinite; }
+
+  /* FAQ illustration and CTA portrait breathe slowly */
+  .faq-visual { animation: hxFloat 6s ease-in-out infinite; }
+  .fc-banner > img { animation: hxBreathe 14s ease-in-out infinite; }
+}
+
+/* hover details (transitions only) */
+.cv-gal.photo .cv-tile .media::after { transition: opacity 0.6s; }
+.cv-gal.photo .cv-tile:hover .media::after { opacity: 0.85; }
+.cv-gal.photo .cv-tile .tx { transition: color 0.4s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cv-gal.photo .cv-tile:hover .tx { color: #fff; translate: 0 -4px; }
+
+.tab .tab-thumb { transition: scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s; }
+.tab:hover .tab-thumb { scale: 1.08; }
+.tab.on .tab-thumb { scale: 1.12; box-shadow: 0 0 0 2px #d9b98a; }
+.tab .ta { transition: transform 0.35s, opacity 0.35s; }
+.tab:hover .ta, .tab.on .ta { opacity: 1; transform: translateX(4px); }
+
+.wside { transition: opacity 0.6s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wlist .cv-wcard:hover .wside { opacity: 0.85; translate: -10px 0; }
+.wphoto-card .wlead-media > img { transition: scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.hc-pic > img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cv-hcard:hover .hc-pic > img { transform: scale(1.08); }
+
+.opt-pic > img { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.opt-card:hover .opt-pic > img { transform: scale(1.15); }
+.opt-card { transition: background 0.3s, color 0.3s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.opt-card:hover { translate: 0 -3px; }
+
+/* button-only reveal blocks: small, quick entrance that is finished once the button is fully on screen
+   (the default long range left lone buttons half-faded and offset near the bottom of a section) */
+.hfx .rv:has(> .btn:only-child) { --hx-x: 0px; --hx-y: 24px; --hx-s: 0.96; --hx-rot: 0deg; --hx-blur: 0px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hfx .rv:has(> .btn:only-child) { animation-range: entry 0% entry 100%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .hfx.hx-js .rv.hx-t:has(> .btn:only-child) { transition-duration: 0.6s; }
   }
 }

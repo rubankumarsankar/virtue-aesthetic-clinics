@@ -56,7 +56,7 @@ export async function GET() {
     `- [Treatments](${absoluteUrl("/treatments")}): All treatment categories and how to choose an approach`,
     `- [Skin & Dermatology](${absoluteUrl("/treatments/skin")}): 11 skin services — acne, scars, pigmentation, melasma, eczema, psoriasis, vitiligo, warts, tan, stretch marks`,
     `- [Hair & Scalp](${absoluteUrl("/treatments/hair")}): 5 hair services — hair loss assessment, PRP, mesotherapy, hair transplant, scalp micropigmentation`,
-    `- [Laser & Energy-Based Treatments](${absoluteUrl("/treatments/laser")}): 9 services — laser hair removal, tattoo removal, CO2, Pico, carbon laser, MNRF, RF microneedling, HIFU, RF skin tightening`,
+    `- [Laser & Energy-Based Treatments](${absoluteUrl("/treatments/laser")}): 8 services — laser hair removal, tattoo removal, CO2, Pico, carbon laser, RF microneedling (MNRF), HIFU, RF skin tightening`,
     `- [Skin Rejuvenation & Aesthetics](${absoluteUrl("/treatments/skin-rejuvenation")}): 10 services — peels, facials, extraction, PRP facial, mesotherapy, anti-ageing, skin tightening, brow, lash and lip`,
     `- [Body Contouring](${absoluteUrl("/treatments/body-contouring")}): Non-surgical body contouring — suitability, limits, risks and aftercare (not a weight-loss treatment)`,
     "",

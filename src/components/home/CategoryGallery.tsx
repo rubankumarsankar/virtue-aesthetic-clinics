@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { bodyFaceContouring, categories } from "@/data/home";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
 
 /** Bento position of each category tile (12-column grid; Skin is the large tile). */
@@ -28,15 +29,18 @@ export default function CategoryGallery() {
               <Words text="Treatments" start={6} />
             </h2>
           </div>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>
+          {/* <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>
             Virtue Aesthetic Clinic offers treatment options across different skin, hair, laser and aesthetic concerns. Explore the
             categories below to understand the services available and find the information relevant to your needs.
-          </p>
+          </p> */}
         </div>
 
-        <div className="cv-gal">
+        <div className="cv-gal photo">
           {categories.map((c, i) => (
-            <Link key={c.title} href={c.link} className="cv-tile t-dark rv" style={{ ...placement[i], background: c.bg }}>
+            <Link key={c.title} href={c.link} className="cv-tile t-dark rv" style={{ ...placement[i], background: c.bg, "--tile": c.bg }}>
+              <div className="media img still">
+                <Photo src={c.image.src} alt={c.image.alt} sizes={i === 0 ? "(max-width: 960px) 100vw, 760px" : "(max-width: 960px) 100vw, 640px"} objectPosition={i === 0 ? "35% 20%" : "center 30%"} />
+              </div>
               <div className="tin">
                 <span className="tg">0{c.n} · Category</span>
                 <h3 className="tt">{c.title}</h3>

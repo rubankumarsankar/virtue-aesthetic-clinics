@@ -55,7 +55,16 @@ export const clinic = {
   openingHours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:30", closes: "20:30" },
   ] as OpeningHours[],
-  /** Official profiles (Google Business Profile, Instagram, Facebook…) — strengthens entity recognition. */
+  /**
+   * Official social profiles. Paste the full URL to show the icon in the top strip
+   * (and add it to structured data); leave "" to hide it.
+   */
+  social: {
+    instagram: "",
+    facebook: "",
+    youtube: "",
+  },
+  /** Other official profiles for structured data only (e.g. the Google Business Profile URL). */
   sameAs: [] as string[],
 
   map: {

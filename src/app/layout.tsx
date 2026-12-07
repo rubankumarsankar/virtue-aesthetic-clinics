@@ -15,6 +15,7 @@ import "@/styles/home-motion.css";
 import "@/styles/admin.css";
 import "@/styles/canvas.css";
 import "@/styles/chrome-motion.css";
+import "@/styles/service-detail.css";
 
 /** Headings: Instrument Serif (one weight, with a true italic for accent words). */
 const display = Instrument_Serif({

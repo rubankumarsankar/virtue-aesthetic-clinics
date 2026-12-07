@@ -13,6 +13,9 @@ import HubAssessment from "./HubAssessment";
 import HubCards from "./HubCards";
 import HubFaq from "./HubFaq";
 import HubCta from "./HubCta";
+import ServiceDetailSections from "./ServiceDetailSections";
+import { findServiceDetail } from "@/data/service-details";
+import { clinic } from "@/data/site";
 
 /** Strip "[… verify]" notes from text that goes into metadata and structured data. */
 const clean = (s: string) => s.replace(/\s*\[[^\]]+\]/g, "").trim();
@@ -84,6 +87,48 @@ export default async function ServicePage({ hub, params }: { hub: HubContent; pa
   const pageUrl = absoluteUrl(path);
   const description = clean(s.text);
   const words = s.title.split(" ").map((w, i, all): [string, boolean?] => [w, i === all.length - 1 && all.length > 1]);
+  const detail = findServiceDetail(hub.path, slug);
+  const crumbs = [{ label: "Home", href: "/" }, { label: "Treatments", href: "/treatments" }, { label: hub.name, href: hub.path }, { label: s.title }];
+
+  if (detail) {
+    return (
+      <>
+        <JsonLd
+          data={graph(
+            webPageSchema({ path, name: s.title, description }),
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Treatments", path: "/treatments" },
+              { name: hub.name, path: hub.path },
+              { name: s.title, path },
+            ]),
+            { "@type": "MedicalProcedure", "@id": `${pageUrl}#procedure`, name: s.title, description, url: pageUrl },
+            faqSchema(
+              detail.faqs.map((f) => ({ q: f.q, a: clean(f.a) })),
+              pageUrl,
+            ),
+          )}
+        />
+        <HubHero
+          crumbs={crumbs}
+          kicker={detail.hero.kicker}
+          words={detail.hero.words}
+          size={detail.hero.words.map(([w]) => w).join(" ").length > 26 ? 88 : 100}
+          lead={detail.hero.lead}
+          bookLabel={detail.hero.bookLabel}
+          secondary={{ label: "Ask a Question on WhatsApp", href: clinic.whatsapp.href ?? "/contact", whatsapp: true }}
+          revline={hub.hero.revline}
+          image={s.image}
+          imageAlt={s.alt}
+          tint={hub.hero.tint}
+          chipKicker={hub.name}
+          chipTitle={s.title}
+          badge={detail.hero.badge}
+        />
+        <ServiceDetailSections d={detail} />
+      </>
+    );
+  }
 
   return (
     <>

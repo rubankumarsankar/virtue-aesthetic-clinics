@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /** Blocks that reveal with the shared hxIn pose (grids whose children animate are skipped). */
 const CONTENT = ".rv:not(.gal):not(.steps):not(.loc-g), .gal > .gc, .steps > *, .loc-g > *";
-const PHOTOS = ".img:not(.bob):not(.par)";
+const PHOTOS = ".img:not(.bob):not(.par):not(.still)";
 const BANDS = ".hx-band";
 
 /**

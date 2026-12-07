@@ -2,6 +2,7 @@ import BookButton from "@/components/booking/BookButton";
 import RotatingBadge from "@/components/booking/RotatingBadge";
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
+import { homeImages } from "@/data/home";
 
 const headline = [
   { word: "Understand", delay: ".1s" },
@@ -49,17 +50,17 @@ export default function Hero() {
         >
           <div className="img arch bob" style={{ height: 400, marginTop: 80 }}>
             <Photo
-              src="/hero/01-left-skin-portrait.png"
-              alt="South Indian woman with healthy skin in a muted teal setting"
+              src={homeImages.heroLeft.src}
+              alt={homeImages.heroLeft.alt}
               sizes="(max-width: 960px) 100vw, 360px"
             />
           </div>
-          {/* Banner image: replace with the real clinic reception photograph (alt text is from the approved SEO brief) */}
           <div className="img" style={{ height: 500, borderRadius: 36, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)" }}>
             <Photo
-              src="/hero/02-center-dermatology-consultation.png"
-              alt="Virtue Aesthetic Clinic in Ambattur Chennai clinic reception"
-              sizes="(max-width: 960px) 100vw, 540px"
+              src={homeImages.hero.src}
+              alt={homeImages.hero.alt}
+              sizes="(max-width: 960px) 100vw, 640px"
+              objectPosition="center 35%"
               eager
             />
           </div>
@@ -68,8 +69,8 @@ export default function Hero() {
             style={{ height: 400, marginTop: 80, animationDelay: "-3.5s", background: "linear-gradient(160deg,#F1E4D4,#E2C3A3)" }}
           >
             <Photo
-              src="/hero/03-right-hair-portrait.png"
-              alt="Woman with flowing dark hair in elegant profile"
+              src={homeImages.heroRight.src}
+              alt={homeImages.heroRight.alt}
               sizes="(max-width: 960px) 100vw, 360px"
             />
           </div>

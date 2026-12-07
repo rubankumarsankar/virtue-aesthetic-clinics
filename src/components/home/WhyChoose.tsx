@@ -1,27 +1,9 @@
-import { whys } from "@/data/home";
+import { homeImages, whys } from "@/data/home";
+import Photo from "@/components/ui/Photo";
 import BookButton from "@/components/booking/BookButton";
 import Words from "@/components/ui/Words";
 
 const bodyText = { fontSize: 16, lineHeight: 1.7, color: "#C9DBD7" } as const;
-
-/** Animated "assessment" dial for the lead card: rotating rings, a scanning sweep and orbiting points. */
-function AssessDial() {
-  return (
-    <div className="wdial" aria-hidden="true">
-      <span className="wr wr1" />
-      <span className="wr wr2" />
-      <span className="wr wr3" />
-      <span className="wsweep" />
-      <span className="worb wo1" />
-      <span className="worb wo2" />
-      <span className="worb wo3" />
-      <span className="wcore">
-        <em>Assessment</em>
-        first
-      </span>
-    </div>
-  );
-}
 
 export default function WhyChoose() {
   const [lead, ...rest] = whys;
@@ -55,8 +37,10 @@ export default function WhyChoose() {
         </div>
 
         <div className="cv-whyg">
-          <article className="cv-wcard wlead rv">
-            <AssessDial />
+          <article className="cv-wcard wlead wphoto-card rv">
+            <div className="img still wlead-media">
+              <Photo src={homeImages.why.src} alt={homeImages.why.alt} sizes="(max-width: 960px) 100vw, 600px" objectPosition="center 25%" />
+            </div>
             <div className="wbody">
               <span className="wn">0{lead.n}</span>
               <h3>{lead.title}</h3>
@@ -66,6 +50,11 @@ export default function WhyChoose() {
           <div className="wlist">
             {rest.map((w) => (
               <article key={w.n} className="cv-wcard rv">
+                {w.image && (
+                  <span className="img still wside" aria-hidden="true">
+                    <Photo src={w.image.src} alt="" sizes="200px" />
+                  </span>
+                )}
                 <span className="wn">0{w.n}</span>
                 <div className="wbody">
                   <h3>{w.title}</h3>

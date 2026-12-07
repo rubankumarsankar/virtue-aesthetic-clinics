@@ -7,6 +7,9 @@ import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { ArrowRight } from "@/components/ui/Icons";
+import type { ImageRef } from "@/data/home";
+
+type Option = { title: string; label: string; href: string; image: ImageRef };
 
 /** Brand gradients cycled behind thumbnails while images load (or when a service has no image). */
 const tints = [
@@ -18,7 +21,7 @@ const tints = [
   "linear-gradient(160deg,#F1E4D4,#D2A98F)",
 ];
 
-export default function FeaturedTreatmentsList({ services }: { services: PublicService[] }) {
+export default function FeaturedTreatmentsList({ services, options }: { services: PublicService[]; options: Option[] }) {
   const filters = ["All", ...new Set(services.map((s) => s.category))];
   const [filter, setFilter] = useState("All");
   const shown = services.filter((s) => filter === "All" || s.category === filter);
@@ -70,6 +73,18 @@ export default function FeaturedTreatmentsList({ services }: { services: PublicS
             </Link>
           ))}
         </div>
+
+        <nav className="opt-strip rv" aria-label="More treatment options">
+          <span className="kick">More options</span>
+          {options.map((o) => (
+              <Link key={o.title} href={o.href} className="opt-card">
+                <span className="img still opt-pic">
+                  <Photo src={o.image.src} alt={o.image.alt} sizes="120px" />
+                </span>
+                {o.label}
+              </Link>
+          ))}
+        </nav>
 
         <div className="rv">
           <Button href="/treatments">View All Treatments</Button>

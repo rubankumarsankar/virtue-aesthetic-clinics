@@ -62,6 +62,12 @@ export default function HubPage({ hub: h }: { hub: HubContent }) {
         chipKicker={h.hero.chipKicker}
         chipTitle={h.hero.chipTitle}
         badge={h.hero.badge}
+        variant={h.hero.variant}
+        glass={h.hero.glass}
+        specs={h.hero.specs}
+        mosaic={h.hero.mosaic}
+        orbit={h.hero.orbit}
+        stats={{ count: h.services.items.length, groups: h.services.groups }}
       />
       <HubIntro kicker={h.intro.kicker} title={h.intro.title} paragraphs={h.intro.paragraphs} />
       <HubServices hubPath={h.path} {...h.services} />

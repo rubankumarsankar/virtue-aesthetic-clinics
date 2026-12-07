@@ -28,6 +28,7 @@ export const treatmentUrls: Record<string, string> = {
   "PRP Hair Treatment": "/treatments/hair/prp-hair-treatment",
   "Scalp Micropigmentation": "/treatments/hair/scalp-micropigmentation",
   "Hair Boosters": "/treatments/hair/hair-boosters",
+  "Hair Boosters (Mesotherapy & Exosomes)": "/treatments/hair/hair-boosters",
   // Laser & Energy-Based
   "Laser Hair Removal": "/treatments/laser/laser-hair-reduction",
   "CO2 Laser Treatment": "/treatments/laser/co2-laser-treatment",
