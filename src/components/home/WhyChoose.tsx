@@ -8,7 +8,7 @@ const bodyText = { fontSize: 16, lineHeight: 1.7, color: "#C9DBD7" } as const;
 export default function WhyChoose() {
   const [lead, ...rest] = whys;
   return (
-    <section className="sec hx-band hx-spot cv-dark" style={{ paddingBlock: 120, background: "#173532", color: "#fff", overflow: "hidden" }}>
+    <section className="sec hx-band hx-spot cv-dark" style={{ paddingBlock: 120, background: "#173532", color: "#fff", overflow: "clip" }}>
       <div className="cv-glow" aria-hidden="true" style={{ width: 760, height: 760, right: -260, top: -300, opacity: 0.35 }} />
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 56, position: "relative", zIndex: 1 }}>
         <div className="rv g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, .9fr)", gap: 48, alignItems: "end" }}>

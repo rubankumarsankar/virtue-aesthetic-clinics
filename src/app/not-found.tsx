@@ -34,7 +34,7 @@ export default function NotFound() {
           <span className="nf-arch">
             <span className="nf-arch-inner">
               <span className="img" style={{ display: "block", height: "100%" }}>
-                <Photo src="/hero/01-left-skin-portrait.png" alt="" sizes="210px" eager />
+                <Photo src="/images/home/01-hero/skin-profile.webp" alt="" sizes="210px" eager />
               </span>
             </span>
           </span>

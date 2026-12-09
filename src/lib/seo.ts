@@ -77,7 +77,7 @@ export function clinicSchema(services: readonly PublicService[]): Thing {
     name: clinic.name,
     url: absoluteUrl("/"),
     logo: absoluteUrl("/images/logo.png"),
-    image: [absoluteUrl("/hero/02-center-dermatology-consultation.png"), absoluteUrl("/images/logo.png")],
+    image: [absoluteUrl("/images/generated/treatments-consultation.png"), absoluteUrl("/images/logo.png")],
     description: siteConfig.description,
     medicalSpecialty: "Dermatology",
     isAcceptingNewPatients: true,

@@ -1,5 +1,6 @@
 /* =====================================================================
-   Home page scroll animations ("small to big"), scoped to .hfx (the home page wrapper).
+   Site-wide scroll animations ("small to big"), scoped to .hfx (the <ScrollReveal> wrapper around every
+   public page's content, mounted in SiteChrome).
 
    One keyframe (hxIn) drives most reveals; each element type sets its own starting pose
    with custom properties:
@@ -295,6 +296,9 @@
   }
   .jn-sticky { position: sticky; top: 112px; /* below the 84px sticky header */ }
   .jn-viewport { overflow: hidden; }
+  /* a pinned (sticky) element barely moves against the viewport, so a view() reveal on the step tabs
+     froze half-faded for the whole pin: show them as-is instead */
+  .hfx .jn-sticky .steps > * { animation: none; opacity: 1; translate: none; scale: none; }
 }
 
 /* ---- swipe carousel (tablet, phone, short screens) ---- */
@@ -323,7 +327,7 @@
 }
 
 /* =====================================================================
-   "Feel" layer (HomeInteractions.tsx): word-by-word headings, hero aura,
+   "Feel" layer (motion/MotionInteractions.tsx): word-by-word headings, hero aura,
    magnetic buttons, tilting cards, pointer spotlight, pillar hover.
    ===================================================================== */
 
@@ -357,13 +361,16 @@
 .hfx .g4 > .rv > span:first-child { transition: color 0.5s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .hfx .g4 > .rv:hover > span:first-child { color: #316863 !important; translate: 0 -6px; }
 
-/* cards ease back after a tilt; follow the pointer quickly while tilting */
-.hfx .doc-g > .rv,
-.hfx #stories .card-pad { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.hfx .jn-card { transition: opacity 0.5s, scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.hfx .hx-tilting { transition-duration: 0.5s, 0.6s, 0.6s, 0.15s; }
-.hfx .doc-g > .hx-tilting,
-.hfx #stories .hx-tilting { transition-duration: 0.15s; }
+/* ---------- minimal hover: cards lift a little and settle back down; buttons rise slightly ---------- */
+.hfx :is(.doc-g > .rv, #stories .card-pad) {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hfx .jn-card { transition: opacity 0.5s, scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s; }
+@media (hover: hover) and (pointer: fine) {
+  .hfx :is(.doc-g > .rv, #stories .card-pad):hover { transform: translateY(-6px); }
+  .btn:hover { translate: 0 -2px; }
+  .btn:active { translate: none; }
+}
 
 /* dark bands: a warm light follows the pointer */
 .hx-spot { position: relative; }
@@ -448,45 +455,17 @@
 }
 
 /* =====================================================================
-   Motion upgrade (photo sections): pointer glare on tilting cards,
-   photo parallax inside frames, tab-change choreography, hover details.
+   Motion upgrade (photo sections): photo parallax inside frames, tab-change choreography, hover details.
    Everything here is decorative and switched off for reduced motion.
    ===================================================================== */
 
-/* tilting photo cards follow the pointer quickly, then ease back */
-.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card) { transform-style: preserve-3d; }
-.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card).hx-tilting { transition-duration: 0.15s, 0.55s; }
-/* soft glare that tracks the pointer (--gx/--gy come from HomeInteractions) */
-.hfx :is(.cv-fcard, .cv-hcard) { position: relative; }
-.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.5s;
-}
-.hfx :is(.cv-gal.photo .cv-tile, .cv-fcard, .cv-hcard, .blog-card).hx-tilting::after { opacity: 1; }
-
 @keyframes hxPar { from { translate: 0 -7%; } to { translate: 0 7%; } }
-@keyframes hxKen { from { scale: 1.14; filter: saturate(0.8); } to { scale: 1; filter: none; } }
 @keyframes hxRise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
 @keyframes hxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@keyframes hxBreathe { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
 @keyframes hxPop { from { opacity: 0; scale: 0.8; translate: 0 16px; } to { opacity: 1; scale: 1; translate: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* photos drift inside their frames while the page scrolls */
   @supports (animation-timeline: view()) {
-    .hfx :is(.cv-gal.photo .media, .wlead-media, .hc-pic, .cv-fcard .fi) > img {
-      scale: 1.16;
-      animation: hxPar linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
     /* "more options" pills and concern tabs pop in one after another */
     .hfx :is(.opt-strip > *, [role="tablist"] > .tab) {
       animation: hxPop linear both;
@@ -495,8 +474,7 @@
     }
   }
 
-  /* concerns: each tab change zooms the new photo out and lifts the copy in */
-  .conc-media > img { animation: hxKen 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* Lift the copy into view when a concern changes. */
   .conc-body > * { animation: hxRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .conc-body > :nth-child(2) { animation-delay: 0.08s; }
   .conc-body > :nth-child(3) { animation-delay: 0.16s; }
@@ -504,10 +482,15 @@
   /* journey: the active step's icon floats */
   .jn-card.on .jn-bigicon { animation: hxFloat 3.2s ease-in-out infinite; }
 
-  /* FAQ illustration and CTA portrait breathe slowly */
+  /* FAQ illustration floats slowly. */
   .faq-visual { animation: hxFloat 6s ease-in-out infinite; }
-  .fc-banner > img { animation: hxBreathe 14s ease-in-out infinite; }
 }
+
+.hfx .cv-gal.photo .cv-tile .media::after {
+  background: linear-gradient(180deg, transparent 28%, color-mix(in oklab, var(--tile) 86%, transparent) 72%, var(--tile) 100%);
+}
+
+.hfx .fc-banner { opacity: .85; }
 
 /* hover details (transitions only) */
 .cv-gal.photo .cv-tile .media::after { transition: opacity 0.6s; }
@@ -542,5 +525,25 @@
   }
   @supports not (animation-timeline: view()) {
     .hfx.hx-js .rv.hx-t:has(> .btn:only-child) { transition-duration: 0.6s; }
+  }
+}
+
+/* =====================================================================
+   Site-wide exceptions (the wrapper now covers every page, not just the home page):
+   - photos in the opening section (#top) are above the fold and often the LCP image: show them as-is;
+   - photos inside a pinned (sticky) column (treatment categories, FAQ heading) barely move against the viewport, so a view() reveal
+     would freeze part-way; the column itself still reveals as a whole.
+   ===================================================================== */
+.hfx :is(#top, .tc-cat-intro, .cv-faqg > :first-child) .img:not(.bob):not(.par):not(.still),
+.hfx :is(#top, .tc-cat-intro, .cv-faqg > :first-child) .img:not(.still) > img { animation: none; }
+.hfx.hx-js :is(#top, .tc-cat-intro, .cv-faqg > :first-child) .img:not(.bob):not(.par):not(.still) { clip-path: none; scale: none; }
+.hfx.hx-js :is(#top, .tc-cat-intro, .cv-faqg > :first-child) .img:not(.still) > img { scale: none; }
+
+/* blocks several screens tall (e.g. the concern table): a range measured against the whole element
+   would still be running while its top is being read, so reveal over a fixed distance as it enters */
+.hfx .rv-tall { --hx-y: 40px; --hx-s: 0.98; --hx-rot: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hfx .rv-tall { animation-range: entry 0% entry 320px; }
   }
 }

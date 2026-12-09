@@ -93,6 +93,13 @@
   .wrap.hdr-row{padding-inline:20px}
   .mnav{padding-inline:20px}
 }
+/* small phones (≤400px): logo + burger must fit without pushing past the screen edge */
+@media (max-width:400px){
+  .hdr-row{gap:12px}
+  .hdr-logo img{height:34px}
+  .wrap.hdr-row{padding-inline:16px}
+  .mnav{padding-inline:16px}
+}
 
 
 /* ---------- current page inside the menus ---------- */

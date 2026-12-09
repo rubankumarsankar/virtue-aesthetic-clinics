@@ -56,7 +56,7 @@ function RelatedServices({ hub, current }: { hub: HubContent; current: HubServic
           {related.map(({ slug, service: s }, i) => (
             <Link key={slug} href={`${hub.path}/${slug}`} className="hb-svc" data-track="related_service_click" style={{ animationDelay: `${i * 0.05}s` }}>
               <div className="hb-svc-media img" style={{ background: tints[i % tints.length] }} role={s.image ? undefined : "img"} aria-label={s.image ? undefined : s.alt}>
-                {s.image && <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" />}
+                {s.image && <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" objectPosition="center 28%" />}
                 <span className="hb-stag">{s.group}</span>
               </div>
               <div className="hb-svc-body">

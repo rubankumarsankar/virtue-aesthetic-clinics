@@ -5,15 +5,22 @@ import Header from "./Header";
 import Footer from "./Footer";
 import MobileBookingBar from "./MobileBookingBar";
 import ClickTracker from "./ClickTracker";
+import ScrollReveal from "@/components/motion/ScrollReveal";
+import MotionInteractions from "@/components/motion/MotionInteractions";
 
 /** Public-site frame: booking modal provider, header, footer. Used by the (site) layout and the 404 page. */
 export default function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <BookingProvider>
-      <div style={{ position: "relative" }}>
+      {/* clip (not hidden) so entrance slides and decorative glows can't make the page drag sideways, while the sticky header keeps working */}
+      <div style={{ position: "relative", overflowX: "clip" }}>
         <TopStrip />
         <Header />
-        <main>{children}</main>
+        <main>
+          {/* every page gets the home page's scroll reveals (styles/home-motion.css) */}
+          <ScrollReveal>{children}</ScrollReveal>
+        </main>
+        <MotionInteractions />
         <Footer />
         <MobileBookingBar />
         <ClickTracker />

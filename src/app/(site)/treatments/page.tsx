@@ -6,6 +6,7 @@ import {
   interimTreatmentUrls,
   totalServices,
   treatmentsHubFaqs,
+  treatmentsOverviewImage,
   treatmentUrls,
 } from "@/data/treatments-hub";
 import { absoluteUrl, breadcrumbSchema, faqSchema, graph, isLiveRoute, liveUrl, pageMetadata, webPageSchema } from "@/lib/seo";
@@ -21,7 +22,6 @@ import TreatmentsBento from "@/components/treatments/TreatmentsBento";
 const title = "Skin, Hair & Aesthetic Treatments in Ambattur";
 const description =
   "Explore skin, hair, laser and aesthetic treatments at Virtue Aesthetic Clinic in Ambattur. Find the right service and arrange a dermatologist consultation.";
-const heroAlt = "Skin hair and aesthetic treatment consultation at Virtue Clinic Ambattur";
 /** Quick links under the hero; each jumps to Browse by Concern. */
 const popularConcerns = ["Pimples", "Acne scars", "Dark spots", "Hair fall", "Fine lines", "Double chin"];
 
@@ -83,14 +83,13 @@ export default function TreatmentsPage() {
         lead="Browse treatment options by concern and understand what to discuss during your consultation."
         bookLabel="Book a Consultation"
         secondary={{ label: "Browse by Concern", href: "#browse-by-concern" }}
-        image={{ src: "/images/treatments_hub/treatments-hero.jpg", alt: heroAlt }}
-        imageAlt={heroAlt}
+        imageAlt={treatmentsOverviewImage.alt}
         tint="linear-gradient(120deg,#B9D3CD 0%,#6FA39B 60%,#316863 100%)"
         chipKicker="Treatments"
         chipTitle={`${hubCategories.length} categories · ${totalServices} services`}
         badge="Find yours in one click"
         variant="center"
-        below={<TreatmentsBento image={{ src: "/images/treatments_hub/treatments-hero.jpg", alt: heroAlt }} />}
+        below={<TreatmentsBento image={treatmentsOverviewImage} />}
       >
         <div className="cv-qrow" style={{ justifyContent: "center" }}>
           <span style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase", color: "#5F7471" }}>Popular concerns</span>

@@ -79,7 +79,7 @@ export default function FeaturedTreatmentsList({ services, options }: { services
           {options.map((o) => (
               <Link key={o.title} href={o.href} className="opt-card">
                 <span className="img still opt-pic">
-                  <Photo src={o.image.src} alt={o.image.alt} sizes="120px" />
+                  <Photo src={o.image.src} alt={o.image.alt} sizes="58px" />
                 </span>
                 {o.label}
               </Link>

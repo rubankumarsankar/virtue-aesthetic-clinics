@@ -2,6 +2,11 @@ import { bodyFaceContouring } from "./home";
 import { hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
 import type { HubContent, Img } from "./hubs/types";
 
+export const treatmentsOverviewImage: Img = {
+  src: "/images/treatments/overview.webp",
+  alt: "Clinician discussing skin, hair and aesthetic treatment options with a patient",
+};
+
 /**
  * Treatments hub (/treatments) — content per the 03-Dec-2026 brief.
  * Treatment names are resolved to URLs with `treatmentUrls` (brief, section 8). The page only renders a link when
@@ -88,7 +93,7 @@ export const hubCategories: HubCategoryCard[] = [
     get serviceCount() { return this.hub.services.items.length; },
     includes: ["Acne Treatment", "Pigmentation Treatment", "Eczema Treatment"],
     cta: "Explore Skin Treatments",
-    image: { src: "/images/treatments_hub/skin-dermatology.jpg", alt: "Dermatologist consulting a patient" },
+    image: { src: "/images/treatments/skin.webp", alt: "Clinician using a dermatoscope during a skin assessment" },
     tint: "linear-gradient(160deg,#B9D3CD,#5A8F87)",
   },
   {
@@ -97,7 +102,7 @@ export const hubCategories: HubCategoryCard[] = [
     get serviceCount() { return this.hub.services.items.length; },
     includes: ["Hair Fall & Hair Loss Treatment", "Hair Boosters", "Hair Transplant"],
     cta: "Explore Hair Treatments",
-    image: { src: "/images/treatments_hub/hair-scalp.jpg", alt: "Hair and scalp assessment at the clinic" },
+    image: { src: "/images/treatments/hair.webp", alt: "Clinician examining hair density during a scalp assessment" },
     tint: "linear-gradient(160deg,#F1E4D4,#D2A98F)",
   },
   {
@@ -106,7 +111,7 @@ export const hubCategories: HubCategoryCard[] = [
     get serviceCount() { return this.hub.services.items.length; },
     includes: ["Laser Hair Removal", "CO2 Laser Treatment", "HIFU Treatment"],
     cta: "Explore Laser Treatments",
-    image: { src: "/images/treatments_hub/laser-energy.jpg", alt: "The clinic's laser equipment" },
+    image: { src: "/images/treatments/laser.webp", alt: "Laser treatment equipment beside a clinic treatment bed" },
     tint: "linear-gradient(160deg,#3F7A73,#173532)",
   },
   {
@@ -115,7 +120,7 @@ export const hubCategories: HubCategoryCard[] = [
     get serviceCount() { return this.hub.services.items.length; },
     includes: ["Skin Boosters", "Botox (Anti-Wrinkle Injections)", "Celebrity Facial (ZO Medical-Grade)"],
     cta: "Explore Skin Rejuvenation",
-    image: { src: "/images/treatments_hub/skin-rejuvenation.jpg", alt: "Skin rejuvenation consultation" },
+    image: { src: "/images/treatments/rejuvenation.webp", alt: "Clinician brushing on a facial product during skin rejuvenation care" },
     tint: "linear-gradient(160deg,#D5E6E2,#8DB8B0)",
   },
 ];
@@ -133,7 +138,7 @@ export const bodyContouringCard = {
     "Double Chin Reduction": "Non-surgical options for a double chin, discussed with you after assessment.",
   } as Record<string, string>,
   cta: "Explore Body Contouring",
-  image: { src: "/images/treatments_hub/body-contouring.png", alt: "Body contouring consultation at Virtue Aesthetic Clinic" },
+  image: { src: "/images/treatments/body.webp", alt: "Non-surgical body contouring applicator beside a treatment bed" },
 };
 
 export const totalServices = hubCategories.reduce((n, c) => n + c.serviceCount, 0);

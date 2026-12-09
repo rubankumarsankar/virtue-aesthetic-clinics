@@ -90,7 +90,7 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
       {blogs.map((b, i) => (
         <Link key={b.title} href="/blogs/" className="blog-card rv">
           <span className="img still blog-media" aria-hidden="true">
-            <Photo src={b.image.src} alt="" sizes="(max-width: 960px) 100vw, 340px" objectPosition="center 30%" />
+            <Photo src={b.image.src} alt={b.image.alt} sizes="(max-width: 960px) 100vw, 340px" objectPosition="center 30%" />
           </span>
           <span className="blog-tag">
             0{i + 1} · {b.tag}

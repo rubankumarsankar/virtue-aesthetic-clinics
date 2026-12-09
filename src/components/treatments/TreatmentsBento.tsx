@@ -47,7 +47,8 @@ export default function TreatmentsBento({ image }: { image: { src: string; alt: 
           <ArrowUpRight size={18} />
         </span>
       </a>
-      <RotatingBadge id="ring-treatments" trackLocation="hub_badge" style={{ left: "calc(41.6% - 74px)", top: -64 }} />
+      {/* top-left corner: the seam between photo and tiles covered the concern pills and the tile counts */}
+      <RotatingBadge id="ring-treatments" trackLocation="hub_badge" style={{ left: -24, top: -44 }} />
     </div>
   );
 }

@@ -42,7 +42,7 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
           </span>
         </div>
 
-        <div className="rv">
+        <div className="rv rv-tall">
           {rows.length > 0 && (
             <table className="hb-ctable">
               <thead>

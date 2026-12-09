@@ -12,7 +12,7 @@ const marquee = [
 
 export default function FinalCta() {
   return (
-    <section id="book" className="hx-band hx-spot cv-dark" style={{ background: "#173532", color: "#fff", overflow: "hidden", paddingTop: 110 }}>
+    <section id="book" className="hx-band hx-spot cv-dark" style={{ background: "#173532", color: "#fff", overflow: "clip", paddingTop: 110 }}>
       <div className="cv-glow" aria-hidden="true" style={{ width: 900, height: 900, left: "50%", top: -300, marginLeft: -450, opacity: 0.35 }} />
       <div className="img still fc-banner" aria-hidden="true">
         <Photo src={homeImages.cta.src} alt="" sizes="420px" objectPosition="right center" />

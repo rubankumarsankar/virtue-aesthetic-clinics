@@ -218,7 +218,7 @@
 }
 
 /* ---- treatments hub: sticky category nav + one section per category ---- */
-.tc-nav{position:sticky;top:84px;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid #E3ECEA}
+.tc-nav{position:sticky;top:84px;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid #E3ECEA}
 .tc-nav-row{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
 .tc-nav-row::-webkit-scrollbar{display:none}
 .tc-nav a{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:#EEF4F2;color:#173532;text-decoration:none;font-weight:600;font-size:14px;transition:background .3s,color .3s}
@@ -232,6 +232,9 @@
 .tc-cat.dark{background:#173532;color:#fff}
 .tc-cat-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .tc-cat-intro{position:sticky;top:170px;display:flex;flex-direction:column;gap:16px}
+/* left column stays pinned while the service cards scroll past on the right. It is capped to the space
+   below the header + category bar (84 + 70 + gaps), and the photo gives way first so the button stays on screen. */
+.tc-cat-intro{max-height:calc(100vh - 190px)}
 .tc-big{font:600 120px/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px #316863;letter-spacing:-.05em}
 .tc-cat.dark .tc-big{-webkit-text-stroke-color:#D9B98A}
 .tc-cat.dark .hb-count{color:#D9B98A}
@@ -241,7 +244,15 @@
 .tc-cat.dark .tc-cat-intro h3 a:hover{color:#D9B98A}
 .tc-cat-intro p{font-size:16px;line-height:1.7;color:#4A5F5C}
 .tc-cat.dark .tc-cat-intro p{color:#C9DBD7}
-.tc-cat-media{position:relative;height:200px;border-radius:26px}
+.tc-cat-media{position:relative;flex:0 1 200px;min-height:96px;border-radius:26px}
+/* shorter screens: tighter pinned column */
+@media (max-height:820px){
+  .tc-cat-intro{gap:12px}
+  .tc-big{font-size:88px}
+  .tc-cat-intro h3{font-size:34px}
+}
+/* too short to pin anything useful (landscape phones, tiny windows): scroll normally */
+@media (max-height:560px){.tc-cat-intro{position:static;max-height:none}}
 .tc-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tc-svc{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px #DCE9E6;text-decoration:none;color:#173532;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .tc-cat.mint .tc-svc{box-shadow:none}
@@ -263,7 +274,7 @@ a.tc-svc:hover .tc-sa{transform:rotate(-45deg);background:#D9B98A}
 @media (max-width:960px){
   .tc-cat{padding-block:64px}
   .tc-cat-grid{grid-template-columns:minmax(0,1fr);gap:32px}
-  .tc-cat-intro{position:static}
+  .tc-cat-intro{position:static;max-height:none}
   .tc-big{font-size:80px}
   .tc-cat-intro h3{font-size:32px}
   .tc-nav a.tc-alt{margin-left:0}

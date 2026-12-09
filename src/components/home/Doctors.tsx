@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { doctors } from "@/data/home";
 import Button from "@/components/ui/Button";
-import Photo from "@/components/ui/Photo";
 
-/** Arch portrait (with a slow glow) beside the section intro and a profile card per doctor. */
+/** Profile monogram beside the section intro and a profile card per doctor. */
 export default function Doctors() {
   const [lead] = doctors;
   if (!lead) return null;
@@ -12,11 +11,12 @@ export default function Doctors() {
   return (
     <section id="doctors" className="sec" style={{ paddingBlock: 120 }}>
       <div className="wrap doc-g2">
-        {/* Mockup portrait: replace the image with the doctor's approved headshot before publishing */}
         <Link href={lead.link} className="rv" aria-label={`${lead.name}, ${lead.role}`} style={{ display: "block", position: "relative", textDecoration: "none" }}>
           <div className="cv-glow" aria-hidden="true" style={{ width: 420, height: 420, left: "10%", top: "10%" }} />
-          <div className="img arch doc-arch" style={{ background: lead.bg }}>
-            <Photo src={lead.image.src} alt={lead.image.alt} sizes="(max-width: 960px) 100vw, 520px" objectPosition="center top" />
+          <div className="img arch doc-arch" style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
+            <span aria-hidden="true" className="h2" style={{ fontSize: "clamp(64px, 10vw, 140px)", color: "#24504B" }}>
+              {lead.initials}
+            </span>
           </div>
         </Link>
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 22 }}>

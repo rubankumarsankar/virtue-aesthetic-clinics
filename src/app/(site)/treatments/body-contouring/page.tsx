@@ -13,7 +13,7 @@ import HubCta from "@/components/hub/HubCta";
 import { LabelledLine, Tbc } from "@/components/hub/Tbc";
 
 const PATH = "/treatments/body-contouring";
-const IMAGE = { src: "/images/treatments_hub/body-contouring.png", alt: "Body contouring consultation at Virtue Aesthetic Clinic" };
+const IMAGE = { src: "/images/generated/body-contouring.png", alt: "Clinician showing a non-surgical body contouring device to a patient" };
 
 export const metadata: Metadata = pageMetadata({ title: bc.meta.title, description: bc.meta.description, path: PATH });
 
@@ -117,7 +117,7 @@ export default function BodyContouringPage() {
         <div className="wrap hb-assess" style={{ gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.15fr)" }}>
           <div className="rv" style={{ position: "relative", height: 460 }}>
             <div className="img" style={{ position: "absolute", inset: 0, borderRadius: 32, background: "linear-gradient(160deg,#F6EDE2,#D2A98F)" }}>
-              <Photo src={IMAGE.src} alt="Body contouring treatment room at Virtue Aesthetic Clinic" sizes="(max-width: 960px) 100vw, 520px" objectPosition="72% center" />
+              <Photo src={IMAGE.src} alt="" sizes="(max-width: 960px) 100vw, 520px" objectPosition="72% center" />
             </div>
           </div>
           <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 18 }}>

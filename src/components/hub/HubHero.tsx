@@ -338,7 +338,7 @@ export default function HubHero(p: HubHeroProps) {
     <section
       id="top"
       className="sec"
-      style={{ paddingBlock: compact ? "32px clamp(72px, 8vw, 110px)" : "40px 90px", overflow: "hidden", position: "relative", isolation: "isolate" }}
+      style={{ paddingBlock: compact ? "32px clamp(72px, 8vw, 110px)" : "40px 90px", overflow: "clip", position: "relative", isolation: "isolate" }}
     >
       <div
         className="cv-glow"

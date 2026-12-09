@@ -125,7 +125,7 @@ export async function saveServiceAction(_prev: ServiceFormState, fd: FormData): 
   if (input.summary.length < 10 || input.summary.length > 600) errors.summary = "Summary must be 10–600 characters.";
   if (input.link && !/^\/[\w\-/]*$/.test(input.link)) errors.link = "Use a site path like /treatments/skin/acne-treatment/";
   if (input.imageUrl && !/^\/[\w\-/.]+\.(png|jpe?g|webp|avif)$/i.test(input.imageUrl))
-    errors.imageUrl = "Use an image path from /public, e.g. /treatment-thumbnails/01-skin-treatment.png";
+    errors.imageUrl = "Use an image path from /public, e.g. /images/generated/skin-dermatology.png";
   if (input.imageUrl && !input.imageAlt) errors.imageAlt = "Describe the image for screen readers and SEO.";
   if (!Number.isInteger(input.sortOrder) || input.sortOrder < 0 || input.sortOrder > 100000) errors.sortOrder = "Use a whole number.";
   if (!errors.slug && (await slugExists(input.slug, id ?? undefined))) errors.slug = "Another service already uses this slug.";

@@ -55,7 +55,7 @@ export default function Hero() {
               sizes="(max-width: 960px) 100vw, 360px"
             />
           </div>
-          <div className="img" style={{ height: 500, borderRadius: 36, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)" }}>
+          <div className="img still" style={{ height: 500, borderRadius: 36, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)" }}>
             <Photo
               src={homeImages.hero.src}
               alt={homeImages.hero.alt}

@@ -14,8 +14,6 @@ import StoriesAndBlogs from "@/components/home/StoriesAndBlogs";
 import Faq from "@/components/home/Faq";
 import Location from "@/components/home/Location";
 import FinalCta from "@/components/home/FinalCta";
-import ScrollReveal from "@/components/home/ScrollReveal";
-import HomeInteractions from "@/components/home/HomeInteractions";
 
 export const metadata: Metadata = pageMetadata({
   title: siteConfig.title,
@@ -38,20 +36,17 @@ export default function Home() {
         )}
       />
       <Hero />
-      <ScrollReveal>
-        <CategoryGallery />
-        <Pillars />
-        <Concerns />
-        <WhyChoose />
-        <Doctors />
-        <FeaturedTreatments />
-        <Journey />
-        <StoriesAndBlogs />
-        <Faq />
-        <Location />
-        <FinalCta />
-      </ScrollReveal>
-      <HomeInteractions />
+      <CategoryGallery />
+      <Pillars />
+      <Concerns />
+      <WhyChoose />
+      <Doctors />
+      <FeaturedTreatments />
+      <Journey />
+      <StoriesAndBlogs />
+      <Faq />
+      <Location />
+      <FinalCta />
     </>
   );
 }

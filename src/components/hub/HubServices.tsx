@@ -81,7 +81,7 @@ export default function HubServices({ hubPath, anchor, kicker, title, text, grou
             >
               {s.image && (
                 <div className="media img" style={{ background: tints[i % tints.length] }}>
-                  <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 960px) 100vw, 800px" />
+                  <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 960px) 100vw, 800px" objectPosition="center 28%" />
                 </div>
               )}
               <div className="tin">

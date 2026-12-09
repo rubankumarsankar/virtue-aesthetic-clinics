@@ -46,10 +46,10 @@ export default function ServiceForm({ service, nextSortOrder = 0 }: { service?: 
         <Field label="Page link" error={e.link} wide hint="Where the row links to, e.g. /treatments/skin/acne-treatment/">
           <input name="link" defaultValue={service?.link} placeholder="/treatments/…" />
         </Field>
-        <Field label="Image path" error={e.imageUrl} hint="A file in /public, e.g. /treatment-thumbnails/01-skin-treatment.png">
+        <Field label="Image path" error={e.imageUrl} hint="A file in /public, e.g. /images/generated/skin-dermatology.png">
           <input name="imageUrl" value={imageUrl} onChange={(ev) => setImageUrl(ev.target.value.trim())} placeholder="/treatment-thumbnails/…" />
         </Field>
-        <Field label="Image description" error={e.imageAlt} hint="Alt text for accessibility and SEO.">
+        <Field label="Image description" error={e.imageAlt} hint="Describe what the image shows. Include the treatment name if it helps explain the scene.">
           <input name="imageAlt" maxLength={255} defaultValue={service?.imageAlt} />
         </Field>
       </div>
