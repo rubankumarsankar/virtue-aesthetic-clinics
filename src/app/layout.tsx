@@ -96,7 +96,7 @@ type RootLayoutProps = Readonly<{
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
       {/* Site chrome lives in (site)/layout.tsx; the admin panel has its own shell. */}
       <body>{children}</body>
     </html>

@@ -390,23 +390,7 @@
   /* hero orbs drift slowly */
   .hx-hero::before { animation: hxOrb 16s ease-in-out infinite alternate; }
   .hx-hero::after { animation: hxOrb 20s ease-in-out infinite alternate-reverse; }
-
-  /* headings: each word rises, un-tilts and sharpens in turn */
-  .hx-words .hx-w {
-    display: inline-block;
-    opacity: 0;
-    translate: 0 0.7em;
-    rotate: 8deg;
-    filter: blur(6px);
-    transform-origin: 0 100%;
-    transition:
-      opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-      translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-      rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-      filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 60ms);
-  }
-  .hx-words.in .hx-w { opacity: 1; translate: none; rotate: none; filter: none; }
+  .hfx h2.h2 .hx-w { display: inline-block; }
 }
 @keyframes hxOrb {
   to { translate: 140px 90px; scale: 1.25; }
@@ -434,8 +418,6 @@
   .hfx .wlist > .rv { --hx-x: 40px; --hx-s: 0.96; }
   .hfx #book .rv { --hx-y: 70px; --hx-s: 0.85; --hx-blur: 0px; }
 
-  /* headings: words rise less and without blur */
-  .hx-words .hx-w { translate: 0 0.45em; rotate: 4deg; filter: none; }
 }
 
 @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {

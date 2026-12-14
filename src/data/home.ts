@@ -52,8 +52,8 @@ export const bodyFaceContouring = {
   label: "Body & Face Contouring",
   links: [
     { label: "Body Contouring", link: "/treatments/body-contouring/" },
-    { label: "Lipolysis", link: "/treatments/lipolysis-treatment/" },
-    { label: "Double Chin Reduction", link: "/treatments/double-chin-reduction/" },
+    { label: "Lipolysis", link: "/treatments/body-contouring/" },
+    { label: "Double Chin Reduction", link: "/treatments/body-contouring/" },
   ],
 } as const;
 
@@ -103,7 +103,7 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
  * The portrait is a design mockup: replace it with Dr. Abinaya RM's approved headshot before publishing.
  */
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Learn more about Dr. Abinaya RM, including verified medical qualifications, registration, clinical experience and areas of practice.", link: "/doctors/dr-abinaya-rm/", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
+  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Learn more about Dr. Abinaya RM, including verified medical qualifications, registration, clinical experience and areas of practice.", link: "/#doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
 ];
 
 /**
@@ -115,7 +115,7 @@ export const treatments: Treatment[] = [
   { cat: "Skin", title: "Pigmentation Treatment", text: "Explore assessment-led options for pigmentation, dark spots and uneven skin tone.", link: "/treatments/skin/pigmentation-treatment/", bg: "linear-gradient(160deg,#F1E4D4,#E2C3A3)", image: { src: "/images/home/editorial/pigmentation-treatment.webp", alt: "Clinician examining dark cheek spots during a pigmentation assessment" } },
   { cat: "Hair", title: "Hair Loss Treatment", text: "Learn about possible approaches to hair loss and thinning following an individual assessment.", link: "/treatments/hair/hair-loss-treatment/", bg: "linear-gradient(160deg,#B9D3CD,#5A8F87)", image: { src: "/images/home/editorial/hair-loss-treatment.webp", alt: "Clinician examining a receding hairline during a hair loss assessment" } },
   { cat: "Laser", title: "Laser Hair Reduction", text: "Understand the laser hair reduction process, suitability, treatment areas and what to discuss before starting.", link: "/treatments/laser/laser-hair-reduction/", bg: "linear-gradient(160deg,#D5E6E2,#8DB8B0)", image: { src: "/images/home/editorial/laser-hair-reduction.webp", alt: "Laser hair reduction handpiece positioned near a patient’s forearm" } },
-  { cat: "Aesthetics", title: "Skin Boosters", text: "Learn how skin booster injections, including mesotherapy and exosome options, aim to improve skin hydration and quality, and who they may suit.", link: "/treatments/skin-rejuvenation/skin-boosters/", bg: "linear-gradient(160deg,#EEF4F2,#D9B98A)", image: { src: "/images/home/editorial/skin-boosters.webp", alt: "Capped vial and sealed supplies for a skin booster procedure" } },
+  { cat: "Aesthetics", title: "Skin Boosters", text: "Learn how skin booster injections, including mesotherapy and exosome options, aim to improve skin hydration and quality, and who they may suit.", link: "/treatments/skin-rejuvenation/", bg: "linear-gradient(160deg,#EEF4F2,#D9B98A)", image: { src: "/images/home/editorial/skin-boosters.webp", alt: "Capped vial and sealed supplies for a skin booster procedure" } },
   { cat: "Hair", title: "Hair Boosters", text: "Understand hair booster treatments, including mesotherapy and exosomes, and the type of hair thinning they may be considered for.", link: "/treatments/hair/hair-boosters/", bg: "linear-gradient(160deg,#F1E4D4,#D2A98F)", image: { src: "/images/home/editorial/hair-boosters.webp", alt: "Clinician parting hair at the crown during a hair booster assessment" } },
 ];
 
@@ -143,10 +143,10 @@ export const PATIENT_STORIES_PUBLISHED = false;
 
 /** Phase 2: suggested editorial topics, not published articles. All link to the /blogs/ placeholder for now. */
 export const blogs = [
-  { title: "Understanding Common Causes of Acne", tag: "Skin", image: { src: "/images/home/editorial/acne-guide.webp", alt: "Portrait showing mild forehead acne" } },
-  { title: "What Should You Know About Skin Pigmentation?", tag: "Skin", image: { src: "/images/home/editorial/pigmentation-guide.webp", alt: "Close-up of natural cheek pigmentation" } },
-  { title: "Hair Fall and Hair Thinning: When Should You Seek Advice?", tag: "Hair", image: { src: "/images/home/editorial/hair-thinning-guide.webp", alt: "Woman checking her hair parting in a mirror" } },
-  { title: "What to Know Before Considering Laser Hair Reduction", tag: "Laser", image: { src: "/images/home/editorial/laser-reduction-guide.webp", alt: "Protective eyewear beside a laser hair reduction handpiece" } },
+  { title: "Understanding Common Causes of Acne", tag: "Skin", link: "/treatments/skin/acne-treatment", image: { src: "/images/home/editorial/acne-guide.webp", alt: "Portrait showing mild forehead acne" } },
+  { title: "What Should You Know About Skin Pigmentation?", tag: "Skin", link: "/treatments/skin/pigmentation-treatment", image: { src: "/images/home/editorial/pigmentation-guide.webp", alt: "Close-up of natural cheek pigmentation" } },
+  { title: "Hair Fall and Hair Thinning: When Should You Seek Advice?", tag: "Hair", link: "/treatments/hair/hair-loss-treatment", image: { src: "/images/home/editorial/hair-thinning-guide.webp", alt: "Woman checking her hair parting in a mirror" } },
+  { title: "What to Know Before Considering Laser Hair Reduction", tag: "Laser", link: "/treatments/laser/laser-hair-reduction", image: { src: "/images/home/editorial/laser-reduction-guide.webp", alt: "Protective eyewear beside a laser hair reduction handpiece" } },
 ];
 
 export const faqs = [
@@ -188,10 +188,10 @@ export const contactDetails: { label: string; value: string; href?: string; wide
 
 export const quickLinks = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/about-us/" },
-  { label: "Our Doctors", link: "/doctors/" },
-  { label: "Patient Stories", link: "/patient-stories/" },
-  { label: "FAQs", link: "/faqs/" },
-  { label: "Blogs", link: "/blogs/" },
+  { label: "About Us", link: "/#about" },
+  { label: "Our Doctors", link: "/#doctors" },
+  ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", link: "/#stories" }] : []),
+  { label: "FAQs", link: "/#faqs" },
+  { label: "Learn", link: "/#blogs" },
   { label: "Contact", link: "/contact" },
 ];

@@ -55,7 +55,7 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <span style={{ fontSize: 14, color: "#fff" }}>{bodyFaceContouring.label}</span>
               {bodyFaceContouring.links.map((l) => (
-                <Link key={l.link} href={l.link} style={{ paddingLeft: 12, borderLeft: "1px solid rgba(255,255,255,.18)" }}>
+                <Link key={l.label} href={l.link} style={{ paddingLeft: 12, borderLeft: "1px solid rgba(255,255,255,.18)" }}>
                   {l.label}
                 </Link>
               ))}
@@ -84,10 +84,6 @@ export default function Footer() {
           }}
         >
           <span>© {COPYRIGHT_YEAR} Virtue Aesthetic Clinic. All rights reserved.</span>
-          <div style={{ display: "flex", gap: 24 }}>
-            <Link href="/privacy-policy/">Privacy Policy</Link>
-            <Link href="/terms/">Terms &amp; Conditions</Link>
-          </div>
         </div>
       </div>
     </footer>

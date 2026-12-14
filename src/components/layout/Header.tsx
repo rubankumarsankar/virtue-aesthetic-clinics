@@ -113,7 +113,7 @@ export default function Header() {
                       </span>
                       <ul className="mm-also-links">
                         {bodyContouringGroup.links.map((l) => (
-                          <li key={l.href}>
+                          <li key={l.label}>
                             <Link
                               href={l.href}
                               className={isCurrent(l.href, pathname) ? "on" : undefined}
@@ -216,7 +216,7 @@ export default function Header() {
                           </span>
                           <ul aria-labelledby="mnav-bfc-label">
                             {bodyContouringGroup.links.map((l) => (
-                              <li key={l.href}>
+                              <li key={l.label}>
                                 <Link
                                   href={l.href}
                                   aria-current={isCurrent(l.href, pathname) ? "page" : undefined}

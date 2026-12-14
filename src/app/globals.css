@@ -240,7 +240,9 @@ html{scroll-padding-top:100px}
 .cv-gal.photo .cv-tile .tin{position:relative;z-index:1;justify-content:flex-end;padding-top:120px}
 .cv-gal.photo .cv-tile .gn{z-index:1;-webkit-text-stroke:1px rgba(255,255,255,.35)}
 .cv-gal.photo .cv-tile .tx{color:#E6EFED}
-@container (min-width:540px){.cv-gal.photo .cv-tile .tin{grid-template-rows:auto 1fr auto}}
+@container (min-width:540px){
+  .cv-gal.photo .cv-tile .tf{grid-row:3}
+}
 @media (max-width:960px){.cv-gal.photo{grid-auto-rows:auto}.cv-gal.photo .cv-tile{min-height:380px}}
 .wphoto{position:relative;height:220px;border-radius:22px;overflow:hidden;flex:none}
 .jn-side{display:flex;flex-direction:column;gap:22px}

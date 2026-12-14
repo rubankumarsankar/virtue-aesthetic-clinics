@@ -2,13 +2,18 @@ import { hairHub } from "./hair";
 import { laserHub } from "./laser";
 import { rejuvenationHub } from "./rejuvenation";
 import { skinHub } from "./skin";
-import { serviceHref, type HubContent } from "./types";
+import { serviceHref, type HubContent, type HubService } from "./types";
 
 export { hairHub, laserHub, rejuvenationHub, skinHub };
 
 export const hubs = [skinHub, hairHub, laserHub, rejuvenationHub];
 
 export const BODY_CONTOURING_PATH = "/treatments/body-contouring";
+
+/** Service title → canonical display data for visual cross-links. */
+export const serviceCatalog: Record<string, HubService> = Object.fromEntries(
+  hubs.flatMap((hub) => hub.services.items.map((service) => [service.title, service] as const)),
+);
 
 /** Service title → page URL, across every hub (plus Body Contouring). */
 export const serviceIndex: Record<string, string> = Object.fromEntries([

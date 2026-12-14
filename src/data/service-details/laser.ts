@@ -90,7 +90,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         "performs the laser sessions and reviews your progress.",
       ),
     ],
-    related: [],
+    related: ["Laser Tattoo Removal", "RF Skin Tightening", "HIFU Treatment"],
     faqTitle: "Frequently Asked Questions About Laser Hair Removal",
     faqs: [
       { q: "How many laser hair removal sessions do I need?", a: "Most people need 4–8 sessions, a few weeks apart, to see a large reduction. Facial and hormonal hair often needs more sessions and occasional maintenance." },

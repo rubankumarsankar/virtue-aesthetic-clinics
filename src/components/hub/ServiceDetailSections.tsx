@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import BookButton from "@/components/booking/BookButton";
+import Photo from "@/components/ui/Photo";
 import { CheckIcon } from "@/components/ui/Icons";
-import { serviceIndex } from "@/data/hubs";
+import { BODY_CONTOURING_PATH, serviceCatalog, serviceIndex } from "@/data/hubs";
 import type { DetailBlock, ServiceDetail } from "@/data/service-details/types";
 import { Tbc } from "./Tbc";
 
@@ -235,7 +236,25 @@ function CostCard({ text, title = "What Affects the Cost" }: { text: string; tit
 
 /** Quick answer card, the page's content sections (alternating white / mist), related links, FAQ rows and the CTA. */
 export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
-  const related = d.related.filter((t) => serviceIndex[t]);
+  const related = d.related.flatMap((title) => {
+    const href = serviceIndex[title];
+    if (!href) return [];
+
+    if (href === BODY_CONTOURING_PATH) {
+      return [{
+        title,
+        href,
+        group: "Body & Face Contouring",
+        image: {
+          src: "/images/generated/body-contouring.png",
+          alt: "Clinician showing a non-surgical body contouring device to a patient",
+        },
+      }];
+    }
+
+    const service = serviceCatalog[title];
+    return service?.image ? [{ title, href, group: service.group, image: service.image }] : [];
+  });
   return (
     <>
       <section id="about" className="sec" style={{ paddingBlock: "20px 90px" }}>
@@ -276,13 +295,23 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
       })}
 
       {related.length > 0 && (
-        <section className="sec" style={{ paddingBlock: "40px 20px" }}>
-          <div className="wrap">
-            <nav className="sd-related rv" aria-label="Related treatments">
-              <span>Related treatments:</span>
-              {related.map((t) => (
-                <Link key={t} href={serviceIndex[t]} data-track="related_service_click">
-                  {t}
+        <section className="sec sd-related-sec">
+          <div className="wrap sd-related-wrap">
+            <div className="rv sd-related-head">
+              <span className="kick">Continue exploring</span>
+              <h2 className="h2">Related Treatments</h2>
+            </div>
+            <nav className="sd-related" aria-label="Related treatments">
+              {related.map((item) => (
+                <Link key={item.title} href={item.href} data-track="related_service_click" className="sd-related-card">
+                  <span className="img sd-related-media">
+                    <Photo src={item.image.src} alt={item.image.alt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px" />
+                  </span>
+                  <span className="sd-related-copy">
+                    <small>{item.group}</small>
+                    <strong>{item.title}</strong>
+                    <span>Explore treatment <span aria-hidden="true">→</span></span>
+                  </span>
                 </Link>
               ))}
             </nav>

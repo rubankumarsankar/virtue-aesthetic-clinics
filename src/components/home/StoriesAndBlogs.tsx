@@ -88,7 +88,7 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
   const list = (
     <div className="blog-g">
       {blogs.map((b, i) => (
-        <Link key={b.title} href="/blogs/" className="blog-card rv">
+        <Link key={b.title} href={b.link} className="blog-card rv">
           <span className="img still blog-media" aria-hidden="true">
             <Photo src={b.image.src} alt={b.image.alt} sizes="(max-width: 960px) 100vw, 340px" objectPosition="center 30%" />
           </span>
@@ -125,8 +125,8 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
 function ExploreArticles() {
   return (
     <div>
-      <Button href="/blogs/" variant="b2">
-        Explore More Articles
+      <Button href="/treatments" variant="b2">
+        Explore Treatment Guides
       </Button>
     </div>
   );

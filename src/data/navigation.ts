@@ -1,4 +1,4 @@
-import { bodyFaceContouring } from "./home";
+import { bodyFaceContouring, PATIENT_STORIES_PUBLISHED } from "./home";
 import { hairHub, laserHub, rejuvenationHub, skinHub } from "./hubs";
 
 export type NavItem = { label: string; href: string };
@@ -8,7 +8,7 @@ export const mainNav: NavItem[] = [
   { label: "About Us", href: "/#about" },
   { label: "Treatments", href: "/treatments" },
   { label: "Our Doctors", href: "/#doctors" },
-  { label: "Patient Stories", href: "/patient-stories/" },
+  ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", href: "/#stories" }] : []),
   { label: "Contact", href: "/contact" },
 ];
 

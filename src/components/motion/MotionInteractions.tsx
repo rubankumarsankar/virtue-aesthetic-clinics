@@ -25,12 +25,17 @@ export default function MotionInteractions() {
 
     // ---- word-by-word headings (words are pre-split on the server by <Words>) ----
     const headings = [...document.querySelectorAll<HTMLElement>(HEADINGS)].filter((h) => h.querySelector(".hx-w"));
-    headings.forEach((h) => h.classList.add("hx-words"));
+    const animations: Animation[] = [];
     const headingObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.classList.add("in");
+          entry.target.querySelectorAll(".hx-w").forEach((word, index) => {
+            animations.push(word.animate(
+              [{ opacity: 0, transform: "translateY(0.5em)" }, { opacity: 1, transform: "none" }],
+              { duration: 700, delay: index * 45, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
+            ));
+          });
           headingObserver.unobserve(entry.target);
         }
       },
@@ -39,7 +44,7 @@ export default function MotionInteractions() {
     headings.forEach((h) => headingObserver.observe(h));
     cleanups.push(() => {
       headingObserver.disconnect();
-      headings.forEach((h) => h.classList.remove("hx-words"));
+      animations.forEach((animation) => animation.cancel());
     });
 
     // ---- pointer spotlight on dark bands (fine pointers only) ----

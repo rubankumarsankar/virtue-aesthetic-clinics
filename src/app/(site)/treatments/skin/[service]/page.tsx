@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ServicePage, { serviceMetadata, serviceStaticParams } from "@/components/hub/ServicePage";
 import { skinHub } from "@/data/hubs";
 
@@ -9,5 +10,9 @@ export async function generateMetadata({ params }: PageProps<"/treatments/skin/[
 }
 
 export default function SkinServicePage({ params }: PageProps<"/treatments/skin/[service]">) {
-  return <ServicePage hub={skinHub} params={params} />;
+  return (
+    <Suspense fallback={null}>
+      <ServicePage hub={skinHub} params={params} />
+    </Suspense>
+  );
 }

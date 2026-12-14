@@ -62,8 +62,8 @@ export const treatmentUrls: Record<string, string> = {
   "Celebrity Age Reversal": "/treatments/skin-rejuvenation/celebrity-age-reversal",
   // Body & Face Contouring (standalone pages, no hub)
   "Body Contouring": "/treatments/body-contouring",
-  "Lipolysis Treatment": "/treatments/lipolysis-treatment",
-  "Double Chin Reduction": "/treatments/double-chin-reduction",
+  "Lipolysis Treatment": "/treatments/body-contouring",
+  "Double Chin Reduction": "/treatments/body-contouring",
 };
 
 /**

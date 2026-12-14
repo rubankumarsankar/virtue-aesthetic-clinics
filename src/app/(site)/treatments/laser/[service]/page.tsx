@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ServicePage, { serviceMetadata, serviceStaticParams } from "@/components/hub/ServicePage";
 import { laserHub } from "@/data/hubs";
 
@@ -9,5 +10,9 @@ export async function generateMetadata({ params }: PageProps<"/treatments/laser/
 }
 
 export default function LaserServicePage({ params }: PageProps<"/treatments/laser/[service]">) {
-  return <ServicePage hub={laserHub} params={params} />;
+  return (
+    <Suspense fallback={null}>
+      <ServicePage hub={laserHub} params={params} />
+    </Suspense>
+  );
 }

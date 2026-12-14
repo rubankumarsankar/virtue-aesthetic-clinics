@@ -17,7 +17,7 @@ export const skinHub: HubContent = {
     servicesLabel: "View All 11 Skin Services",
     // Spec: do not publish the reviewer line until the reviewer and date are confirmed. When confirmed, set e.g.
     // revline: "Medically reviewed by Dr. Deepak Raj, MD (DVL), Consultant Dermatologist · Last reviewed 28 Nov 2026",
-    image: { src: "/images/hubs/skin/hero.webp", alt: "Dermatologist examining a patient’s cheek with a dermatoscope" },
+    image: { src: "/images/hubs/skin/hero-v2.webp", alt: "Dermatologist examining a patient’s cheek with a dermatoscope" },
     imageAlt: "Dermatologist examining a patient's skin at Virtue Clinic",
     tint: "linear-gradient(120deg,#B9D3CD 0%,#6FA39B 60%,#316863 100%)",
     chipKicker: "Skin & Dermatology",

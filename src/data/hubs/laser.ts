@@ -15,7 +15,7 @@ export const laserHub: HubContent = {
     lead: "Explore available options for hair reduction, skin concerns and rejuvenation.",
     bookLabel: "Book a Laser Consultation",
     servicesLabel: "View All 9 Laser Services",
-    image: { src: "/images/hubs/laser/hero.webp", alt: "Laser treatment console and applicators in a clinic treatment room" },
+    image: { src: "/images/hubs/laser/hero-v2.webp", alt: "Laser treatment console and applicators in a clinic treatment room" },
     imageAlt: "Laser dermatology treatment equipment in clinic",
     tint: "linear-gradient(120deg,#D5E6E2 0%,#5A8F87 60%,#173532 100%)",
     chipKicker: "Laser & Devices",

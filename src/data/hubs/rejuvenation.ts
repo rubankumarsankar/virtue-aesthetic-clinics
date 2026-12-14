@@ -15,7 +15,7 @@ export const rejuvenationHub: HubContent = {
     lead: "Explore aesthetic options and understand which treatments may be suitable for your concern.",
     bookLabel: "Book a Consultation",
     servicesLabel: "View All 10 Services",
-    image: { src: "/images/hubs/rejuvenation/hero.webp", alt: "Clinician discussing skin rejuvenation with a patient holding a mirror" },
+    image: { src: "/images/hubs/rejuvenation/hero-v2.webp", alt: "Clinician discussing skin rejuvenation with a patient holding a mirror" },
     imageAlt: "Skin rejuvenation consultation at aesthetic dermatology clinic",
     tint: "linear-gradient(120deg,#F1E4D4 0%,#D9B98A 60%,#8A6A52 100%)",
     chipKicker: "Rejuvenation",

@@ -15,7 +15,7 @@ export const hairHub: HubContent = {
     lead: "Explore available options for hair fall, thinning and hair restoration.",
     bookLabel: "Book a Hair Consultation",
     servicesLabel: "View All 5 Hair Services",
-    image: { src: "/images/hubs/hair/hero.webp", alt: "Clinician checking scalp health and hair density during a hair consultation" },
+    image: { src: "/images/hubs/hair/hero-v2.webp", alt: "Clinician checking scalp health and hair density during a hair consultation" },
     imageAlt: "Dermatologist assessing hair and scalp health",
     tint: "linear-gradient(120deg,#F1E4D4 0%,#D2A98F 60%,#8A6A52 100%)",
     chipKicker: "Hair & Scalp",

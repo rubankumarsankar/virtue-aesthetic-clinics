@@ -42,7 +42,6 @@ export default function CategoryGallery() {
                 <Photo src={c.image.src} alt={c.image.alt} sizes={i === 0 ? "(max-width: 960px) 100vw, 760px" : "(max-width: 960px) 100vw, 640px"} objectPosition={i === 0 ? "35% 20%" : "center 30%"} />
               </div>
               <div className="tin">
-                <span className="tg">0{c.n} · Category</span>
                 <h3 className="tt">{c.title}</h3>
                 <div className="tb">
                   <p className="tx">{c.text}</p>
@@ -64,7 +63,7 @@ export default function CategoryGallery() {
         <p className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center", fontSize: 15, color: "#4A5F5C" }}>
           {bodyFaceContouring.label} also includes:{" "}
           {bodyFaceContouring.links.slice(1).map((l, i) => (
-            <span key={l.link} style={{ display: "inline-flex", gap: 14 }}>
+            <span key={l.label} style={{ display: "inline-flex", gap: 14 }}>
               {i > 0 && <span aria-hidden="true">·</span>}
               <Link href={l.link} style={{ fontWeight: 600 }}>
                 {l.label === "Lipolysis" ? "Lipolysis Treatment" : l.label}

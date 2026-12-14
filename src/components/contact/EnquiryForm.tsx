@@ -1,7 +1,6 @@
 "use client";
 
 import Honeypot from "@/components/ui/Honeypot";
-import Link from "next/link";
 import { useActionState } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { contactConcerns, initialEnquiryState, preferredTimes } from "@/lib/enquiry";
@@ -96,7 +95,7 @@ export default function EnquiryForm() {
         <input type="checkbox" name="consent" required defaultChecked={values.consent === "on"} />
         <span>
           I agree to be contacted by Virtue Aesthetic Clinic by phone, WhatsApp or email about my enquiry, and I have read the{" "}
-          <Link href="/privacy-policy/">Privacy Policy</Link>.{errors.consent && <em className="field-error">{errors.consent}</em>}
+          the clinic&apos;s privacy practices.{errors.consent && <em className="field-error">{errors.consent}</em>}
         </span>
       </label>
 
