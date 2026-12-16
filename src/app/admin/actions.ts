@@ -17,6 +17,8 @@ import {
 import { clientIp, hit, isLimited, reset } from "@/lib/rate-limit";
 
 const LOGIN_MAX_FAILURES = 8;
+/** Failures allowed per account from all IPs together, so rotating IPs cannot brute-force one password. */
+const ACCOUNT_MAX_FAILURES = 20;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
 const text = (fd: FormData, key: string) => {
@@ -37,9 +39,11 @@ export async function loginAction(_prev: LoginState, fd: FormData): Promise<Logi
   const password = typeof fd.get("password") === "string" ? (fd.get("password") as string) : "";
   if (!username || !password) return { error: "Enter your username and password." };
 
-  // Lock out an IP after repeated failures (counted per IP, not per username, so attackers can't lock out the owner by name).
+  // Lock out an IP after 8 failures, and an account after 20 failures from any mix of IPs. The account limit is
+  // higher so a stranger has to try hard to lock the owner out, while password guessing stays far too slow to work.
   const rlKey = `login:${await clientIp()}`;
-  if (isLimited(rlKey, LOGIN_MAX_FAILURES)) {
+  const accountKey = `login-account:${username.toLowerCase()}`;
+  if ((await isLimited(rlKey, LOGIN_MAX_FAILURES)) || (await isLimited(accountKey, ACCOUNT_MAX_FAILURES))) {
     return { error: "Too many failed attempts. Please wait 15 minutes and try again." };
   }
 
@@ -51,12 +55,14 @@ export async function loginAction(_prev: LoginState, fd: FormData): Promise<Logi
     return { error: "Admin login is not configured on the server. See .env.example." };
   }
   if (!email) {
-    hit(rlKey, LOGIN_MAX_FAILURES, LOGIN_WINDOW_MS);
+    await hit(rlKey, LOGIN_MAX_FAILURES, LOGIN_WINDOW_MS);
+    await hit(accountKey, ACCOUNT_MAX_FAILURES, LOGIN_WINDOW_MS);
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
     return { error: "Incorrect email or password." };
   }
 
-  reset(rlKey);
+  await reset(rlKey);
+  await reset(accountKey);
   await createSession(email);
   const next = text(fd, "next");
   redirect(next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin");
@@ -67,6 +73,19 @@ export async function logoutAction(): Promise<void> {
   redirect("/admin/login");
 }
 
+/**
+ * Runs a database write for a form action that has no result state. On failure the real error is logged and a
+ * plain one is thrown, which the admin error page (src/app/admin/error.tsx) shows with a "Try again" button.
+ */
+async function dbWrite(what: string, write: () => Promise<unknown>): Promise<void> {
+  try {
+    await write();
+  } catch (error) {
+    console.error(`[admin] ${what} failed:`, error);
+    throw new Error(`Could not ${what}. Check the database connection and try again.`);
+  }
+}
+
 /* ---------------- Enquiries & bookings ---------------- */
 
 export async function updateEnquiryAction(fd: FormData): Promise<void> {
@@ -75,7 +94,7 @@ export async function updateEnquiryAction(fd: FormData): Promise<void> {
   const status = text(fd, "status") as EnquiryStatus;
   if (!id || !enquiryStatuses.includes(status)) return;
   const notes = text(fd, "notes").slice(0, 2000);
-  await updateEnquiry(id, status, notes || null);
+  await dbWrite("update the enquiry", () => updateEnquiry(id, status, notes || null));
   refresh();
 }
 
@@ -83,16 +102,25 @@ export async function deleteEnquiryAction(fd: FormData): Promise<void> {
   await requireAdmin();
   const id = toId(fd);
   if (!id) return;
-  await deleteEnquiry(id);
+  await dbWrite("delete the enquiry", () => deleteEnquiry(id));
   refresh();
 }
 
 /* ---------------- Services ---------------- */
 
+/** Fields of the service form, as typed. */
+export type ServiceFormValues = Partial<Record<"title" | "slug" | "category" | "summary" | "link" | "imageUrl" | "imageAlt" | "sortOrder" | "isFeatured" | "isPublished", string>>;
+
 export type ServiceFormState = {
   error?: string;
   errors?: Partial<Record<keyof ServiceInput, string>>;
+  /** What was submitted, so the form can show it again after an error (React resets the form after an action). */
+  values?: ServiceFormValues;
 };
+
+const serviceFields = ["title", "slug", "category", "summary", "link", "imageUrl", "imageAlt", "sortOrder", "isFeatured", "isPublished"] as const;
+const formValues = (fd: FormData): ServiceFormValues =>
+  Object.fromEntries(serviceFields.map((k) => [k, typeof fd.get(k) === "string" ? (fd.get(k) as string) : ""]));
 
 const slugify = (s: string) =>
   s
@@ -125,19 +153,18 @@ export async function saveServiceAction(_prev: ServiceFormState, fd: FormData): 
   if (input.summary.length < 10 || input.summary.length > 600) errors.summary = "Summary must be 10–600 characters.";
   if (input.link && !/^\/[\w\-/]*$/.test(input.link)) errors.link = "Use a site path like /treatments/skin/acne-treatment/";
   if (input.imageUrl && !/^\/[\w\-/.]+\.(png|jpe?g|webp|avif)$/i.test(input.imageUrl))
-    errors.imageUrl = "Use an image path from /public, e.g. /images/generated/skin-dermatology.png";
+    errors.imageUrl = "Use an image path from /public, e.g. /images/features/categories/skin-dermatology-800x450.webp";
   if (input.imageUrl && !input.imageAlt) errors.imageAlt = "Describe the image for screen readers and SEO.";
   if (!Number.isInteger(input.sortOrder) || input.sortOrder < 0 || input.sortOrder > 100000) errors.sortOrder = "Use a whole number.";
-  if (!errors.slug && (await slugExists(input.slug, id ?? undefined))) errors.slug = "Another service already uses this slug.";
-
-  if (Object.keys(errors).length > 0) return { error: "Please fix the highlighted fields.", errors };
-
+  const values = formValues(fd);
   try {
+    if (!errors.slug && (await slugExists(input.slug, id ?? undefined))) errors.slug = "Another service already uses this slug.";
+    if (Object.keys(errors).length > 0) return { error: "Please fix the highlighted fields.", errors, values };
     if (id) await updateService(id, input);
     else await createService(input);
   } catch (error) {
     console.error("[admin] save service failed:", error);
-    return { error: "Could not save the service. Please try again." };
+    return { error: "Could not save the service. Check the database connection and try again.", values };
   }
 
   updateTag(SERVICES_TAG); // public site shows the change on next request
@@ -148,7 +175,7 @@ export async function toggleServicePublishedAction(fd: FormData): Promise<void> 
   await requireAdmin();
   const id = toId(fd);
   if (!id) return;
-  await setServicePublished(id, fd.get("publish") === "1");
+  await dbWrite("change the service status", () => setServicePublished(id, fd.get("publish") === "1"));
   updateTag(SERVICES_TAG);
   refresh();
 }
@@ -157,7 +184,7 @@ export async function deleteServiceAction(fd: FormData): Promise<void> {
   await requireAdmin();
   const id = toId(fd);
   if (!id) return;
-  await deleteService(id);
+  await dbWrite("delete the service", () => deleteService(id));
   updateTag(SERVICES_TAG);
   refresh();
 }

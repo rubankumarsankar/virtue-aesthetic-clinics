@@ -205,13 +205,6 @@ export const SearchIcon = (p: IconProps) => (
   </Svg>
 );
 
-export const AlertIcon = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M12 3l9.5 17H2.5z" />
-    <path d="M12 10v4M12 17.5h.01" />
-  </Svg>
-);
-
 export const UserIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M12 3a4 4 0 110 8 4 4 0 010-8zM5 21a7 7 0 0114 0" />

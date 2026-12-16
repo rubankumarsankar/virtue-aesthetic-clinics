@@ -23,7 +23,7 @@ async function Dashboard() {
   await requireAdmin();
   let data;
   try {
-    const [stats, recent, services] = await Promise.all([getEnquiryStats(), listEnquiries({ limit: 8 }), listServices()]);
+    const [stats, { rows: recent }, services] = await Promise.all([getEnquiryStats(), listEnquiries({ limit: 8 }), listServices()]);
     data = { stats, recent, services };
   } catch (error) {
     return <DbErrorNotice error={error} />;

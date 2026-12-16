@@ -45,7 +45,7 @@ export default function Header() {
     <header className="hdr">
       <div className="wrap hdr-row">
         <Link href="/" aria-label="Virtue Aesthetic Clinic home" className="hdr-logo">
-          <Image src="/images/logo.png" alt="Virtue Aesthetic Clinic" width={180} height={104} loading="eager" />
+          <Image src="/images/brand/logo.png" alt="Virtue Aesthetic Clinic" width={180} height={104} loading="eager" />
         </Link>
 
         <nav className="navpill" aria-label="Main">

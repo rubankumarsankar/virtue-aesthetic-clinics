@@ -3,7 +3,6 @@ import {
   bodyContouringCard,
   concernRows,
   hubCategories,
-  interimTreatmentUrls,
   totalServices,
   treatmentsHubFaqs,
   treatmentsOverviewImage,
@@ -44,8 +43,8 @@ function resolveTreatmentHrefs(): Record<string, string> {
   ]);
   const hrefs: Record<string, string> = {};
   for (const name of names) {
-    const href = [treatmentUrls[name], interimTreatmentUrls[name]].find((u) => u && isLiveRoute(u));
-    if (href) hrefs[name] = href;
+    const href = treatmentUrls[name];
+    if (href && isLiveRoute(href)) hrefs[name] = href;
   }
   return hrefs;
 }

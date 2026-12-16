@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import BookButton from "@/components/booking/BookButton";
 import Photo from "@/components/ui/Photo";
 import { CheckIcon } from "@/components/ui/Icons";
-import { BODY_CONTOURING_PATH, serviceCatalog, serviceIndex } from "@/data/hubs";
+import { contouringPaths, serviceCatalog, serviceIndex } from "@/data/hubs";
 import type { DetailBlock, ServiceDetail } from "@/data/service-details/types";
 import { Tbc } from "./Tbc";
+import FaqList from "@/components/ui/FaqList";
+import HubCta from "./HubCta";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 const tagLabel = { rx: "Prescription", ic: "In-clinic" } as const;
@@ -27,16 +28,44 @@ function Ticks({ items }: { items: string[] }) {
   );
 }
 
-function Head({ kicker, title, text, light }: { kicker: string; title: string; text?: string; light?: boolean }) {
+function Head({ kicker, title, text, light, links }: { kicker: string; title: string; text?: string; light?: boolean; links?: Record<string, string> }) {
   return (
     <div className="rv sd-head">
       <span className="kick" style={light ? { color: "#D9B98A" } : undefined}>
         {kicker}
       </span>
       <h2 className="h2">{title}</h2>
-      {text && <p className="sd-sub">{text}</p>}
+      {text && (
+        <p className="sd-sub">
+          <Linked text={text} links={links} />
+        </p>
+      )}
     </div>
   );
+}
+
+/** Text with the first occurrence of each mapped phrase linked to its service page; the rest goes through Tbc. */
+function Linked({ text, links }: { text: string; links?: Record<string, string> }) {
+  const hits = Object.entries(links ?? {})
+    .map(([phrase, title]) => ({ phrase, href: serviceIndex[title], at: text.indexOf(phrase) }))
+    .filter((h): h is { phrase: string; href: string; at: number } => Boolean(h.href) && h.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  if (hits.length === 0) return <Tbc text={text} />;
+
+  const out: ReactNode[] = [];
+  let pos = 0;
+  for (const h of hits) {
+    if (h.at < pos) continue;
+    if (h.at > pos) out.push(<Tbc key={`t${pos}`} text={text.slice(pos, h.at)} />);
+    out.push(
+      <Link key={h.phrase} href={h.href} data-track="related_service_click">
+        {h.phrase}
+      </Link>,
+    );
+    pos = h.at + h.phrase.length;
+  }
+  if (pos < text.length) out.push(<Tbc key={`t${pos}`} text={text.slice(pos)} />);
+  return <>{out}</>;
 }
 
 function Table({ b }: { b: Extract<DetailBlock, { type: "table" }> }) {
@@ -46,7 +75,7 @@ function Table({ b }: { b: Extract<DetailBlock, { type: "table" }> }) {
         <tr>
           {b.headers.map((h, i) => (
             <th key={`${h}-${i}`} scope="col">
-              {h}
+              <Linked text={h} links={b.links} />
             </th>
           ))}
         </tr>
@@ -68,10 +97,10 @@ function Table({ b }: { b: Extract<DetailBlock, { type: "table" }> }) {
                   {dot ? (
                     <span className="sd-dot">
                       <i aria-hidden="true" style={{ width: dot[1], height: dot[1], background: dot[0] }} />
-                      <Tbc text={cell} />
+                      <Linked text={cell} links={b.links} />
                     </span>
                   ) : (
-                    <Tbc text={cell} />
+                    <Linked text={cell} links={b.links} />
                   )}
                 </td>
               );
@@ -90,7 +119,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
         return (
           <div className="sd-side">
             <div className="sd-sticky">
-              <Head kicker={b.kicker} title={b.title} text={b.text} />
+              <Head kicker={b.kicker} title={b.title} text={b.text} links={b.links} />
             </div>
             <div className="rv">
               <Table b={b} />
@@ -101,7 +130,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
       }
       return (
         <div className="sd-stack">
-          <Head kicker={b.kicker} title={b.title} text={b.text} />
+          <Head kicker={b.kicker} title={b.title} text={b.text} links={b.links} />
           <div className="rv">
             <Table b={b} />
           </div>
@@ -117,7 +146,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
               <div key={t} className="sd-cause rv">
                 <span className="sd-cn">{pad2(i + 1)}</span>
                 <p>
-                  <Tbc text={t} />
+                  <Linked text={t} links={b.links} />
                 </p>
               </div>
             ))}
@@ -159,7 +188,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {(Array.isArray(b.text) ? b.text : [b.text]).map((t) => (
               <p key={t}>
-                <Tbc text={t} />
+                <Linked text={t} links={b.links} />
               </p>
             ))}
           </div>
@@ -170,10 +199,13 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
         <div className="sd-stack">
           <Head kicker={b.kicker} title={b.title} />
           <div style={{ position: "relative" }}>
-            <div className="sd-line" aria-hidden="true">
-              <i className="cv-grow" />
-            </div>
-            <div className="sd-tl">
+            {/* Two steps sit side by side without the joining line. */}
+            {b.steps.length !== 2 && (
+              <div className="sd-line" aria-hidden="true">
+                <i className="cv-grow" />
+              </div>
+            )}
+            <div className={`sd-tl${b.steps.length === 2 ? " c2" : ""}`}>
               {b.steps.map((s, i) => (
                 <div key={s.title} className="sd-step rv">
                   <span className={`sd-num${i === 0 ? " first" : ""}`}>{pad2(i + 1)}</span>
@@ -240,13 +272,13 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
     const href = serviceIndex[title];
     if (!href) return [];
 
-    if (href === BODY_CONTOURING_PATH) {
+    if (contouringPaths.has(href)) {
       return [{
         title,
         href,
         group: "Body & Face Contouring",
         image: {
-          src: "/images/generated/body-contouring.png",
+          src: "/images/features/categories/body-contouring-800x450.webp",
           alt: "Clinician showing a non-surgical body contouring device to a patient",
         },
       }];
@@ -327,45 +359,14 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
               {d.faqTitle}
             </h2>
           </div>
-          <div style={{ borderBottom: "1px solid #DCE9E6" }}>
-            {d.faqs.map((f) => (
-              <div key={f.q} className="faq rv">
-                <h3 style={{ fontSize: 26, lineHeight: 1.2 }}>{f.q}</h3>
-                <p style={{ fontSize: 16, lineHeight: 1.7, color: "#4A5F5C" }}>
-                  <Tbc text={f.a} />
-                </p>
-              </div>
-            ))}
-          </div>
+          <FaqList
+            groupName="service-faq-accordion"
+            faqs={d.faqs.map((f) => ({ q: f.q, a: <Tbc text={f.a} /> }))}
+          />
         </div>
       </section>
 
-      <section style={{ padding: "0 16px 16px" }}>
-        <div className="hb-cta rv">
-          <div className="hb-pulse" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 22, maxWidth: 840, margin: "0 auto" }}>
-            <span className="kick" style={{ color: "#F1E4D4" }}>
-              Next step
-            </span>
-            <h2 className="h2" style={{ fontSize: "clamp(38px, 4.6vw, 58px)", lineHeight: 1, color: "#fff" }}>
-              {d.cta.title}
-            </h2>
-            <p style={{ fontSize: 18, lineHeight: 1.7, color: "#E6EFED" }}>{d.cta.text}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, paddingTop: 6 }}>
-              <BookButton variant="b3" trackLocation="service_cta">
-                {d.hero.bookLabel}
-              </BookButton>
-              <Link className="btn hb-cta-ghost" href="/contact">
-                Contact the Clinic
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HubCta title={d.cta.title} text={d.cta.text} bookLabel={d.hero.bookLabel} trackLocation="service_cta" />
     </>
   );
 }

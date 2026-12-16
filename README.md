@@ -68,7 +68,7 @@ src/proxy.ts             redirects /admin to the login page when there is no ses
 
 ## Spam and abuse protection
 
-- Enquiry forms have a hidden spam-trap field and a limit of 5 submissions per IP per 15 minutes.
-- Admin login locks an IP out for 15 minutes after 8 failed attempts.
-- Both limits are kept in memory, per server process. If you run several instances, move them to a shared store (Redis or MySQL) in `src/lib/rate-limit.ts`.
-- The client IP comes from `x-forwarded-for` / `x-real-ip`, so make sure your reverse proxy sets these headers.
+- Enquiry forms have a hidden spam-trap field, a limit of 5 submissions per IP per 15 minutes, and a site-wide ceiling of 100 per 15 minutes.
+- Admin login locks an IP out for 15 minutes after 8 failed attempts, and an account after 20 failed attempts from any IPs.
+- Both limits are stored in MySQL (table `rate_limits`), so they survive restarts and are shared by every instance. If the database is unreachable they fall back to per-process memory.
+- The client IP is read from the right of `X-Forwarded-For`, where your proxy appends the address it saw (the left side is whatever the visitor sent, so it is ignored). Set `TRUSTED_PROXY_HOPS` to the number of proxies in front of the app (default 1, e.g. Nginx with `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`).

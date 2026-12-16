@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="foot-g" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))", gap: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <Image
-              src="/images/logo-footer.png"
+              src="/images/brand/logo-light.png"
               alt="Virtue Aesthetic Clinic"
               className="foot-logo"
               width={104}
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
 
           <div style={columnStyle}>
-            <h4 style={headingStyle}>Quick Links</h4>
+            <h2 style={headingStyle}>Quick Links</h2>
             {quickLinks.map((q) => (
               <SmartLink key={q.label} href={q.link}>
                 {q.label}
@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           <div style={columnStyle}>
-            <h4 style={headingStyle}>Treatments</h4>
+            <h2 style={headingStyle}>Treatments</h2>
             {categories
               .filter((c) => !c.subLinks)
               .map((c) => (
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
 
           <address style={{ ...columnStyle, fontStyle: "normal" }}>
-            <h4 style={headingStyle}>Contact</h4>
+            <h2 style={headingStyle}>Contact</h2>
             <span style={infoStyle}>{clinic.address}</span>
             {clinic.phone.href ? <a href={clinic.phone.href}>{clinic.phone.display}</a> : <span style={infoStyle}>{clinic.phone.display}</span>}
             <a href={clinic.emailContact.href}>{clinic.emailContact.display}</a>

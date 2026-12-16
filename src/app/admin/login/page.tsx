@@ -7,9 +7,9 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
-    <div className="adm-login">
+    <main className="adm-login">
       <div className="adm-login-card">
-        <Image src="/images/logo.png" alt="Virtue Aesthetic Clinic" width={140} height={81} style={{ height: 56, width: "auto" }} />
+        <Image src="/images/brand/logo.png" alt="Virtue Aesthetic Clinic" width={140} height={81} style={{ height: 56, width: "auto" }} />
         <div>
           <h1>Admin sign in</h1>
           <p>Manage bookings, contact enquiries and services.</p>
@@ -18,6 +18,6 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<Reco
           <LoginForm nextPromise={searchParams.then((sp) => (typeof sp.next === "string" ? sp.next : ""))} />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }

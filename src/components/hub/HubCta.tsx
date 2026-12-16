@@ -1,33 +1,64 @@
 import Link from "next/link";
 import BookButton from "@/components/booking/BookButton";
+import { CheckIcon } from "@/components/ui/Icons";
 
-/** Teal booking band with a slow rotating glow. */
-export default function HubCta({ title, text, bookLabel, extraLink }: { title: string; text: string; bookLabel: string; extraLink?: { label: string; href: string } }) {
+type Props = {
+  title: string;
+  text: string;
+  bookLabel: string;
+  extraLink?: { label: string; href: string };
+  trackLocation?: string;
+};
+
+const assurances = ["Individual assessment", "Options explained clearly", "No obligation to proceed"];
+
+/** Shared closing CTA: editorial message plus a compact consultation-assurance panel. */
+export default function HubCta({ title, text, bookLabel, extraLink, trackLocation = "hub_cta" }: Props) {
   return (
-    <section style={{ padding: "0 16px 16px" }}>
-      <div className="cv-band cv-dark rv">
-        <div className="cv-glow" aria-hidden="true" />
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 22, maxWidth: 860, margin: "0 auto" }}>
-          <span className="kick" style={{ color: "#F1E4D4" }}>
-            Next step
-          </span>
-          <h2 className="h2" style={{ fontSize: "clamp(38px, 4.6vw, 64px)", lineHeight: 1, color: "#fff" }}>
-            {title}
-          </h2>
-          <p style={{ fontSize: 18, lineHeight: 1.7, color: "#E6EFED", maxWidth: 680 }}>{text}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, paddingTop: 6 }}>
-            <BookButton variant="b3" trackLocation="hub_cta">
-              {bookLabel}
-            </BookButton>
-            <Link className="btn ghost" href="/contact">
-              Contact the Clinic
-            </Link>
+    <section className="hb-cta-wrap">
+      <div className="hb-cta rv">
+        <div className="hb-cta-glow" aria-hidden="true" />
+        <div className="hb-cta-mark" aria-hidden="true">
+          <span>V</span>
+        </div>
+
+        <div className="hb-cta-grid">
+          <div className="hb-cta-copy">
+            <div className="hb-cta-kicker">
+              <span>01</span>
+              <i aria-hidden="true" />
+              <b>Next step</b>
+            </div>
+            <h2 className="h2">{title}</h2>
+            <p>{text}</p>
+            {extraLink && (
+              <Link className="hb-cta-extra" href={extraLink.href}>
+                {extraLink.label}
+              </Link>
+            )}
           </div>
-          {extraLink && (
-            <Link href={extraLink.href} style={{ color: "#fff", fontWeight: 600, fontSize: 15, textUnderlineOffset: 5 }}>
-              {extraLink.label}
-            </Link>
-          )}
+
+          <div className="hb-cta-card">
+            <span className="hb-cta-card-kicker">Your consultation</span>
+            <h3>A clear conversation before any decision.</h3>
+            <ul>
+              {assurances.map((item) => (
+                <li key={item}>
+                  <span aria-hidden="true"><CheckIcon size={13} /></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="hb-cta-actions">
+              <BookButton variant="b3" trackLocation={trackLocation}>
+                {bookLabel}
+              </BookButton>
+              <Link className="btn hb-cta-ghost" href="/contact">
+                Contact the Clinic
+              </Link>
+            </div>
+            <p className="hb-cta-note">Consultations by appointment · Ambattur, Chennai</p>
+          </div>
         </div>
       </div>
     </section>

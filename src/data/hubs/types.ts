@@ -38,6 +38,8 @@ export type HubContent = {
     servicesLabel: string;
     revline?: string;
     image?: Img;
+    /** Responsive focal point passed to the hero image's object-position. */
+    imagePosition?: string;
     imageAlt: string;
     tint: string;
     chipKicker: string;

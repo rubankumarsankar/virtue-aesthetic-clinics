@@ -8,6 +8,8 @@ import { HONEYPOT_FIELD } from "@/components/ui/Honeypot";
 /** At most this many enquiries per visitor IP per window. */
 const ENQUIRY_LIMIT = 5;
 const ENQUIRY_WINDOW_MS = 15 * 60 * 1000;
+/** Site-wide ceiling across all IPs: a backstop against a spam run from many addresses. */
+const ENQUIRY_GLOBAL_LIMIT = 100;
 
 /**
  * Persists a validated enquiry to MySQL (visible in /admin/bookings and /admin/enquiries).
@@ -35,7 +37,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return { status: "success", name: parsed.enquiry.name, mobile: parsed.enquiry.mobile };
   }
 
-  if (!hit(`enquiry:${await clientIp()}`, ENQUIRY_LIMIT, ENQUIRY_WINDOW_MS)) {
+  if (!(await hit(`enquiry:${await clientIp()}`, ENQUIRY_LIMIT, ENQUIRY_WINDOW_MS)) || !(await hit("enquiry:all", ENQUIRY_GLOBAL_LIMIT, ENQUIRY_WINDOW_MS))) {
     return {
       status: "error",
       message: "We have already received several enquiries from you. Please call the clinic, or try again in a little while.",

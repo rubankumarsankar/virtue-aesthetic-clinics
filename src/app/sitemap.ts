@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { hubServiceEntries, hubs } from "@/data/hubs";
 import { treatmentsOverviewImage } from "@/data/treatments-hub";
+import { findServiceDetail } from "@/data/service-details";
 
 /** Bump when page content meaningfully changes (a static date keeps the sitemap prerenderable). */
 const LAST_UPDATED = new Date("2026-11-24");
@@ -15,9 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       images: [
-        absoluteUrl("/images/generated/treatments-consultation.png"),
-        absoluteUrl("/images/generated/skin-dermatology.png"),
-        absoluteUrl("/images/generated/skin-rejuvenation.png"),
+        absoluteUrl("/images/features/categories/treatments-consultation.webp"),
+        absoluteUrl("/images/features/categories/skin-dermatology.webp"),
+        absoluteUrl("/images/features/categories/skin-rejuvenation.webp"),
       ],
     },
     {
@@ -25,6 +26,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/about"),
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [absoluteUrl("/images/home/01-hero/consultation.webp"), absoluteUrl("/images/home/01-hero/clinic-interior.webp")],
+    },
+    {
+      url: absoluteUrl("/doctors"),
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [absoluteUrl("/images/home/editorial/clinical-assessment.webp")],
     },
     {
       url: absoluteUrl("/treatments"),
@@ -45,10 +60,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
-      images: [absoluteUrl("/images/generated/body-contouring.png")],
+      images: [absoluteUrl("/images/features/body-contouring/body-contouring-consultation.webp")],
+    },
+    {
+      url: absoluteUrl("/treatments/lipolysis-treatment"),
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: absoluteUrl("/treatments/double-chin-reduction"),
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     ...hubs.flatMap((h) =>
-      hubServiceEntries(h).map(({ slug, service }) => ({
+      // Pages held back for sign-off (noindex) stay out of the sitemap.
+      hubServiceEntries(h)
+        .filter(({ slug }) => !findServiceDetail(h.path, slug)?.meta?.noindex)
+        .map(({ slug, service }) => ({
         url: absoluteUrl(`${h.path}/${slug}`),
         lastModified: LAST_UPDATED,
         changeFrequency: "monthly" as const,

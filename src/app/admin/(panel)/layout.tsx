@@ -17,7 +17,7 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
     <div className="adm">
       <aside className="adm-side">
         <Link href="/admin" className="adm-brand">
-          <Image src="/images/logo-footer.png" alt="Virtue Aesthetic Clinic" width={104} height={60} style={{ height: 44, width: "auto" }} />
+          <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={104} height={60} style={{ height: 44, width: "auto" }} />
           <span>Admin</span>
         </Link>
         <Suspense fallback={<AdminNavLinks />}>

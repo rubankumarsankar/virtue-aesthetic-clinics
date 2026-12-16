@@ -12,6 +12,11 @@
 
 # testing
 /coverage
+# QA suite output (screenshots, Playwright/axe/Lighthouse JSON); regenerate with the suite in /tests
+/test-reports/
+/tests/node_modules/
+/tests/test-results/
+/tests/playwright-report/
 
 # next.js
 /.next/
@@ -22,7 +27,11 @@
 
 # misc
 .DS_Store
+Thumbs.db
+desktop.ini
 *.pem
+.idea/
+*.swp
 
 # debug
 npm-debug.log*

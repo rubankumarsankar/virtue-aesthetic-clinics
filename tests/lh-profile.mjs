@@ -1,0 +1,11 @@
+import lighthouse from "lighthouse";
+import * as chromeLauncher from "chrome-launcher";
+const url = process.argv[2];
+const chrome = await chromeLauncher.launch({ chromeFlags: ["--headless=new"] });
+const { lhr } = await lighthouse(url, { port: chrome.port, logLevel: "error" }, { extends: "lighthouse:default", settings: { onlyCategories: ["performance"] } });
+const a = lhr.audits;
+console.log("perf", Math.round(lhr.categories.performance.score * 100), "TBT", a["total-blocking-time"].displayValue);
+console.log("mainthread:", a["mainthread-work-breakdown"].details.items.map((i) => `${i.groupLabel} ${Math.round(i.duration)}ms`).join(", "));
+console.log("bootup:", a["bootup-time"].details.items.slice(0, 6).map((i) => `${i.url.replace(/^https?:\/\/[^/]+/, "")} total=${Math.round(i.total)} script=${Math.round(i.scripting)}`).join("\n  "));
+console.log("long tasks:", (a["long-tasks"]?.details?.items ?? []).slice(0, 6).map((i) => `${i.url?.replace(/^https?:\/\/[^/]+/, "")} ${Math.round(i.duration)}ms@${Math.round(i.startTime)}`).join(" | "));
+await chrome.kill();

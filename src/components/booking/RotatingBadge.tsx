@@ -12,8 +12,9 @@ type Props = {
 
 /** Circular "Book a consultation" badge with slowly rotating text; opens the booking modal. */
 export default function RotatingBadge({ id, style, light, trackLocation = "badge" }: Props) {
+  // The accessible name contains the visible ring text (WCAG 2.5.3 Label in Name).
   return (
-    <BookTrigger aria-label="Book a consultation" className={`cv-badge${light ? " light" : ""}`} style={style} trackLocation={trackLocation}>
+    <BookTrigger aria-label="Book a consultation, Ambattur" className={`cv-badge${light ? " light" : ""}`} style={style} trackLocation={trackLocation}>
       <svg className="cv-ring" viewBox="0 0 124 124" aria-hidden="true">
         <defs>
           <path id={id} d="M62,62 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" />

@@ -529,3 +529,5 @@
     .hfx .rv-tall { animation-range: entry 0% entry 320px; }
   }
 }
+
+.jn-viewport:focus-visible{outline:2px solid #316863;outline-offset:6px;border-radius:12px}

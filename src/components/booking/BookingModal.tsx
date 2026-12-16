@@ -3,7 +3,7 @@
 import Honeypot from "@/components/ui/Honeypot";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState, type ComponentType } from "react";
-import { submitEnquiry } from "@/app/actions/enquiry";
+import { submitEnquirySafely } from "@/lib/submit-enquiry";
 import { bookingConcerns, initialEnquiryState, preferredTimes, type PreferredTime } from "@/lib/enquiry";
 import { clinic } from "@/data/site";
 import Field from "@/components/ui/Field";
@@ -97,7 +97,7 @@ export default function BookingModal({ open, session, onClose }: BookingModalPro
 }
 
 function BookingFlow({ onClose }: { onClose: () => void }) {
-  const [state, formAction, isPending] = useActionState(submitEnquiry, initialEnquiryState);
+  const [state, formAction, isPending] = useActionState(submitEnquirySafely, initialEnquiryState);
   const [step, setStep] = useState(0);
   const [concern, setConcern] = useState("");
   const [date, setDate] = useState("");
@@ -257,7 +257,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                       </span>
                     </Field>
                     <Field label="Email (optional)" error={errors.email} wide>
-                      <input name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={values.email} />
+                      <input name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
                     </Field>
                     <Field label="Anything you'd like the clinic to know? (optional)" error={errors.message} wide>
                       <textarea name="message" rows={2} maxLength={1000} placeholder="Briefly describe your concern" defaultValue={values.message} />
@@ -308,7 +308,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 function BookingSidebar({ step }: { step: number }) {
   return (
     <aside className="bk-side">
-      <Image src="/images/logo-footer.png" alt="Virtue Aesthetic Clinic" width={120} height={69} style={{ height: 60, width: "auto" }} />
+      <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={120} height={69} style={{ height: 60, width: "auto" }} />
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <p className="bk-side-title">Book a Consultation</p>
         <p className="bk-side-text">Tell us a little about your concern and when suits you. The clinic team will call to confirm.</p>

@@ -17,7 +17,7 @@ export default function LoginForm({ nextPromise }: { nextPromise: Promise<string
       )}
       <label className="adm-field wide">
         <span>Email</span>
-        <input name="username" type="email" autoComplete="username" required autoFocus placeholder="admin@vac.com" />
+        <input name="username" type="email" autoComplete="username" required autoFocus placeholder="you@example.com" />
       </label>
       <label className="adm-field wide">
         <span>Password</span>

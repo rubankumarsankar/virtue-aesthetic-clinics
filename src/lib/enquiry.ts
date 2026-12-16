@@ -61,6 +61,27 @@ export function normaliseIndianMobile(raw: string): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
+const DAY_MS = 86_400_000;
+/** Today in India (the clinic's time zone) as YYYY-MM-DD. */
+const todayInIndia = (now = Date.now()) => new Date(now + 5.5 * 3_600_000).toISOString().slice(0, 10);
+
+/**
+ * A preferred date must be a real calendar day (no 31 February), from today in India up to one year ahead.
+ * Returns an error message, or null when the date is fine.
+ */
+export function checkPreferredDate(value: string, now = Date.now()): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) return "Please choose a valid date.";
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const t = Date.UTC(y, mo - 1, d);
+  const back = new Date(t);
+  if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return "Please choose a valid date.";
+  const today = Date.parse(`${todayInIndia(now)}T00:00:00Z`);
+  if (t < today) return "Please choose today or a later date.";
+  if (t > today + 366 * DAY_MS) return "Please choose a date within the next year.";
+  return null;
+}
+
 export function parseEnquiry(
   formData: FormData,
 ): { ok: true; enquiry: Enquiry } | { ok: false; errors: Partial<Record<EnquiryField, string>>; values: EnquiryValues } {
@@ -82,11 +103,12 @@ export function parseEnquiry(
   const mobile = normaliseIndianMobile(values.mobile);
   if (!mobile) errors.mobile = "Please enter a valid 10-digit mobile number.";
 
-  if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Please enter a valid email address.";
+  if (values.email && (values.email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))) errors.email = "Please enter a valid email address.";
 
   if (!allowedConcerns.has(values.concern)) errors.concern = "Please choose what you would like to discuss.";
 
-  if (values.date && !/^\d{4}-\d{2}-\d{2}$/.test(values.date)) errors.date = "Please choose a valid date.";
+  const dateError = values.date ? checkPreferredDate(values.date) : null;
+  if (dateError) errors.date = dateError;
 
   if (!allowedTimes.has(values.time)) errors.time = "Please choose a preferred time.";
 

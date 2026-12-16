@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import ServicePage, { serviceMetadata, serviceStaticParams } from "@/components/hub/ServicePage";
 import { skinHub } from "@/data/hubs";
 
@@ -11,8 +10,8 @@ export async function generateMetadata({ params }: PageProps<"/treatments/skin/[
 
 export default function SkinServicePage({ params }: PageProps<"/treatments/skin/[service]">) {
   return (
-    <Suspense fallback={null}>
-      <ServicePage hub={skinHub} params={params} />
-    </Suspense>
+    // Every slug comes from generateStaticParams (unknown ones get a 404 in src/proxy.ts), so the page is fully
+    // prerendered with no Suspense boundary: the content is in the HTML in place, and the footer never jumps.
+    <ServicePage hub={skinHub} params={params} />
   );
 }

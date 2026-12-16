@@ -5,9 +5,9 @@ export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Treatments", href: "/treatments" },
-  { label: "Our Doctors", href: "/#doctors" },
+  { label: "Our Doctors", href: "/doctors" },
   ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", href: "/#stories" }] : []),
   { label: "Contact", href: "/contact" },
 ];

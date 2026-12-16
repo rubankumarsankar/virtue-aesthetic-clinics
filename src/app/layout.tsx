@@ -16,6 +16,7 @@ import "@/styles/admin.css";
 import "@/styles/canvas.css";
 import "@/styles/chrome-motion.css";
 import "@/styles/service-detail.css";
+import "@/styles/about-doctors.css";
 
 /** Headings: Instrument Serif (one weight, with a true italic for accent words). */
 const display = Instrument_Serif({
@@ -72,6 +73,14 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { telephone: false, email: false, address: false },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32" },
+      { url: "/icon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   // Local-search hints (region / place). ICBM coordinates are added once the map pin is verified.
   other: {
     "geo.region": clinic.postalAddress.regionCode,

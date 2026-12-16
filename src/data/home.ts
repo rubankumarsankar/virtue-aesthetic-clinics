@@ -42,6 +42,8 @@ export type Doctor = {
   text: string;
   link: string;
   bg: string;
+  /** Set this once an approved, consented clinician portrait is supplied. */
+  image?: ImageRef;
 };
 
 /**
@@ -52,16 +54,16 @@ export const bodyFaceContouring = {
   label: "Body & Face Contouring",
   links: [
     { label: "Body Contouring", link: "/treatments/body-contouring/" },
-    { label: "Lipolysis", link: "/treatments/body-contouring/" },
-    { label: "Double Chin Reduction", link: "/treatments/body-contouring/" },
+    { label: "Lipolysis", link: "/treatments/lipolysis-treatment/" },
+    { label: "Double Chin Reduction", link: "/treatments/double-chin-reduction/" },
   ],
 } as const;
 
 export const categories: Category[] = [
-  { n: 1, title: "Skin & Dermatology", text: "From acne and acne scars to pigmentation, warts, skin tags and other skin concerns, explore dermatologist-assessed treatment options.", cta: "Explore Skin Treatments", link: "/treatments/skin/", bg: "#173532", image: { src: "/images/generated/skin-dermatology.png", alt: "Clinician examining facial skin" } },
-  { n: 2, title: "Hair & Scalp", text: "Explore treatment options for hair fall, thinning, scalp concerns and hair restoration, including hair boosters with mesotherapy and exosomes.", cta: "Explore Hair Treatments", link: "/treatments/hair/", bg: "#316863", image: { src: "/images/generated/hair-scalp.png", alt: "Clinician examining the scalp" } },
-  { n: 3, title: "Laser & Energy-Based Treatments", text: "Learn about available laser and energy-based procedures, such as laser hair reduction, CO2 laser and RF microneedling (MNRF), for selected skin and aesthetic concerns.", cta: "Explore Laser Treatments", link: "/treatments/laser/", bg: "#3F7A73", image: { src: "/images/generated/laser-treatment.png", alt: "Clinician preparing for a laser treatment" } },
-  { n: 4, title: "Skin Rejuvenation & Aesthetics", text: "Discover facials including the ZO medical-grade celebrity facial, peels, dermaplaning, skin boosters and injectables such as Botox, fillers and thread lifts, plus pre-bridal programmes.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/", bg: "#24504B", image: { src: "/images/generated/skin-rejuvenation.png", alt: "Clinician discussing skin rejuvenation with a patient" } },
+  { n: 1, title: "Skin & Dermatology", text: "From acne and acne scars to pigmentation, warts, skin tags and other skin concerns, explore dermatologist-assessed treatment options.", cta: "Explore Skin Treatments", link: "/treatments/skin/", bg: "#173532", image: { src: "/images/features/categories/skin-dermatology-800x450.webp", alt: "Clinician examining facial skin" } },
+  { n: 2, title: "Hair & Scalp", text: "Explore treatment options for hair fall, thinning, scalp concerns and hair restoration, including hair boosters with mesotherapy and exosomes.", cta: "Explore Hair Treatments", link: "/treatments/hair/", bg: "#316863", image: { src: "/images/features/categories/hair-scalp-800x450.webp", alt: "Clinician examining the scalp" } },
+  { n: 3, title: "Laser & Energy-Based Treatments", text: "Learn about available laser and energy-based procedures, such as laser hair reduction, CO2 laser and RF microneedling (MNRF), for selected skin and aesthetic concerns.", cta: "Explore Laser Treatments", link: "/treatments/laser/", bg: "#3F7A73", image: { src: "/images/features/categories/laser-treatment-800x450.webp", alt: "Clinician preparing for a laser treatment" } },
+  { n: 4, title: "Skin Rejuvenation & Aesthetics", text: "Discover facials including the ZO medical-grade celebrity facial, peels, dermaplaning, skin boosters and injectables such as Botox, fillers and thread lifts, plus pre-bridal programmes.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/", bg: "#24504B", image: { src: "/images/features/categories/skin-rejuvenation-800x450.webp", alt: "Clinician discussing skin rejuvenation with a patient" } },
   {
     n: 5,
     title: bodyFaceContouring.label,
@@ -69,7 +71,7 @@ export const categories: Category[] = [
     cta: "Explore Body Contouring",
     link: bodyFaceContouring.links[0].link,
     bg: "#26524E",
-    image: { src: "/images/generated/body-contouring.png", alt: "Clinician and patient discussing body contouring equipment" },
+    image: { src: "/images/features/categories/body-contouring-800x450.webp", alt: "Clinician and patient discussing body contouring equipment" },
     subLinks: bodyFaceContouring.links.slice(1),
   },
 ];
@@ -92,9 +94,9 @@ export const concerns: Concern[] = [
 
 export const whys: { n: number; title: string; text: string; image?: ImageRef }[] = [
   { n: 1, title: "An Assessment Before a Treatment Decision", text: "Every concern is different. A consultation helps establish what may be contributing to the concern and which options may be appropriate." },
-  { n: 2, image: { src: "/images/home/05-why-virtue/evidence-based.webp", alt: "" }, title: "Treatment Options Explained Clearly", text: "Understand the procedure being considered, its purpose, possible limitations and the care involved." },
-  { n: 3, image: { src: "/images/home/05-why-virtue/advanced-technology.webp", alt: "" }, title: "Options Across Skin, Hair & Aesthetics", text: "Explore different services for skin, hair, laser, injectable and body-contouring concerns in one clinic." },
-  { n: 4, image: { src: "/images/home/05-why-virtue/personalized-care.webp", alt: "" }, title: "A Focus on Informed Decisions", text: "Get an opportunity to discuss suitability, expectations, risks and aftercare before deciding whether to proceed." },
+  { n: 2, image: { src: "/images/features/why-virtue/evidence-led-assessment@2x.webp", alt: "" }, title: "Treatment Options Explained Clearly", text: "Understand the procedure being considered, its purpose, possible limitations and the care involved." },
+  { n: 3, image: { src: "/images/features/why-virtue/personalized-planning@2x.webp", alt: "" }, title: "Options Across Skin, Hair & Aesthetics", text: "Explore different services for skin, hair, laser, injectable and body-contouring concerns in one clinic." },
+  { n: 4, image: { src: "/images/features/why-virtue/attentive-aftercare@2x.webp", alt: "" }, title: "A Focus on Informed Decisions", text: "Get an opportunity to discuss suitability, expectations, risks and aftercare before deciding whether to proceed." },
 ];
 
 /**
@@ -103,7 +105,7 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
  * The portrait is a design mockup: replace it with Dr. Abinaya RM's approved headshot before publishing.
  */
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Learn more about Dr. Abinaya RM, including verified medical qualifications, registration, clinical experience and areas of practice.", link: "/#doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
+  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Learn more about Dr. Abinaya RM, including verified medical qualifications, registration, clinical experience and areas of practice.", link: "/doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
 ];
 
 /**
@@ -129,10 +131,10 @@ export const treatmentOptions = [
 ];
 
 export const journeySteps = [
-  { title: "Share Your Concern", icon: "/images/home/07-consultation-journey/book.webp", text: "Tell the clinic about the skin, hair or aesthetic concern you would like to discuss." },
-  { title: "Attend a Consultation", icon: "/images/home/07-consultation-journey/consult.webp", text: "Meet the relevant clinical professional for an assessment and discussion of your concern." },
-  { title: "Understand Your Options", icon: "/images/home/07-consultation-journey/treat.webp", text: "Discuss the available treatment approaches, suitability, expected outcomes, possible risks and limitations." },
-  { title: "Decide on Your Next Step", icon: "/images/home/07-consultation-journey/maintain.webp", text: "Make an informed decision about whether to proceed and understand any preparation or follow-up requirements." },
+  { title: "Share Your Concern", icon: "/images/icons/journey-share-concern.svg", text: "Tell the clinic about the skin, hair or aesthetic concern you would like to discuss." },
+  { title: "Attend a Consultation", icon: "/images/icons/journey-consultation.svg", text: "Meet the relevant clinical professional for an assessment and discussion of your concern." },
+  { title: "Understand Your Options", icon: "/images/icons/journey-understand-options.svg", text: "Discuss the available treatment approaches, suitability, expected outcomes, possible risks and limitations." },
+  { title: "Decide on Your Next Step", icon: "/images/icons/journey-next-step.svg", text: "Make an informed decision about whether to proceed and understand any preparation or follow-up requirements." },
 ];
 
 /**
@@ -175,7 +177,7 @@ export const clinicMap = clinic.map;
 
 /** Hero images for treatment pages that are not built yet. */
 export const treatmentPageHeroes = {
-  antiAgeing: { src: "/images/generated/skin-rejuvenation.png", alt: "Natural skin radiance consultation in champagne light" },
+  antiAgeing: { src: "/images/features/categories/skin-rejuvenation-800x450.webp", alt: "Natural skin radiance consultation in champagne light" },
   prp: { src: "/images/home/06-treatment-options/prp.webp", alt: "PRP treatment preparation in a clinic" },
 } satisfies Record<string, ImageRef>;
 
@@ -188,8 +190,8 @@ export const contactDetails: { label: string; value: string; href?: string; wide
 
 export const quickLinks = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/#about" },
-  { label: "Our Doctors", link: "/#doctors" },
+  { label: "About Us", link: "/about" },
+  { label: "Our Doctors", link: "/doctors" },
   ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", link: "/#stories" }] : []),
   { label: "FAQs", link: "/#faqs" },
   { label: "Learn", link: "/#blogs" },

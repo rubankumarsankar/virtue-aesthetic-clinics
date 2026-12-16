@@ -28,8 +28,8 @@ export default function Directions() {
             />
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div className="img" role="img" aria-label="Clinic exterior" style={{ flex: 1, minHeight: 240, borderRadius: 28, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)" }}>
-              <span className="lbl">Clinic exterior photograph</span>
+            <div className="img" aria-hidden="true" style={{ flex: 1, minHeight: 240, borderRadius: 28, background: "linear-gradient(160deg,#B9D3CD,#6FA39B)", display: "grid", placeItems: "center" }}>
+              <span className="lbl">Ambattur · Chennai</span>
             </div>
             <address className="addr-card">
               <span className="kick" style={{ color: "#D9B98A", fontSize: 12 }}>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { enquiryStatuses, listEnquiries, type EnquirySource, type EnquiryStatus } from "@/lib/enquiries";
+import { ENQUIRY_PAGE_SIZE, enquiryStatuses, listEnquiries, type EnquirySource, type EnquiryStatus } from "@/lib/enquiries";
 import { Badge, DbErrorNotice, Panel, formatDate, formatDateTime } from "./ui";
 import EnquiryActions from "./EnquiryActions";
 
@@ -15,13 +15,25 @@ export default async function EnquiryList({ source, searchParams, basePath }: { 
   const status = one(sp.status) as EnquiryStatus;
   const q = one(sp.q).slice(0, 80);
   const activeStatus = enquiryStatuses.includes(status) ? status : undefined;
+  const page = Math.max(Number.parseInt(one(sp.page), 10) || 1, 1);
 
-  let rows;
+  let rows, total;
   try {
-    rows = await listEnquiries({ source, status: activeStatus, q: q || undefined });
+    ({ rows, total } = await listEnquiries({ source, status: activeStatus, q: q || undefined, page }));
   } catch (error) {
     return <DbErrorNotice error={error} />;
   }
+  const pages = Math.max(Math.ceil(total / ENQUIRY_PAGE_SIZE), 1);
+  const pageHref = (p: number) => {
+    const qs = new URLSearchParams();
+    if (activeStatus) qs.set("status", activeStatus);
+    if (q) qs.set("q", q);
+    if (p > 1) qs.set("page", String(p));
+    const s = qs.toString();
+    return s ? `${basePath}?${s}` : basePath;
+  };
+  const first = total === 0 ? 0 : (page - 1) * ENQUIRY_PAGE_SIZE + 1;
+  const last = Math.min(page * ENQUIRY_PAGE_SIZE, total);
 
   return (
     <Panel>
@@ -113,7 +125,20 @@ export default async function EnquiryList({ source, searchParams, basePath }: { 
           ))}
         </ul>
       )}
-      <p className="adm-foot-note">Showing up to 200 most recent. Click a row for details, status and notes.</p>
+      <nav className="adm-pager" aria-label="Pages">
+        <span>
+          {total === 0 ? "No results" : `Showing ${first}–${last} of ${total}`} · Click a row for details, status and notes.
+        </span>
+        {pages > 1 && (
+          <span className="adm-pager-links">
+            {page > 1 ? <Link className="adm-btn" href={pageHref(page - 1)}>← Newer</Link> : <span className="adm-btn" aria-disabled="true">← Newer</span>}
+            <span>
+              Page {Math.min(page, pages)} of {pages}
+            </span>
+            {page < pages ? <Link className="adm-btn" href={pageHref(page + 1)}>Older →</Link> : <span className="adm-btn" aria-disabled="true">Older →</span>}
+          </span>
+        )}
+      </nav>
     </Panel>
   );
 }

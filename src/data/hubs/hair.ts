@@ -4,9 +4,9 @@ export const hairHub: HubContent = {
   path: "/treatments/hair",
   name: "Hair & Scalp",
   meta: {
-    title: "Hair Loss & Hair Transplant Treatment in Ambattur",
+    title: "Hair & Scalp Treatments in Ambattur",
     description:
-      "Hair & scalp treatments at Virtue Aesthetic Clinic, Ambattur: hair fall assessment, PRP, mesotherapy, hair transplant and scalp micropigmentation — starting with finding the cause.",
+      "Explore hair and scalp treatment options at Virtue Aesthetic Clinic, Ambattur, including assessment-led care for hair loss and restoration concerns.",
   },
   hero: {
     kicker: "Hair & Scalp Care, Guided by Assessment",
@@ -76,7 +76,7 @@ export const hairHub: HubContent = {
         title: "Four Kinds of Approach",
         list: [
           "Medical: prescription medicines or lotions, usually the first step for pattern hair loss",
-          "In-clinic: PRP or mesotherapy, considered for some types of thinning",
+          "In-clinic: PRP or hair boosters (mesotherapy and exosomes), considered for some types of thinning",
           "Surgical: a hair transplant for established bald or thin areas",
           "Cosmetic: scalp micropigmentation to improve the look of density without regrowth",
         ],
@@ -88,7 +88,7 @@ export const hairHub: HubContent = {
   },
   approach: {
     title: "Hair Care at Virtue",
-    text: "Hair consultations are led by [Dr. Deepak Raj, Consultant Dermatologist, MD (DVL) – verify]. Hair transplants are performed by [surgeon name and qualification – verify] at [location – verify].",
+    text: "Hair consultations are led by Dr. Abinaya RM, Consultant Dermatologist [qualification – verify]. Hair transplants are performed by [surgeon name and qualification – verify] at [location – verify].",
   },
   faqTitle: "Frequently Asked Questions About Hair Treatments",
   faqs: [
@@ -96,6 +96,7 @@ export const hairHub: HubContent = {
     { q: "Is hair loss permanent?", a: "It depends on the cause. Hair lost to illness, stress or deficiency often grows back once the cause is treated. Pattern hair loss is permanent, but treatment can help slow it." },
     { q: "Can hair fall be treated without a transplant?", a: "Yes. Many people are treated with medicines or in-clinic treatments. A transplant is usually considered only for established bald or thin areas." },
     { q: "Does PRP work for everyone?", a: "No. Results vary, and PRP suits some types of hair loss better than others. The doctor will tell you whether it is worth trying for your pattern of hair loss." },
+    { q: "What are hair boosters?", a: "Hair boosters are injectable scalp treatments, such as mesotherapy and exosome therapy, used for some types of thinning. They are not a substitute for treating the cause of hair loss, and results vary." },
     { q: "Is scalp micropigmentation the same as a hair transplant?", a: "No. A transplant moves real hair follicles. Scalp micropigmentation is cosmetic pigment that creates the look of hair but does not grow any." },
     { q: "Do women get pattern hair loss?", a: "Yes. In women it usually shows as thinning on the top of the head and a widening parting, rather than a receding hairline. It is assessed and treated differently from male pattern hair loss." },
   ],

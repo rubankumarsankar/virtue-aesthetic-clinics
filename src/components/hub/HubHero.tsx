@@ -18,6 +18,7 @@ export type HubHeroProps = {
   secondary: { label: string; href: string; whatsapp?: boolean };
   revline?: string;
   image?: Img;
+  imagePosition?: string;
   imageAlt: string;
   tint: string;
   chipKicker: string;
@@ -91,10 +92,10 @@ function Revline({ text, onDark }: { text?: string; onDark?: boolean }) {
   );
 }
 
-function Media({ image, alt, tint, className, sizes, eager }: { image?: Img; alt: string; tint: string; className: string; sizes: string; eager?: boolean }) {
+function Media({ image, alt, tint, className, sizes, eager, objectPosition }: { image?: Img; alt: string; tint: string; className: string; sizes: string; eager?: boolean; objectPosition?: string }) {
   return (
     <div className={`img ${className}`} style={{ background: tint }} role={image ? undefined : "img"} aria-label={image ? undefined : alt}>
-      {image && <Photo src={image.src} alt={image.alt} sizes={sizes} eager={eager} objectPosition="center 35%" />}
+      {image && <Photo src={image.src} alt={image.alt} sizes={sizes} eager={eager} objectPosition={objectPosition ?? "center 35%"} />}
     </div>
   );
 }
@@ -104,7 +105,7 @@ function FullHero(p: HubHeroProps) {
   return (
     <div style={{ position: "relative" }}>
       <div className="hx-full f1" style={{ animationDelay: "0s" }}>
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-full-bg" sizes="(max-width: 960px) 100vw, 1216px" eager />
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-full-bg" sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
         <div className="hx-shade" aria-hidden="true" />
         <div className="cv-glow" aria-hidden="true" style={{ width: 700, height: 700, left: -200, bottom: -360, opacity: 0.35, zIndex: -1 }} />
         <div className="hx-full-inner cv-dark">
@@ -154,7 +155,7 @@ function DarkHero(p: HubHeroProps) {
         </div>
         <div className="f2" style={{ display: "flex", flexDirection: "column", gap: 14, position: "relative" }}>
           <div className="hx-scanp">
-            <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-fill" sizes="(max-width: 960px) 100vw, 560px" eager />
+            <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-fill" sizes="(max-width: 960px) 100vw, 560px" eager objectPosition={p.imagePosition} />
             <div className="hx-scan" aria-hidden="true" />
           </div>
           {p.specs && p.specs.length > 0 && (
@@ -194,7 +195,7 @@ function MosaicHero(p: HubHeroProps) {
           {p.children}
         </div>
         <div className="hx-mosaic f2">
-          <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-m hx-m1" sizes="(max-width: 960px) 50vw, 280px" eager />
+          <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-m hx-m1" sizes="(max-width: 960px) 50vw, 280px" eager objectPosition={p.imagePosition} />
           <Media image={second} alt={p.imageAlt} tint="linear-gradient(160deg,#F1E4D4,#D2A98F)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
           <Media image={third} alt={p.imageAlt} tint="linear-gradient(160deg,#DCE9E6,#8DB8B0)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
           {p.stats && (
@@ -251,7 +252,7 @@ function OrbitHero(p: HubHeroProps) {
             })}
           </div>
         )}
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-orbit-photo" sizes="(max-width: 960px) 100vw, 480px" eager />
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-orbit-photo" sizes="(max-width: 960px) 100vw, 480px" eager objectPosition={p.imagePosition} />
         {p.stats && (
           <div className="hx-ocount">
             <b>{p.stats.count}</b>
@@ -308,7 +309,7 @@ function SplitHero(p: HubHeroProps) {
       </div>
 
       <div className="hb-visual f2">
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hb-visual-media" sizes="(max-width: 960px) 100vw, 1216px" eager />
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hb-visual-media" sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
         <div className="hb-float hb-float-top">
           <span className="hb-float-k">{p.chipKicker}</span>
           <span className="hb-float-t">{p.chipTitle}</span>

@@ -19,14 +19,16 @@ export type DetailBlock =
       tags?: ("rx" | "ic" | undefined)[];
       /** Optional coloured dot before the first cell of each row: [colour, size in px]. */
       dots?: [string, number][];
+      /** Phrase in a header or cell → service title it links to (first match per cell; skipped if the page does not exist). */
+      links?: Record<string, string>;
     })
   /** Numbered cards in a 2- or 3-column grid. */
-  | (Heading & { type: "grid"; items: string[]; cols?: 2 | 3; note?: string })
+  | (Heading & { type: "grid"; items: string[]; cols?: 2 | 3; note?: string; links?: Record<string, string> })
   /** Dark panel: heading on the left, ticked list on the right. */
   | (Heading & { type: "panel"; intro?: string; items: string[]; note?: string })
-  /** Gold-ruled callout: heading on the left, one paragraph on the right. */
-  | (Heading & { type: "callout"; text: string | string[] })
-  /** Three numbered steps joined by a line; a step may hold a ticked list instead of text. */
+  /** Gold-ruled callout: heading on the left, one paragraph on the right. `links` as for tables. */
+  | (Heading & { type: "callout"; text: string | string[]; links?: Record<string, string> })
+  /** Numbered steps (three joined by a line, or two side by side); a step may hold a ticked list instead of text. */
   | (Heading & { type: "timeline"; steps: { title: string; text?: string; items?: string[] }[] })
   /** Ticked aftercare / risks card beside a dark "What Affects the Cost" card. */
   | (Heading & { type: "care"; items: string[]; cost: string; costTitle?: string })
@@ -34,6 +36,24 @@ export type DetailBlock =
   | { type: "cost"; text: string; costTitle?: string };
 
 export type ServiceDetail = {
+  /**
+   * Title tag and meta description from the SEO workbook (brand-free; used as the absolute title).
+   * `noindex` keeps a page out of search and the sitemap until it is signed off.
+   */
+  meta?: { title: string; description: string; noindex?: boolean };
+  /**
+   * Structured data from the page brief. Default: a MedicalProcedure named after the service, plus FAQPage.
+   * "condition" = MedicalCondition, "service" = Service, "none" = MedicalWebPage only. `faq: false` drops FAQPage.
+   */
+  schema?: {
+    type?: "procedure" | "condition" | "service" | "none";
+    name?: string;
+    alternateName?: string | string[];
+    procedureType?: "SurgicalProcedure" | "NoninvasiveProcedure" | "PercutaneousProcedure";
+    faq?: boolean;
+    /** Service only: schema.org serviceType when it differs from the name. */
+    serviceType?: string;
+  };
   hero: {
     kicker: string;
     /** Headline words; `true` = italic teal accent. */

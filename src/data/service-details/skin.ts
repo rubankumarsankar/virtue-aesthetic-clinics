@@ -3,6 +3,11 @@ import type { ServiceDetail } from "./types";
 /** Skin & Dermatology service pages, keyed by URL slug. */
 export const skinDetails: Record<string, ServiceDetail> = {
   "acne-treatment": {
+    meta: {
+      title: "Acne Treatment in Ambattur | Dermatologist-Planned Care",
+      description: "Pimples, cysts or acne that keeps coming back? See a dermatologist in Ambattur for a plan matched to your acne type, with a realistic timeline.",
+    },
+    schema: { type: "condition", name: "Acne" },
     hero: {
       kicker: "A Clearer Approach to Acne Care",
       words: [["Acne"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -54,6 +59,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "table",
         kicker: "Treatment options",
         title: "Acne Treatment Options",
+        links: { "Chemical peels": "Chemical Peel Treatment" },
         text: "Your doctor will choose from these based on your acne type, severity and skin. Many plans combine two or more.",
         headers: ["Option", "What it does", "Notes"],
         rows: [
@@ -101,6 +107,16 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the severity of acne, the medicines prescribed, whether in-clinic procedures are added and how many follow-up visits are needed. A cost estimate is given after the consultation.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – examines your skin, grades the acne and prescribes your treatment plan.",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedures such as chemical peels and extraction, and guides your daily skin-care routine. [confirm her role on this treatment]",
+        ],
+      },
     ],
     related: ["Acne Scar Treatment", "Pigmentation Treatment", "Chemical Peel Treatment"],
     faqTitle: "Frequently Asked Questions About Acne Treatment",
@@ -118,6 +134,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "acne-scar-treatment": {
+    meta: {
+      title: "Acne Scar Treatment in Ambattur | Matched to Your Scar Type",
+      description: "Ice-pick, boxcar or rolling scars? Get acne scars assessed in Ambattur, matched to the right procedure, with realistic results explained upfront.",
+    },
+    schema: { type: "condition", name: "Acne scars" },
     hero: {
       kicker: "Treat Acne Scars with a Personalised Plan",
       words: [["Acne"], ["Scar"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -155,6 +176,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "table",
         kicker: "Treatment options",
         title: "Matching the Treatment to the Scar",
+        links: { "RF microneedling": "RF Microneedling (MNRF)", "CO2 laser resurfacing": "CO2 Laser Treatment", "Scar Revision": "Scar Revision" },
         headers: ["Procedure", "Best suited to", "Notes"],
         rows: [
           ["RF microneedling [confirm]", "Rolling and boxcar scars, texture", "Lower risk of colour change in brown skin than ablative lasers"],
@@ -199,6 +221,15 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the scar types, the size of the area, the procedures combined and the number of sessions. An estimate is given after the scar assessment.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – assesses your scar types, recommends the procedures and performs or supervises them.",
+        ],
+      },
     ],
     related: ["Acne Treatment", "RF Microneedling (MNRF)", "CO2 Laser Treatment", "Scar Revision", "Pigmentation Treatment"],
     faqTitle: "Frequently Asked Questions About Acne Scar Treatment",
@@ -216,6 +247,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "scar-revision": {
+    meta: {
+      title: "Scar Revision in Ambattur | Surgery, Injury & Keloid Scars",
+      description: "Raised, wide or keloid scar after surgery or an injury? Explore scar revision options in Ambattur and how much improvement is realistic for your scar.",
+    },
+    schema: { type: "condition", name: "Scar" },
     hero: {
       kicker: "A Personalised Approach to Scar Revision",
       words: [["Scar"], ["Revision"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -251,6 +287,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "table",
         kicker: "Treatment options",
         title: "Scar Revision Options",
+        links: { "Laser resurfacing": "CO2 Laser Treatment" },
         headers: ["Option", "Used for", "Notes"],
         rows: [
           ["Silicone gel or sheets", "Raised scars and keloid prevention", "Worn daily for weeks to months"],
@@ -289,6 +326,13 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the scar type and size, the treatments combined and the number of sessions.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: ["Dr. Abinaya RM, Dermatologist – assesses the scar and recommends and performs or supervises the treatment."],
+      },
     ],
     related: ["Acne Scar Treatment", "Stretch Mark Treatment", "CO2 Laser Treatment"],
     faqTitle: "Frequently Asked Questions About Scar Revision",
@@ -305,6 +349,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "stretch-mark-treatment": {
+    meta: {
+      title: "Stretch Mark Treatment in Ambattur | New & Old Marks",
+      description: "Red or white stretch marks after pregnancy or weight change? See the treatments that improve their colour and texture in Ambattur, and what to expect.",
+    },
+    schema: { type: "condition", name: "Stretch marks" },
     hero: {
       kicker: "Explore Options for Stretch Marks",
       words: [["Stretch"], ["Mark"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -333,6 +382,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "table",
         kicker: "Treatment options",
         title: "Stretch Mark Treatment Options",
+        links: { "RF microneedling": "RF Microneedling (MNRF)" },
         headers: ["Option", "Best for", "Notes"],
         rows: [
           ["Retinoid creams", "Newer marks", "Not during pregnancy or breastfeeding"],
@@ -359,6 +409,16 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the size of the area, the age of the marks, the procedure and the number of sessions.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – assesses your stretch marks and recommends the treatment plan.",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedure sessions included in your plan. [confirm her role on this treatment]",
+        ],
+      },
     ],
     related: ["Scar Revision", "RF Microneedling (MNRF)"],
     faqTitle: "Frequently Asked Questions About Stretch Marks",
@@ -375,12 +435,17 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "pigmentation-treatment": {
+    meta: {
+      title: "Pigmentation & Dark Spot Treatment in Ambattur",
+      description: "Dark spots, acne marks or uneven tone? Find out which type of pigmentation you have and the creams, peels or lasers that suit your skin, in Ambattur.",
+    },
+    schema: { type: "condition", name: "Hyperpigmentation" },
     hero: {
       kicker: "A More Even-Toned Skin Plan",
       words: [["Pigmentation"], ["Treatment", true], ["in"], ["Ambattur"]],
       lead: "Identify the type of pigmentation before exploring suitable treatment options.",
       bookLabel: "Book a Pigmentation Consultation",
-      badge: "Pigmentation & Dark Spot Treatment",
+      badge: "Assessed by a dermatologist",
     },
     quick: {
       title: "Pigmentation Treatment at a Glance",
@@ -405,6 +470,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
           ["Melasma", "Symmetrical brown or grey-brown facial patches", "Sun, heat and hormones (see Melasma page)"],
           ["Sun tan", "Even darkening of exposed skin", "Recent sun exposure (see Tan Removal page)"],
         ],
+        links: { "Melasma page": "Melasma Treatment", "Tan Removal page": "Tan Removal" },
         note: "A spot that is new, changing, raised, bleeding or irregular in colour should be checked by a doctor before any cosmetic treatment.",
       },
       {
@@ -418,6 +484,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
           ["Chemical peels [confirm]", "Lift superficial pigment", "Peel choice matters in brown skin"],
           ["Pico or other pigment lasers [confirm device]", "Break up pigment in the skin", "Low-energy settings used for brown skin"],
         ],
+        links: { "Chemical peels": "Chemical Peel Treatment", "Pico": "Pico Laser Treatment" },
       },
       {
         type: "timeline",
@@ -441,6 +508,16 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the type and extent of pigmentation, the creams prescribed and the number of procedure sessions, if any. An estimate is given after assessment.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – finds the cause of the pigmentation and prescribes treatment.",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic sessions such as chemical peels once the plan is set, and advises on sun protection and skin care. [confirm her role on this treatment]",
+        ],
+      },
     ],
     related: ["Melasma Treatment", "Tan Removal", "Acne Treatment", "Chemical Peel Treatment", "Pico Laser Treatment"],
     faqTitle: "Frequently Asked Questions About Pigmentation Treatment",
@@ -457,6 +534,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "melasma-treatment": {
+    meta: {
+      title: "Melasma Treatment in Ambattur | Long-Term Control Plan",
+      description: "Brown facial patches that keep coming back? Get melasma diagnosed in Ambattur, with a treatment and maintenance plan to keep it under control.",
+    },
+    schema: { type: "condition", name: "Melasma" },
     hero: {
       kicker: "Understand Your Melasma Before Treating It",
       words: [["Melasma"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -499,6 +581,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
           ["Chemical peels [confirm]", "Lift superficial pigment", "Gentle peels for brown skin"],
           ["Low-energy laser [confirm device]", "Breaks up pigment gradually", "Aggressive settings can worsen melasma"],
         ],
+        links: { "Chemical peels": "Chemical Peel Treatment", "Low-energy laser": "Pico Laser Treatment" },
       },
       {
         type: "callout",
@@ -528,6 +611,13 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the extent and depth of melasma, prescription creams or medicines, and any procedure sessions. An estimate is given after assessment.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: ["Dr. Abinaya RM, Dermatologist – diagnoses melasma, prescribes treatment and plans long-term control."],
+      },
     ],
     related: ["Pigmentation Treatment", "Chemical Peel Treatment", "Pico Laser Treatment"],
     faqTitle: "Frequently Asked Questions About Melasma",
@@ -545,6 +635,12 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "tan-removal": {
+    meta: {
+      title: "Sun Tan Removal in Ambattur | Restore Your Natural Tone",
+      description: "Tanned face, arms or feet? Explore gentle, doctor-guided de-tan options in Ambattur that restore your natural skin tone, with no bleaching creams.",
+    },
+    // MedicalProcedure only once the de-tan treatment offered is confirmed (page brief).
+    schema: { type: "none" },
     hero: {
       kicker: "Address Uneven Tone and Sun Tan",
       words: [["Tan"], ["Removal"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -567,6 +663,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "table",
         kicker: "Treatment options",
         title: "Tan Removal Options",
+        links: { "Gentle chemical peels": "Chemical Peel Treatment" },
         headers: ["Option", "What it does", "Notes"],
         rows: [
           ["Sun protection", "Stops tan deepening and lets it fade", "Broad-spectrum SPF 30+, reapplied; cover arms and feet"],
@@ -579,6 +676,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         kicker: "Suitability",
         title: "When a Tan Is Not Just a Tan",
         text: "If darkening does not fade after several weeks of sun protection, or appears as patches on the cheeks, it may be melasma or another type of pigmentation. These need a different plan.",
+        links: { melasma: "Melasma Treatment", "another type of pigmentation": "Pigmentation Treatment" },
       },
       {
         type: "care",
@@ -590,6 +688,16 @@ export const skinDetails: Record<string, ServiceDetail> = {
           "Avoid scrubs and home bleaching kits, which can irritate skin and cause uneven patches",
         ],
         cost: "Cost depends on the area treated and the number of sessions.",
+      },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs tan-removal treatments such as peels and facials, and advises on sun protection. [confirm her role on this treatment]",
+          "Dr. Abinaya RM, Dermatologist – assesses your skin first when darkening may be pigmentation or melasma rather than a tan.",
+        ],
       },
     ],
     related: ["Pigmentation Treatment", "Melasma Treatment", "Chemical Peel Treatment"],
@@ -606,6 +714,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "eczema-treatment": {
+    meta: {
+      title: "Eczema Treatment in Ambattur | Care for Itchy, Flaring Skin",
+      description: "Itchy, dry skin that keeps flaring? A dermatologist in Ambattur can confirm eczema, find your triggers and plan care for flare-ups and daily skin.",
+    },
+    schema: { type: "condition", name: "Eczema" },
     hero: {
       kicker: "Support for Eczema-Prone Skin",
       words: [["Eczema"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -675,6 +788,13 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the consultation, prescribed creams and medicines, any tests needed and the number of follow-up visits.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: ["Dr. Abinaya RM, Dermatologist – diagnoses the type of eczema, prescribes treatment and reviews flare-ups."],
+      },
     ],
     related: ["Psoriasis Treatment", "Pigmentation Treatment"],
     faqTitle: "Frequently Asked Questions About Eczema",
@@ -692,6 +812,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "psoriasis-treatment": {
+    meta: {
+      title: "Psoriasis Treatment in Ambattur | Ongoing Dermatology Care",
+      description: "Scaly patches on your elbows, knees or scalp? Get psoriasis diagnosed in Ambattur and a stepped treatment plan to control flare-ups.",
+    },
+    schema: { type: "condition", name: "Psoriasis" },
     hero: {
       kicker: "Dermatology Care for Psoriasis",
       words: [["Psoriasis"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -763,6 +888,13 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "cost",
         text: "Cost depends on the type of psoriasis, the medicines prescribed, any light therapy sessions and the frequency of follow-up visits and tests.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: ["Dr. Abinaya RM, Dermatologist – diagnoses psoriasis, prescribes treatment and monitors it over time."],
+      },
     ],
     related: ["Eczema Treatment"],
     faqTitle: "Frequently Asked Questions About Psoriasis",
@@ -780,6 +912,11 @@ export const skinDetails: Record<string, ServiceDetail> = {
   },
 
   "vitiligo-treatment": {
+    meta: {
+      title: "Vitiligo Treatment in Ambattur | Evidence-Based Options",
+      description: "White patches on your skin? Get vitiligo confirmed in Ambattur and honest advice on the treatments that can restore colour, and realistic results.",
+    },
+    schema: { type: "condition", name: "Vitiligo" },
     hero: {
       kicker: "Expert Assessment for Vitiligo",
       words: [["Vitiligo"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -842,6 +979,15 @@ export const skinDetails: Record<string, ServiceDetail> = {
         ],
         cost: "Cost depends on the extent of vitiligo, the creams prescribed, the number of light therapy sessions and whether surgery is needed.",
       },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – confirms the diagnosis, recommends treatment and reviews progress.",
+        ],
+      },
     ],
     related: ["Pigmentation Treatment"],
     faqTitle: "Frequently Asked Questions About Vitiligo",
@@ -858,7 +1004,12 @@ export const skinDetails: Record<string, ServiceDetail> = {
     },
   },
 
-  "wart-removal": {
+  "wart-skin-tag-removal": {
+    meta: {
+      title: "Wart & Skin Tag Removal in Ambattur by a Dermatologist",
+      description: "Wart or skin tag that won't go away? Get it checked and removed in-clinic by a dermatologist in Ambattur, with simple aftercare and healing advice.",
+    },
+    schema: { type: "procedure", name: "Wart and skin tag removal" },
     hero: {
       kicker: "Get Skin Lesions Properly Assessed",
       words: [["Wart"], ["&"], ["Skin"], ["Tag"], ["Removal", true], ["in"], ["Ambattur"]],
@@ -927,6 +1078,15 @@ export const skinDetails: Record<string, ServiceDetail> = {
         text: "Removal can leave a small scar or a lighter or darker mark, which is more likely on brown skin and is occasionally permanent. Warts can return; skin tags rarely regrow at the same spot, but new ones can form elsewhere.",
       },
       { type: "cost", text: "Cost depends on how many growths are removed, their size and location, and the method used." },
+      {
+        type: "grid",
+        kicker: "Care team",
+        title: "Who Will Treat You",
+        cols: 2,
+        items: [
+          "Dr. Abinaya RM, Dermatologist – confirms the diagnosis and removes warts and skin tags.",
+        ],
+      },
     ],
     related: ["Scar Revision"],
     faqTitle: "Frequently Asked Questions About Wart & Skin Tag Removal",

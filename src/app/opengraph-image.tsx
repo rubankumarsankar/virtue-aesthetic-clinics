@@ -7,7 +7,7 @@ export const alt = siteConfig.ogImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const logo = await readFile(join(process.cwd(), "public/images/logo-footer.png"), "base64");
+const logo = await readFile(join(process.cwd(), "public/images/brand/logo-light.png"), "base64");
 const logoSrc = `data:image/png;base64,${logo}`;
 
 /** Social share card (WhatsApp, Facebook, LinkedIn, X…). Inherited by every route. */

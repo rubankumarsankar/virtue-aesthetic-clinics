@@ -4,9 +4,9 @@ export const laserHub: HubContent = {
   path: "/treatments/laser",
   name: "Laser & Energy-Based Treatments",
   meta: {
-    title: "Laser Treatments in Ambattur – Hair Removal, CO2, Pico & HIFU",
+    title: "Laser Treatments in Ambattur",
     description:
-      "Laser & energy-based treatments at Virtue Aesthetic Clinic, Ambattur: laser hair removal, tattoo removal, CO2, Pico, carbon laser, MNRF, RF microneedling, HIFU and RF skin tightening — matched to your skin tone.",
+      "Explore laser and energy-based treatment options at Virtue Aesthetic Clinic, Ambattur. Treatment suitability is assessed during consultation.",
   },
   hero: {
     kicker: "Precision-Led Laser & Device Treatments",
@@ -14,7 +14,7 @@ export const laserHub: HubContent = {
     size: 84,
     lead: "Explore available options for hair reduction, skin concerns and rejuvenation.",
     bookLabel: "Book a Laser Consultation",
-    servicesLabel: "View All 9 Laser Services",
+    servicesLabel: "View All 8 Laser Services",
     image: { src: "/images/hubs/laser/hero-v2.webp", alt: "Laser treatment console and applicators in a clinic treatment room" },
     imageAlt: "Laser dermatology treatment equipment in clinic",
     tint: "linear-gradient(120deg,#D5E6E2 0%,#5A8F87 60%,#173532 100%)",
@@ -38,9 +38,9 @@ export const laserHub: HubContent = {
   },
   services: {
     anchor: "laser-services",
-    kicker: "9 laser & device services",
+    kicker: "8 laser & device services",
     title: "Laser & Energy-Based Services",
-    text: "Nine services in three groups. Select a service to read about the device, suitability, sessions and recovery.",
+    text: "Eight services in three groups. Select a service to read about the device, suitability, sessions and recovery.",
     groups: ["Hair & Tattoo Removal", "Resurfacing, Scars & Pigmentation", "Skin Tightening"],
     items: [
       { group: "Hair & Tattoo Removal", title: "Laser Hair Removal", slug: "laser-hair-reduction", text: "Laser energy targets the pigment in hair follicles to reduce regrowth. It reduces hair rather than removing it permanently. Most people need several sessions a few weeks apart, plus occasional maintenance.", tbc: "[Name the laser type, e.g. diode.]", cta: "Explore Laser Hair Removal", alt: "The clinic's laser hair removal device", image: { src: "/images/hubs/laser/laser-hair-removal.webp", alt: "Clinician positioning a laser hair reduction handpiece near a forearm" } },
@@ -48,7 +48,7 @@ export const laserHub: HubContent = {
       { group: "Resurfacing, Scars & Pigmentation", title: "CO2 Laser Treatment", text: "An ablative laser that removes thin layers of skin to improve texture, acne scars and some marks. It needs recovery time, and brown skin has a higher risk of long-term colour change, so suitability is checked carefully.", tbc: "[Confirm fractional or fully ablative.]", cta: "Explore CO2 Laser Treatment", alt: "The clinic's CO2 laser device", image: { src: "/images/hubs/laser/co2-laser-treatment.webp", alt: "Detail of an inactive fractional CO2 laser handpiece on its articulated arm" } },
       { group: "Resurfacing, Scars & Pigmentation", title: "Pico Laser Treatment", text: "Delivers energy in extremely short pulses, measured in picoseconds. It may be used for certain types of pigmentation and for tattoo removal.", tbc: "[Confirm device model and approved uses.]", cta: "Explore Pico Laser Treatment", alt: "The clinic's pico laser device", image: { src: "/images/hubs/laser/pico-laser-treatment.webp", alt: "Unbranded pico laser console and handheld applicator in a treatment room" } },
       { group: "Resurfacing, Scars & Pigmentation", title: "Carbon Laser Treatment", text: "A thin carbon lotion is applied to the skin and then treated with a laser. It is mainly used for oily skin, enlarged pores and dullness.", tbc: "[Confirm device and that this is a separate service from Pico.]", cta: "Explore Carbon Laser Treatment", alt: "Carbon laser treatment setup", image: { src: "/images/hubs/laser/carbon-laser-treatment.webp", alt: "Clinician brushing a thin cosmetic charcoal mask onto a cheek" } },
-      { group: "Resurfacing, Scars & Pigmentation", title: "RF Microneedling (MNRF)", slug: "rf-microneedling", text: "Combines microneedling with radiofrequency heat beneath the surface to improve scars and texture. It carries a lower risk of colour change than some ablative lasers, which can make it a better fit for brown skin.", cta: "Explore RF Microneedling (MNRF)", alt: "RF microneedling handpiece", image: { src: "/images/hubs/laser/rf-microneedling-mnrf.webp", alt: "RF microneedling pen with unopened cartridge on a sterile tray" } },
+      { group: "Resurfacing, Scars & Pigmentation", title: "RF Microneedling (MNRF)", slug: "rf-microneedling", text: "Combines microneedling with radiofrequency heat beneath the surface to improve acne scars, open pores and texture. It is also called MNRF (microneedle radiofrequency). It carries a lower risk of colour change than some ablative lasers, which can make it a better fit for brown skin.", cta: "Explore RF Microneedling", alt: "RF microneedling handpiece", image: { src: "/images/hubs/laser/rf-microneedling-mnrf.webp", alt: "RF microneedling pen with unopened cartridge on a sterile tray" } },
       { group: "Skin Tightening", title: "HIFU Treatment", text: "High-intensity focused ultrasound sends heat into the deeper layers beneath the skin while leaving the surface intact. It is used for mild to moderate laxity of the face and neck. Results build gradually and are modest compared with surgery.", cta: "Explore HIFU Treatment", alt: "The clinic's HIFU device", image: { src: "/images/hubs/laser/hifu-treatment.webp", alt: "Ultrasound skin tightening handpiece against the jawline" } },
       { group: "Skin Tightening", title: "RF Skin Tightening", slug: "radiofrequency-skin-treatment", text: "Radiofrequency heats the tissue beneath the skin to encourage collagen and gentle tightening. It usually involves a series of sessions, with little or no downtime.", cta: "Explore RF Skin Tightening", alt: "Radiofrequency skin tightening device", image: { src: "/images/hubs/laser/rf-skin-tightening.webp", alt: "Radiofrequency applicator held against the lower cheek" } },
     ],
@@ -83,7 +83,7 @@ export const laserHub: HubContent = {
   },
   approach: {
     title: "Laser Care at Virtue",
-    text: "Laser and device treatments are planned by [Dr. Deepak Raj, Consultant Dermatologist – verify] and performed by [who performs the sessions – verify]. The clinic uses [list verified devices and models].",
+    text: "Laser and device treatments are planned by Dr. Abinaya RM, Consultant Dermatologist [qualification – verify] and performed by [who performs the sessions – verify]. The clinic uses [list verified devices and models].",
   },
   faqTitle: "Frequently Asked Questions About Laser Treatments",
   faqs: [
@@ -91,7 +91,7 @@ export const laserHub: HubContent = {
     { q: "Do laser treatments hurt?", a: "Most people feel heat, snapping or tingling. Comfort depends on the device and the area. [Confirm whether numbing cream or cooling is used.]" },
     { q: "Can I have laser treatment if I have a tan?", a: "Usually not straight away. A recent tan increases the risk of pigment changes, so treatment is often postponed until the tan fades." },
     { q: "Which is better for acne scars: CO2 laser or RF microneedling?", a: "It depends on the scar type, your skin tone and how much downtime you can manage. CO2 laser can give stronger resurfacing but needs longer recovery and carries a higher risk of colour change in brown skin. RF microneedling has a lower colour-change risk." },
-    { q: "What is the difference between MNRF and RF microneedling?", a: "Both deliver radiofrequency through fine needles. [Clinic to confirm how its MNRF service differs from RF microneedling, or merge the two pages.]" },
+    { q: "Is MNRF the same as RF microneedling?", a: "Yes. MNRF (microneedle radiofrequency) is another name for RF microneedling. Both deliver radiofrequency heat through fine needles into the skin." },
     { q: "Is HIFU the same as a facelift?", a: "No. HIFU is non-surgical and gives modest tightening that develops over months. A surgical facelift gives a stronger, longer-lasting lift but involves surgery and recovery." },
   ],
   cta: {

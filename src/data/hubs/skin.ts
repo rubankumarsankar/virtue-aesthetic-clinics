@@ -16,7 +16,7 @@ export const skinHub: HubContent = {
     bookLabel: "Book a Skin Consultation",
     servicesLabel: "View All 11 Skin Services",
     // Spec: do not publish the reviewer line until the reviewer and date are confirmed. When confirmed, set e.g.
-    // revline: "Medically reviewed by Dr. Deepak Raj, MD (DVL), Consultant Dermatologist · Last reviewed 28 Nov 2026",
+    // revline: "Medically reviewed by Dr. Abinaya RM [qualification – verify], Consultant Dermatologist · Last reviewed 28 Nov 2026",
     image: { src: "/images/hubs/skin/hero-v2.webp", alt: "Dermatologist examining a patient’s cheek with a dermatoscope" },
     imageAlt: "Dermatologist examining a patient's skin at Virtue Clinic",
     tint: "linear-gradient(120deg,#B9D3CD 0%,#6FA39B 60%,#316863 100%)",
@@ -51,7 +51,7 @@ export const skinHub: HubContent = {
       { group: "Medical Skin Conditions", title: "Eczema Treatment", text: "Eczema causes dry, itchy and inflamed skin that can flare and settle. Treatment aims to control symptoms, reduce flare-ups and identify triggers.", cta: "Explore Eczema Treatment", alt: "Dermatologist examining skin on the arm", image: { src: "/images/hubs/skin/eczema-treatment.webp", alt: "Clinician examining a dry eczema patch on the arm" } },
       { group: "Medical Skin Conditions", title: "Psoriasis Treatment", text: "Psoriasis is a long-term condition that causes raised, scaly patches. It is not contagious. Treatment depends on its type, severity and location, and aims to keep symptoms under control.", cta: "Explore Psoriasis Treatment", alt: "Clinical skin examination", image: { src: "/images/hubs/skin/psoriasis-treatment.webp", alt: "Clinician examining a scaly psoriasis plaque on the elbow" } },
       { group: "Medical Skin Conditions", title: "Vitiligo Treatment", text: "Vitiligo causes white patches where the skin has lost its pigment. The doctor assesses the pattern and extent of the patches before discussing options to make them less visible or restore some colour.", cta: "Explore Vitiligo Treatment", alt: "Dermatologist assessing skin pigment", image: { src: "/images/hubs/skin/vitiligo-treatment.webp", alt: "Clinician examining vitiligo patches on the back of a hand" } },
-      { group: "Medical Skin Conditions", title: "Wart Removal", text: "Warts are skin growths caused by the human papillomavirus (HPV). The doctor first confirms the growth is a wart, then discusses removal options based on its size, number and location.", cta: "Explore Wart Removal", alt: "Dermatologist examining a skin growth", image: { src: "/images/hubs/skin/wart-removal.webp", alt: "Clinician examining a raised finger wart with a dermatoscope" } },
+      { group: "Medical Skin Conditions", title: "Wart & Skin Tag Removal", slug: "wart-skin-tag-removal", text: "Warts are contagious skin growths caused by the human papillomavirus (HPV); skin tags are harmless, soft flaps of skin that often appear in skin folds. The doctor first confirms what the growth is, then discusses removal options based on its size, number and location.", cta: "Explore Wart & Skin Tag Removal", alt: "Dermatologist examining a skin growth", image: { src: "/images/hubs/skin/wart-removal.webp", alt: "Clinician examining a raised finger wart with a dermatoscope" } },
     ],
   },
   assess: {
@@ -84,7 +84,7 @@ export const skinHub: HubContent = {
   },
   approach: {
     title: "Skin Care at Virtue",
-    text: "Skin consultations are led by [Dr. Deepak Raj, Consultant Dermatologist, MD (DVL) – verify]. Plans start with a diagnosis and may combine prescription treatment with in-clinic procedures where suitable.",
+    text: "Skin consultations are led by Dr. Abinaya RM, Consultant Dermatologist [qualification – verify]. Plans start with a diagnosis and may combine prescription treatment with in-clinic procedures where suitable.",
   },
   faqTitle: "Frequently Asked Questions About Skin Treatments",
   faqs: [

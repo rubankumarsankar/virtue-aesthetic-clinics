@@ -135,7 +135,8 @@ export default function Journey() {
               ))}
             </div>
 
-            <div ref={viewportRef} className="jn-viewport">
+            {/* Scrollable on small screens: focusable so keyboard users can scroll it too. */}
+            <div ref={viewportRef} className="jn-viewport" tabIndex={0} role="region" aria-label="Your treatment journey, step by step">
               <div ref={railRef} className="jn-rail">
                 {journeySteps.map((s, i) => (
                   <article

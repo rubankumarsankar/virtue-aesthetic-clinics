@@ -9,16 +9,23 @@ export { hairHub, laserHub, rejuvenationHub, skinHub };
 export const hubs = [skinHub, hairHub, laserHub, rejuvenationHub];
 
 export const BODY_CONTOURING_PATH = "/treatments/body-contouring";
+/** Lipolysis has its own page outside the hubs (page brief: /treatments/lipolysis-treatment/). */
+export const LIPOLYSIS_PATH = "/treatments/lipolysis-treatment";
+export const DOUBLE_CHIN_PATH = "/treatments/double-chin-reduction";
+/** Standalone Body & Face Contouring pages (no hub). */
+export const contouringPaths = new Set([BODY_CONTOURING_PATH, LIPOLYSIS_PATH, DOUBLE_CHIN_PATH]);
 
 /** Service title → canonical display data for visual cross-links. */
 export const serviceCatalog: Record<string, HubService> = Object.fromEntries(
   hubs.flatMap((hub) => hub.services.items.map((service) => [service.title, service] as const)),
 );
 
-/** Service title → page URL, across every hub (plus Body Contouring). */
+/** Service title → page URL, across every hub (plus the Body & Face Contouring pages). */
 export const serviceIndex: Record<string, string> = Object.fromEntries([
   ...hubs.flatMap((h) => h.services.items.map((s) => [s.title, serviceHref(h.path, s.title, s.slug)] as const)),
   ["Body Contouring", BODY_CONTOURING_PATH],
+  ["Lipolysis Treatment", LIPOLYSIS_PATH],
+  ["Double Chin Reduction", DOUBLE_CHIN_PATH],
 ]);
 
 export const hrefForService = (title: string) => serviceIndex[title] ?? "/treatments";

@@ -67,9 +67,12 @@ export async function insertEnquiry(e: Enquiry): Promise<number> {
 
 /* ---------- Admin data access (callers must authorise first) ---------- */
 
-export type EnquiryFilters = { source?: EnquirySource; status?: EnquiryStatus; q?: string; limit?: number };
+export type EnquiryFilters = { source?: EnquirySource; status?: EnquiryStatus; q?: string; limit?: number; page?: number };
 
-export async function listEnquiries({ source, status, q, limit = 200 }: EnquiryFilters): Promise<EnquiryRecord[]> {
+export const ENQUIRY_PAGE_SIZE = 50;
+
+/** One page of enquiries (newest first) plus the total matching the filters, for paging. */
+export async function listEnquiries({ source, status, q, limit = ENQUIRY_PAGE_SIZE, page = 1 }: EnquiryFilters): Promise<{ rows: EnquiryRecord[]; total: number }> {
   const where: string[] = [];
   const args: (string | number)[] = [];
   if (source) {
@@ -86,11 +89,14 @@ export async function listEnquiries({ source, status, q, limit = 200 }: EnquiryF
     args.push(like, like, like, like);
   }
   const safeLimit = Math.min(Math.max(Math.trunc(limit), 1), 500);
-  const rows = await query<EnquiryRow>(
-    `SELECT * FROM enquiries ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY created_at DESC, id DESC LIMIT ${safeLimit}`,
-    args,
-  );
-  return rows.map(toRecord);
+  const safePage = Math.max(Math.trunc(page) || 1, 1);
+  const offset = (safePage - 1) * safeLimit;
+  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const [rows, [count]] = await Promise.all([
+    query<EnquiryRow>(`SELECT * FROM enquiries ${whereSql} ORDER BY created_at DESC, id DESC LIMIT ${safeLimit} OFFSET ${offset}`, args),
+    query<RowDataPacket & { n: number }>(`SELECT COUNT(*) AS n FROM enquiries ${whereSql}`, args),
+  ]);
+  return { rows: rows.map(toRecord), total: Number(count?.n ?? 0) };
 }
 
 export async function updateEnquiry(id: number, status: EnquiryStatus, adminNotes: string | null): Promise<void> {

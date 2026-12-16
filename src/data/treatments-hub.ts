@@ -52,6 +52,7 @@ export const treatmentUrls: Record<string, string> = {
   "Skin Boosters": "/treatments/skin-rejuvenation/skin-boosters",
   "Botox (Anti-Wrinkle Injections)": "/treatments/skin-rejuvenation/botox-treatment",
   "Dermal Fillers": "/treatments/skin-rejuvenation/dermal-fillers",
+  "IV Glutathione": "/treatments/skin-rejuvenation/iv-glutathione",
   "Thread Lift": "/treatments/skin-rejuvenation/thread-lift",
   "Anti-Aging Treatments": "/treatments/skin-rejuvenation/anti-aging-treatments",
   "Skin Tightening & Lifting": "/treatments/skin-rejuvenation/skin-tightening-lifting",
@@ -62,17 +63,8 @@ export const treatmentUrls: Record<string, string> = {
   "Celebrity Age Reversal": "/treatments/skin-rejuvenation/celebrity-age-reversal",
   // Body & Face Contouring (standalone pages, no hub)
   "Body Contouring": "/treatments/body-contouring",
-  "Lipolysis Treatment": "/treatments/body-contouring",
-  "Double Chin Reduction": "/treatments/body-contouring",
-};
-
-/**
- * Interim targets while a renamed service still lives at its earlier URL. Used only when the brief's URL is not
- * built yet; delete an entry once the hub data moves the service to its new slug.
- */
-export const interimTreatmentUrls: Record<string, string> = {
-  "Wart & Skin Tag Removal": "/treatments/skin/wart-removal",
-  "Skin Tightening & Lifting": "/treatments/skin-rejuvenation/skin-tightening",
+  "Lipolysis Treatment": "/treatments/lipolysis-treatment",
+  "Double Chin Reduction": "/treatments/double-chin-reduction",
 };
 
 export type HubCategoryCard = {

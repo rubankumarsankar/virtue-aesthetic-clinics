@@ -23,7 +23,7 @@ export default function HubApproach({ title, text }: { title: string; text: stri
             </p>
           </div>
           <Link className="hb-aplink" href="/#doctors">
-            View Dr. Deepak Raj&apos;s profile <ArrowRight size={16} />
+            View Dr. Abinaya RM&apos;s profile <ArrowRight size={16} />
           </Link>
         </div>
       </div>

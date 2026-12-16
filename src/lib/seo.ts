@@ -40,12 +40,16 @@ export const absoluteUrl = (path = "/") => new URL(path, `${siteConfig.url}/`).t
 export const liveRoutes = new Set([
   "/",
   "/contact",
+  "/about",
+  "/doctors",
   "/treatments",
   "/treatments/skin",
   "/treatments/hair",
   "/treatments/laser",
   "/treatments/skin-rejuvenation",
   "/treatments/body-contouring",
+  "/treatments/lipolysis-treatment",
+  "/treatments/double-chin-reduction",
   ...servicePagePaths,
 ]);
 const normalise = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
@@ -76,8 +80,8 @@ export function clinicSchema(services: readonly PublicService[]): Thing {
     "@id": ids.clinic,
     name: clinic.name,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/images/logo.png"),
-    image: [absoluteUrl("/images/generated/treatments-consultation.png"), absoluteUrl("/images/logo.png")],
+    logo: absoluteUrl("/images/brand/logo.png"),
+    image: [absoluteUrl("/images/features/categories/treatments-consultation.webp"), absoluteUrl("/images/brand/logo.png")],
     description: siteConfig.description,
     medicalSpecialty: "Dermatology",
     isAcceptingNewPatients: true,

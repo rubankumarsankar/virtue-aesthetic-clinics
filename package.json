@@ -10,7 +10,6 @@
     "admin:hash": "node scripts/hash-password.mts"
   },
   "dependencies": {
-    "motion": "^14.14.0",
     "mysql2": "^3.24.6",
     "next": "16.4.6",
     "react": "19.3.0",

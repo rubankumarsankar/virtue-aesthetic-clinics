@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -12,7 +13,8 @@ const scrypt = promisify(scryptCb) as (password: string, salt: Buffer, keylen: n
 export const SESSION_COOKIE = "vac_admin";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 
-export type AdminSession = { username: string; expiresAt: number };
+/** `v` is the account's session_version when the session was created; bumping it revokes every older session. */
+export type AdminSession = { username: string; expiresAt: number; v: number };
 
 function secret(): Buffer {
   const s = process.env.ADMIN_SESSION_SECRET;
@@ -36,9 +38,9 @@ function decode(token: string | undefined): AdminSession | null {
   if (!safeEqual(Buffer.from(signature), Buffer.from(sign(payload)))) return null;
   try {
     const session = JSON.parse(Buffer.from(payload, "base64url").toString()) as Partial<AdminSession>;
-    if (typeof session.username !== "string" || typeof session.expiresAt !== "number") return null;
+    if (typeof session.username !== "string" || typeof session.expiresAt !== "number" || typeof session.v !== "number") return null;
     if (session.expiresAt < Date.now()) return null;
-    return { username: session.username, expiresAt: session.expiresAt };
+    return { username: session.username, expiresAt: session.expiresAt, v: session.v };
   } catch {
     return null;
   }
@@ -88,9 +90,19 @@ export async function verifyCredentials(username: string, password: string): Pro
   return safeEqual(Buffer.from(email), Buffer.from(envUser)) && passOk ? envUser : null;
 }
 
+type AccountState = RowDataPacket & { is_active: number; session_version: number };
+const accountState = async (email: string) =>
+  (await query<AccountState>("SELECT is_active, session_version FROM admin_users WHERE email = ? LIMIT 1", [email]))[0];
+
 export async function createSession(username: string): Promise<void> {
   const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
-  (await cookies()).set(SESSION_COOKIE, encode({ username, expiresAt }), {
+  let v = 0; // 0 = signed in with the .env.local fallback while the database was down
+  try {
+    v = (await accountState(username))?.session_version ?? 0;
+  } catch (error) {
+    console.error("[auth] could not read session_version:", error);
+  }
+  (await cookies()).set(SESSION_COOKIE, encode({ username, expiresAt, v }), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -99,16 +111,42 @@ export async function createSession(username: string): Promise<void> {
   });
 }
 
+/** Signs out everywhere: bumps the account's session_version so copies of the cookie stop working too. */
 export async function destroySession(): Promise<void> {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  const session = decode(jar.get(SESSION_COOKIE)?.value);
+  if (session) {
+    try {
+      await execute("UPDATE admin_users SET session_version = session_version + 1 WHERE email = ?", [session.username]);
+    } catch (error) {
+      console.error("[auth] could not revoke sessions on logout:", error);
+    }
+  }
+  jar.delete(SESSION_COOKIE);
 }
 
-export async function getAdminSession(): Promise<AdminSession | null> {
+/**
+ * The signed-in admin, or null. Besides the signature and expiry, the account must still be active and its
+ * session_version must match the token (logout and deactivation revoke sessions). If the database is
+ * unreachable the signed token is accepted, so the owner is not locked out; admin data needs the database anyway.
+ * Cached per request, so layouts, pages and actions share one lookup.
+ */
+export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
   // Mark this as request-time work before decode() compares the expiry with Date.now();
   // otherwise Cache Components flags the clock read during prerendering.
   await connection();
-  return decode((await cookies()).get(SESSION_COOKIE)?.value);
-}
+  const session = decode((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!session) return null;
+  try {
+    const account = await accountState(session.username);
+    if (account) return account.is_active === 1 && account.session_version === session.v ? session : null;
+    // No row: only a session created through the .env.local fallback (v = 0) for the configured admin is valid.
+    return session.v === 0 && session.username === process.env.ADMIN_USERNAME?.trim().toLowerCase() ? session : null;
+  } catch (error) {
+    console.error("[auth] could not verify the session against admin_users:", error);
+    return session;
+  }
+});
 
 /** Data Access Layer guard — call at the top of every admin read and every admin Server Action. */
 export async function requireAdmin(): Promise<AdminSession> {

@@ -11,6 +11,11 @@ const careTeam = (dermatologist: string, cosmetologist: string): ServiceDetail["
 /** Laser & Energy-Based service pages, keyed by URL slug. */
 export const laserDetails: Record<string, ServiceDetail> = {
   "laser-hair-reduction": {
+    meta: {
+      title: "Laser Hair Removal in Ambattur | Planned for Your Skin Tone",
+      description: "Tired of shaving or waxing? Learn how laser hair reduction works on Indian skin, the sessions needed and what to expect, in Ambattur.",
+    },
+    schema: { name: "Laser hair removal", alternateName: "Laser hair reduction" },
     hero: {
       kicker: "A More Considered Approach to Hair Reduction",
       words: [["Laser"], ["Hair"], ["Removal", true], ["in"], ["Ambattur"]],
@@ -107,6 +112,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "laser-tattoo-removal": {
+    meta: {
+      title: "Laser Tattoo Removal in Ambattur | Sessions & Results",
+      description: "Regret a tattoo? Learn how laser tattoo removal works, how many sessions your ink may need and realistic results, in Ambattur.",
+    },
+    schema: { type: "procedure", name: "Laser tattoo removal" },
     hero: {
       kicker: "Explore Your Tattoo Removal Options",
       words: [["Laser"], ["Tattoo"], ["Removal", true], ["in"], ["Ambattur"]],
@@ -192,6 +202,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "co2-laser-treatment": {
+    meta: {
+      title: "CO2 Laser Treatment in Ambattur | Scars, Texture & Recovery",
+      description: "Acne scars or rough texture? Learn what CO2 laser resurfacing can do, recovery time and the risks for brown skin, before booking in Ambattur.",
+    },
+    schema: { name: "Fractional CO2 laser resurfacing" },
     hero: {
       kicker: "Explore CO2 Laser Treatment",
       words: [["CO2"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -216,6 +231,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Uses and limits",
         title: "What CO2 Laser Can and Cannot Do",
         text: "The Acne Scar page explains how scar type decides the treatment. CO2 is often one part of a plan.",
+        links: { "Acne Scar page": "Acne Scar Treatment", "surgical or injury scars": "Scar Revision", "Keloid or thick raised scars": "Scar Revision" },
         headers: ["May help", "Limited or not suitable"],
         rows: [
           ["Rolling and boxcar acne scars", "Deep ice-pick scars (often need other procedures first)"],
@@ -298,6 +314,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "pico-laser-treatment": {
+    meta: {
+      title: "Pico Laser Treatment in Ambattur | Pigmentation & Dark Spots",
+      description: "Stubborn dark spots, freckles or uneven pigment? Learn how Pico laser works, who it suits and how many sessions to expect, in Ambattur.",
+    },
+    schema: { name: "Picosecond laser treatment", procedureType: "NoninvasiveProcedure" },
     hero: {
       kicker: "Precision-Led Laser Assessment",
       words: [["Pico"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -342,6 +363,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
           ["Melasma", "Can improve, but tends to recur; used alongside creams and sun protection, never alone"],
           ["Uneven texture and enlarged pores", "Only if the clinic has a fractional (lens) handpiece [confirm]"],
         ],
+        links: { "post-inflammatory hyperpigmentation": "Pigmentation Treatment", Melasma: "Melasma Treatment" },
       },
       {
         type: "timeline",
@@ -382,6 +404,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "carbon-laser-treatment": {
+    meta: {
+      title: "Carbon Laser Treatment in Ambattur | Oily Skin & Pores",
+      description: "Oily skin, open pores or dullness? Learn how carbon laser treatment works, its downtime and suitability before booking in Ambattur.",
+    },
+    schema: { name: "Carbon laser peel", alternateName: "Carbon laser facial", procedureType: "NoninvasiveProcedure" },
     hero: {
       kicker: "Explore Carbon Laser Options",
       words: [["Carbon"], ["Laser"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -405,6 +432,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         side: true,
         kicker: "Suitability",
         title: "Who Carbon Laser Suits",
+        links: { "Acne Scar Treatment": "Acne Scar Treatment", "Painful, inflamed acne": "Acne Treatment" },
         headers: ["May help", "Needs a different treatment"],
         rows: [
           ["Oily skin and shine", "Acne scars (see Acne Scar Treatment)"],
@@ -458,6 +486,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "rf-microneedling": {
+    meta: {
+      title: "RF Microneedling (MNRF) in Ambattur | Acne Scars & Pores",
+      description: "Acne scars, open pores or uneven texture? Learn how RF microneedling (MNRF) works, downtime and suitability for brown skin, in Ambattur.",
+    },
+    schema: { name: "Radiofrequency microneedling", alternateName: "MNRF" },
     hero: {
       kicker: "Understand RF Microneedling",
       words: [["RF"], ["Microneedling"], ["(MNRF)", true], ["in"], ["Ambattur"]],
@@ -487,6 +520,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
           "Mild skin laxity and fine lines",
           "Sometimes combined with other procedures such as subcision or CO2 laser for deeper scars",
         ],
+        links: { "Acne Scar Treatment": "Acne Scar Treatment", "CO2 laser": "CO2 Laser Treatment" },
       },
       {
         type: "table",
@@ -544,6 +578,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "hifu-treatment": {
+    meta: {
+      title: "HIFU Treatment in Ambattur | Non-Surgical Face Tightening",
+      description: "Mild sagging on the face or neck? Learn what HIFU can and cannot do, how results build and who it suits, before booking in Ambattur.",
+    },
+    schema: { name: "High-intensity focused ultrasound (HIFU) skin tightening", procedureType: "NoninvasiveProcedure" },
     hero: {
       kicker: "Understand Non-Surgical Skin Lifting",
       words: [["HIFU"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -630,6 +669,11 @@ export const laserDetails: Record<string, ServiceDetail> = {
   },
 
   "radiofrequency-skin-treatment": {
+    meta: {
+      title: "RF Skin Tightening in Ambattur | Little or No Downtime",
+      description: "Loose skin but no time for downtime? Learn how radiofrequency skin tightening works, sessions needed and realistic results, in Ambattur.",
+    },
+    schema: { type: "procedure", name: "Radiofrequency skin tightening" },
     hero: {
       kicker: "Explore Radiofrequency Skin Treatment",
       words: [["RF"], ["Skin"], ["Tightening", true], ["in"], ["Ambattur"]],
@@ -658,7 +702,9 @@ export const laserDetails: Record<string, ServiceDetail> = {
           ["Main use", "Mild laxity, crepey skin, maintenance", "Mild to moderate sagging of face and neck", "Acne scars, pores, texture, some tightening"],
           ["Sessions", "A course of several", "Usually one", "Usually 3–4"],
           ["Downtime", "None to a few hours", "Little", "1–3 days of redness"],
+          ["Read more", "This page", "HIFU Treatment", "RF Microneedling (MNRF)"],
         ],
+        links: { "HIFU Treatment": "HIFU Treatment", "RF Microneedling (MNRF)": "RF Microneedling (MNRF)" },
       },
       {
         type: "table",

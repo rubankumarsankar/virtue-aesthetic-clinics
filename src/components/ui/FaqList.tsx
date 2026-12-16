@@ -2,12 +2,18 @@ import type { ReactNode } from "react";
 
 type Faq = { q: string; a: ReactNode };
 
-/** Native <details> FAQ list: opens without JavaScript, animates where ::details-content is supported. */
-export default function FaqList({ faqs }: { faqs: readonly Faq[] }) {
+type Props = {
+  faqs: readonly Faq[];
+  /** Native details-group name: only one answer in the group can remain open. */
+  groupName?: string;
+};
+
+/** Native exclusive accordion: opening one answer closes the previously open answer. */
+export default function FaqList({ faqs, groupName = "faq-accordion" }: Props) {
   return (
     <div className="cv-qas">
       {faqs.map((f) => (
-        <details key={f.q} className="cv-qa rv">
+        <details key={f.q} name={groupName} className="cv-qa rv">
           <summary>
             {f.q}
             <span className="pm" aria-hidden="true">

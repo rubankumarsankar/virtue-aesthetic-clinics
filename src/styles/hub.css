@@ -77,14 +77,34 @@
 .hb-aplink{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:all .3s}
 .hb-aplink:hover{background:#fff;color:#173532}
 
-/* closing CTA with pulsing rings */
-.hb-cta{position:relative;overflow:hidden;background:#316863;color:#fff;border-radius:48px;padding:100px 32px;text-align:center}
-.hb-pulse{position:absolute;width:640px;height:640px;left:50%;top:50%;margin:-320px 0 0 -320px;pointer-events:none}
-.hb-pulse span{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);animation:hbRing 3s ease-out infinite}
-.hb-pulse span:nth-child(2){animation-delay:1s}.hb-pulse span:nth-child(3){animation-delay:2s}
-@keyframes hbRing{0%{transform:scale(.5);opacity:.6}100%{transform:scale(1.8);opacity:0}}
-.hb-cta-ghost{padding:0 26px;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);background:transparent}
-.hb-cta-ghost:hover{background:#fff;color:#173532}
+/* closing CTA: editorial message + consultation assurance panel */
+.hb-cta-wrap{padding:0 16px 16px}
+.hb-cta{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#173532 0%,#24504B 58%,#316863 100%);color:#fff;border-radius:48px;padding:clamp(48px,7vw,96px);box-shadow:0 34px 90px -58px rgba(15,38,36,.9)}
+.hb-cta::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.hb-cta-glow{position:absolute;z-index:-1;width:620px;height:620px;right:-230px;top:-270px;border-radius:50%;background:radial-gradient(circle,rgba(217,185,138,.28),rgba(217,185,138,0) 68%);pointer-events:none}
+.hb-cta-mark{position:absolute;right:-28px;bottom:-84px;z-index:-1;font:400 340px/.8 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);transform:rotate(-7deg);pointer-events:none}
+.hb-cta-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(42px,7vw,96px);align-items:center}
+.hb-cta-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:760px}
+.hb-cta-kicker{display:flex;align-items:center;gap:14px;color:#D9B98A;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.hb-cta-kicker span{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(217,185,138,.48);border-radius:50%;font:400 16px var(--display)}
+.hb-cta-kicker i{width:44px;height:1px;background:rgba(217,185,138,.55)}
+.hb-cta-kicker b{font-weight:600}
+.hb-cta-copy h2{font-size:clamp(44px,5.2vw,76px);line-height:.98;color:#fff;max-width:780px;text-wrap:balance}
+.hb-cta-copy>p{font-size:clamp(17px,1.35vw,20px);line-height:1.72;color:#C9DBD7;max-width:660px;text-wrap:pretty}
+.hb-cta-extra{color:#fff;font-weight:600;font-size:15px;text-underline-offset:6px}
+.hb-cta-card{position:relative;display:flex;flex-direction:column;gap:20px;padding:32px;border-radius:28px;background:rgba(238,244,242,.96);color:#173532;box-shadow:0 28px 70px -40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.8)}
+.hb-cta-card::before{content:"";position:absolute;left:32px;right:32px;top:0;height:3px;background:linear-gradient(90deg,#D9B98A,rgba(217,185,138,0));border-radius:0 0 99px 99px}
+.hb-cta-card-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#316863}
+.hb-cta-card h3{font:400 clamp(27px,2.2vw,34px)/1.08 var(--display);text-wrap:balance}
+.hb-cta-card ul{list-style:none;margin:0;padding:4px 0 2px;display:flex;flex-direction:column;gap:11px}
+.hb-cta-card li{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600;color:#34514E}
+.hb-cta-card li span{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:50%;background:#DCE9E6;color:#173532}
+.hb-cta-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+.hb-cta-actions .btn{white-space:nowrap}
+.hb-cta-ghost{padding:0 22px;color:#173532;box-shadow:inset 0 0 0 1.5px #9CB8B3;background:transparent}
+.hb-cta-ghost:hover{background:#173532;color:#fff;box-shadow:none}
+.hb-cta-note{font-size:12px;line-height:1.5;color:#627A77}
+@media (prefers-reduced-motion:no-preference){.hb-cta-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.hb-cta:hover .hb-cta-card{transform:translateY(-5px);box-shadow:0 38px 80px -42px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.8)}}
 
 /* treatments hub: category cards */
 .hb-cat{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 24px 50px -44px rgba(23,53,50,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
@@ -151,9 +171,6 @@
 .hb-vstep p{font-size:15px;line-height:1.65;color:#4A5F5C}
 .hb-snum{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px #DCE9E6;display:grid;place-items:center;font:400 21px var(--display);margin-bottom:8px;transition:all .4s}
 .hb-snum.first,.hb-vstep:hover .hb-snum{background:#173532;color:#D9B98A}
-.hb-risk{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:20px;background:#fff;border:1.5px solid #DCE9E6}
-.hb-rk{width:38px;height:38px;border-radius:12px;background:#FCEBDF;color:#8A3B12;display:grid;place-items:center;flex:none}
-.hb-risk p{font-size:15px;line-height:1.6}
 
 /* responsive */
 @media (max-width:960px){
@@ -174,7 +191,10 @@
   .hb-ctable tr{border-top:8px solid #EEF4F2;padding:8px 0}
   .hb-ctable td{border:0;padding:8px 20px}
   .hb-ctable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5F7471;margin-bottom:6px}
-  .hb-cta{padding:72px 22px;border-radius:32px}
+  .hb-cta{padding:64px 36px;border-radius:36px}
+  .hb-cta-grid{grid-template-columns:minmax(0,1fr);gap:42px}
+  .hb-cta-copy{max-width:720px}
+  .hb-cta-mark{font-size:280px}
 }
 @media (max-width:640px){
   .hb-grid3,.hb-grid2{grid-template-columns:minmax(0,1fr)}
@@ -182,7 +202,14 @@
   .hb-assess-visual{height:360px}
   .hb-assess-media{inset:0 40px 60px 0}
   .hb-lensbadge{width:160px;height:160px;border-width:6px}
-  .hb-pulse{width:420px;height:420px;margin:-210px 0 0 -210px}
+  .hb-cta-wrap{padding-inline:10px}
+  .hb-cta{padding:48px 22px;border-radius:28px}
+  .hb-cta-copy{gap:19px}
+  .hb-cta-copy h2{font-size:clamp(39px,12vw,54px)}
+  .hb-cta-card{padding:26px 20px;border-radius:22px}
+  .hb-cta-actions{flex-direction:column;align-items:stretch}
+  .hb-cta-actions .btn{width:100%;justify-content:space-between}
+  .hb-cta-mark{display:none}
 }
  
 /* how a consultation works (dark band, three steps joined by a line) */

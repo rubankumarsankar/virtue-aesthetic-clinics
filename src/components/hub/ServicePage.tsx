@@ -15,6 +15,7 @@ import HubFaq from "./HubFaq";
 import HubCta from "./HubCta";
 import ServiceDetailSections from "./ServiceDetailSections";
 import { findServiceDetail } from "@/data/service-details";
+import type { ServiceDetail } from "@/data/service-details/types";
 import { clinic } from "@/data/site";
 
 /** Strip "[… verify]" notes from text that goes into metadata and structured data. */
@@ -25,11 +26,56 @@ const tints = ["linear-gradient(160deg,#B9D3CD,#5A8F87)", "linear-gradient(160de
 /** `generateStaticParams` for a hub's `[service]` route: one page per service in the hub's data file. */
 export const serviceStaticParams = (hub: HubContent) => hubServiceEntries(hub).map(({ slug }) => ({ service: slug }));
 
+/** Workbook title tag and description; `noindex` pages stay out of search until signed off. */
+export const detailMetadata = (meta: NonNullable<ServiceDetail["meta"]>, path: string): Metadata => ({
+  ...pageMetadata({ title: meta.title, description: meta.description, path, absoluteTitle: true }),
+  ...(meta.noindex && { robots: { index: false, follow: true } }),
+});
+
+/** Structured data for a long-form page, following the brief's schema notes (see `ServiceDetail.schema`). */
+export function detailJsonLd(
+  detail: ServiceDetail,
+  page: { path: string; name: string; description: string; crumbs: { name: string; path: string }[] },
+) {
+  const pageUrl = absoluteUrl(page.path);
+  const sc = detail.schema ?? {};
+  const type = sc.type ?? "procedure";
+  const possibleTreatment = detail.blocks.flatMap((b) => {
+    if (b.type !== "table" || !b.kicker.toLowerCase().startsWith("treatment")) return [];
+    // Use the "Treatment" column when the first one only numbers the steps.
+    const col = Math.max(0, b.headers.findIndex((h) => h.toLowerCase() === "treatment"));
+    return b.rows.map((r) => ({ "@type": "MedicalTherapy", name: clean(r[col]) }));
+  });
+  const main =
+    type === "none"
+      ? undefined
+      : {
+          "@type": { procedure: "MedicalProcedure", condition: "MedicalCondition", service: "Service" }[type],
+          "@id": `${pageUrl}#${type}`,
+          name: sc.name ?? page.name,
+          ...(sc.alternateName && { alternateName: sc.alternateName }),
+          ...(type === "procedure" && sc.procedureType && { procedureType: `https://schema.org/${sc.procedureType}` }),
+          ...(type === "condition" && possibleTreatment.length > 0 && { possibleTreatment }),
+          ...(type === "service" && { serviceType: sc.serviceType ?? sc.name ?? page.name, provider: { "@id": absoluteUrl("/#clinic") } }),
+          description: page.description,
+          url: pageUrl,
+        };
+  const webPage = { ...webPageSchema({ path: page.path, name: page.name, description: page.description }), ...(main && { mainEntity: { "@id": main["@id"] } }) };
+  return graph(
+    webPage,
+    breadcrumbSchema(page.crumbs),
+    ...(main ? [main] : []),
+    ...(sc.faq === false ? [] : [faqSchema(detail.faqs.map((f) => ({ q: f.q, a: clean(f.a) })), pageUrl)]),
+  );
+}
+
 const truncate = (s: string, max = 158) => (s.length <= max ? s : `${s.slice(0, s.lastIndexOf(" ", max - 1))}…`);
 
 export function serviceMetadata(hub: HubContent, slug: string): Metadata {
   const s = findHubService(hub, slug);
   if (!s) return {};
+  const meta = findServiceDetail(hub.path, slug)?.meta;
+  if (meta) return detailMetadata(meta, `${hub.path}/${slug}`);
   return pageMetadata({
     title: `${s.title} in Ambattur`,
     description: truncate(clean(s.text)),
@@ -94,20 +140,17 @@ export default async function ServicePage({ hub, params }: { hub: HubContent; pa
     return (
       <>
         <JsonLd
-          data={graph(
-            webPageSchema({ path, name: s.title, description }),
-            breadcrumbSchema([
+          data={detailJsonLd(detail, {
+            path,
+            name: s.title,
+            description: detail.meta ? detail.meta.description : description,
+            crumbs: [
               { name: "Home", path: "/" },
               { name: "Treatments", path: "/treatments" },
               { name: hub.name, path: hub.path },
               { name: s.title, path },
-            ]),
-            { "@type": "MedicalProcedure", "@id": `${pageUrl}#procedure`, name: s.title, description, url: pageUrl },
-            faqSchema(
-              detail.faqs.map((f) => ({ q: f.q, a: clean(f.a) })),
-              pageUrl,
-            ),
-          )}
+            ],
+          })}
         />
         <HubHero
           crumbs={crumbs}

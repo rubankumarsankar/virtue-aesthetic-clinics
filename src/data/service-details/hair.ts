@@ -3,6 +3,11 @@ import type { ServiceDetail } from "./types";
 /** Hair & Scalp service pages, keyed by URL slug. */
 export const hairDetails: Record<string, ServiceDetail> = {
   "hair-loss-treatment": {
+    meta: {
+      title: "Hair Fall Treatment in Ambattur | Find the Cause First",
+      description: "Losing more hair than usual? Get the cause of your hair fall or thinning assessed in Ambattur and a treatment plan that fits your pattern of hair loss.",
+    },
+    schema: { type: "condition", name: "Hair loss", alternateName: "Alopecia" },
     hero: {
       kicker: "Understand the Cause of Hair Fall",
       words: [["Hair"], ["Fall"], ["&"], ["Hair"], ["Loss"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -60,6 +65,12 @@ export const hairDetails: Record<string, ServiceDetail> = {
           ["PRP or hair boosters", "Early thinning, usually alongside medicine", "See the PRP and Hair Boosters pages"],
           ["Hair transplant or scalp micropigmentation", "Stable, advanced pattern loss", "See the Hair Transplant and SMP pages"],
         ],
+        links: {
+          PRP: "PRP Hair Treatment",
+          "hair boosters": "Hair Boosters (Mesotherapy & Exosomes)",
+          "Hair transplant": "Hair Transplant",
+          "scalp micropigmentation": "Scalp Micropigmentation",
+        },
       },
       {
         type: "table",
@@ -105,6 +116,11 @@ export const hairDetails: Record<string, ServiceDetail> = {
   },
 
   "prp-hair-treatment": {
+    meta: {
+      title: "PRP Hair Treatment in Ambattur | Suitability & Sessions",
+      description: "Thinning hair and wondering about PRP? Learn how PRP hair treatment works, who it may suit, sessions and what results to expect, in Ambattur.",
+    },
+    schema: { type: "procedure", name: "Platelet-rich plasma (PRP) therapy for hair loss" },
     hero: {
       kicker: "Explore PRP for Hair Concerns",
       words: [["PRP"], ["Hair"], ["Treatment", true], ["in"], ["Ambattur"]],
@@ -129,6 +145,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         kicker: "Suitability",
         title: "Who May Benefit From PRP and Who Should Avoid It",
         text: "Your doctor confirms the cause of hair loss first. PRP is not a replacement for treating a medical cause such as low iron or thyroid problems.",
+        links: { "cause of hair loss": "Hair Fall & Hair Loss Treatment", "Completely bald areas": "Hair Transplant" },
         headers: ["May suit", "Usually not suitable"],
         rows: [
           ["Early male or female pattern thinning", "Completely bald areas with a smooth, shiny scalp"],
@@ -189,6 +206,11 @@ export const hairDetails: Record<string, ServiceDetail> = {
   },
 
   "hair-boosters": {
+    meta: {
+      title: "Hair Boosters in Ambattur | Mesotherapy & Exosome Therapy",
+      description: "Thinning hair? Learn how hair boosters, including mesotherapy and exosome therapy, work, who they may suit and what results to expect, in Ambattur.",
+    },
+    schema: { name: "Hair booster treatment", alternateName: ["Scalp mesotherapy", "Exosome hair therapy"] },
     hero: {
       kicker: "Understand Hair Booster Treatments",
       words: [["Hair"], ["Boosters"], ["(Mesotherapy"], ["&"], ["Exosomes)", true], ["in"], ["Ambattur"]],
@@ -219,6 +241,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
           ["Evidence so far", "Most studied of the three; not everyone responds", "Small studies; formulas and protocols vary", "Early; few controlled studies"],
           ["Usual role", "Add-on to medical treatment", "Add-on to medical treatment", "Emerging add-on; discuss uncertainties"],
         ],
+        links: { PRP: "PRP Hair Treatment" },
         note: "Your doctor may recommend one of these, a combination, or medical treatment alone, depending on the cause and stage of hair loss.",
       },
       {
@@ -299,6 +322,11 @@ export const hairDetails: Record<string, ServiceDetail> = {
   },
 
   "hair-transplant": {
+    meta: {
+      title: "Hair Transplant in Ambattur | Candidacy, Method & Recovery",
+      description: "Considering a hair transplant? Find out if you are a candidate, how the procedure works, recovery time and realistic results, in Ambattur.",
+    },
+    schema: { name: "Hair transplant", procedureType: "SurgicalProcedure" },
     hero: {
       kicker: "A Hair Restoration Plan Starts with Assessment",
       words: [["Hair"], ["Transplant", true], ["in"], ["Ambattur"]],
@@ -412,6 +440,11 @@ export const hairDetails: Record<string, ServiceDetail> = {
   },
 
   "scalp-micropigmentation": {
+    meta: {
+      title: "Scalp Micropigmentation in Ambattur | Look of Fuller Hair",
+      description: "Want the look of a fuller hairline or denser hair without surgery? Learn how scalp micropigmentation works, results and touch-ups, in Ambattur.",
+    },
+    schema: { type: "procedure", name: "Scalp micropigmentation", alternateName: "SMP" },
     hero: {
       kicker: "A Non-Surgical Scalp Appearance Option",
       words: [["Scalp"], ["Micropigmentation", true], ["in"], ["Ambattur"]],
@@ -435,6 +468,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         side: true,
         kicker: "Suitability",
         title: "Who Scalp Micropigmentation Suits",
+        links: { "hair transplant": "Hair Transplant" },
         text: "SMP works best when the hair and scalp colours give enough contrast. Pigment shade is matched to your hair and skin tone at the consultation.",
         headers: ["Often suits", "May not suit"],
         rows: [

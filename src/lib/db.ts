@@ -76,9 +76,17 @@ const schema = [
     email VARCHAR(160) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
+    session_version INT UNSIGNED NOT NULL DEFAULT 1,
     last_login_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // Shared rate-limit counters (login lockout, enquiry limits): survive restarts and work across instances.
+  `CREATE TABLE IF NOT EXISTS rate_limits (
+    k VARCHAR(191) NOT NULL PRIMARY KEY,
+    hits INT UNSIGNED NOT NULL,
+    reset_at BIGINT NOT NULL,
+    INDEX idx_rate_limits_reset (reset_at)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
@@ -100,6 +108,19 @@ async function bootstrap(): Promise<void> {
 
   const pool = getPool();
   for (const statement of schema) await pool.query(statement);
+
+  // Migration for databases created before admin sessions became revocable.
+  const [cols] = await pool.query<RowDataPacket[]>(
+    "SELECT COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'admin_users' AND COLUMN_NAME = 'session_version'",
+  );
+  if (Number(cols[0]?.n) === 0) {
+    try {
+      await pool.query("ALTER TABLE admin_users ADD COLUMN session_version INT UNSIGNED NOT NULL DEFAULT 1 AFTER is_active");
+    } catch (error) {
+      // Another process (e.g. a parallel build worker) added it first.
+      if ((error as { errno?: number }).errno !== 1060) throw error; // ER_DUP_FIELDNAME
+    }
+  }
 
   // First run: seed services from the treatments that shipped with the site.
   const [rows] = await pool.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM services");

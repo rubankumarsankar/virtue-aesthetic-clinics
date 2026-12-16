@@ -2,13 +2,13 @@
 
 import Honeypot from "@/components/ui/Honeypot";
 import { useActionState } from "react";
-import { submitEnquiry } from "@/app/actions/enquiry";
+import { submitEnquirySafely } from "@/lib/submit-enquiry";
 import { contactConcerns, initialEnquiryState, preferredTimes } from "@/lib/enquiry";
 import Field from "@/components/ui/Field";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 
 export default function EnquiryForm() {
-  const [state, formAction, isPending] = useActionState(submitEnquiry, initialEnquiryState);
+  const [state, formAction, isPending] = useActionState(submitEnquirySafely, initialEnquiryState);
 
   if (state.status === "success") {
     return (
@@ -58,7 +58,7 @@ export default function EnquiryForm() {
           </span>
         </Field>
         <Field label="Email (optional)" error={errors.email} wide>
-          <input name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={values.email} />
+          <input name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
         </Field>
 
         <fieldset className="field wide" style={{ border: 0, padding: 0, margin: 0 }}>
@@ -106,7 +106,7 @@ export default function EnquiryForm() {
             <ArrowRight />
           </span>
         </button>
-        <span style={{ fontSize: 13, color: "#5F7471" }}>Please do not share detailed medical records in this form.</span>
+        <span style={{ fontSize: 13, color: "#566966" }}>Please do not share detailed medical records in this form.</span>
       </div>
     </form>
   );
