@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { bookingFaqs } from "@/data/contact";
-import { absoluteUrl, breadcrumbSchema, faqSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
+﻿import type { Metadata } from "next";
+import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import ClinicEditorial from "@/components/ui/ClinicEditorial";
 import ContactHero from "@/components/contact/ContactHero";
 import EnquirySection from "@/components/contact/EnquirySection";
 import Directions from "@/components/contact/Directions";
-import BookingQuestions from "@/components/contact/BookingQuestions";
-import BookingCta from "@/components/contact/BookingCta";
 
 const title = "Contact Us in Ambattur";
 const description =
@@ -24,14 +22,13 @@ export default function ContactPage() {
             { name: "Home", path: "/" },
             { name: "Contact", path: "/contact" },
           ]),
-          faqSchema(bookingFaqs, absoluteUrl("/contact")),
         )}
       />
-      <ContactHero />
-      <EnquirySection />
-      <Directions />
-      <BookingQuestions />
-      <BookingCta />
+      <ClinicEditorial page="reach">
+        <ContactHero />
+        <EnquirySection />
+        <Directions />
+      </ClinicEditorial>
     </>
   );
 }

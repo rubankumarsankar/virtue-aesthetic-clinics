@@ -73,7 +73,7 @@ const compact = <T extends Thing>(obj: T): T =>
 
 const slugOf = (link: string) => link.split("/").filter(Boolean).pop() ?? link;
 
-export function clinicSchema(services: readonly PublicService[]): Thing {
+export function clinicSchema(services: readonly PublicService[], clinic: typeof import("@/data/site").clinic): Thing {
   const a = clinic.postalAddress;
   return compact({
     "@type": ["MedicalClinic", "MedicalBusiness"],

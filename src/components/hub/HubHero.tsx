@@ -234,7 +234,7 @@ function OrbitHero(p: HubHeroProps) {
         {labels.length > 0 && (
           <div className="hx-orbit" aria-hidden="true">
             {labels.map((l, i) => {
-              const a = (i / labels.length) * 2 * Math.PI;
+              const a = ((i + 0.5) / labels.length) * 2 * Math.PI;
               const left = (50 + 50 * Math.sin(a)).toFixed(1);
               const top = (50 - 50 * Math.cos(a)).toFixed(1);
               return (

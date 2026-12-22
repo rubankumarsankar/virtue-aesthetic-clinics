@@ -16,7 +16,7 @@ import HubCta from "./HubCta";
 import ServiceDetailSections from "./ServiceDetailSections";
 import { findServiceDetail } from "@/data/service-details";
 import type { ServiceDetail } from "@/data/service-details/types";
-import { clinic } from "@/data/site";
+import { whatsappLinkFor } from "@/data/site";
 
 /** Strip "[… verify]" notes from text that goes into metadata and structured data. */
 const clean = (s: string) => s.replace(/\s*\[[^\]]+\]/g, "").trim();
@@ -159,7 +159,7 @@ export default async function ServicePage({ hub, params }: { hub: HubContent; pa
           size={detail.hero.words.map(([w]) => w).join(" ").length > 26 ? 88 : 100}
           lead={detail.hero.lead}
           bookLabel={detail.hero.bookLabel}
-          secondary={{ label: "Ask a Question on WhatsApp", href: clinic.whatsapp.href ?? "/contact", whatsapp: true }}
+          secondary={{ label: "Ask a Question on WhatsApp", href: whatsappLinkFor(s.title), whatsapp: true }}
           revline={hub.hero.revline}
           image={s.image}
           imageAlt={s.alt}

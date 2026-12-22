@@ -325,8 +325,10 @@ function BookingSidebar({ step }: { step: number }) {
         <span className="kick" style={{ color: "#D9B98A", fontSize: 12 }}>
           Prefer to talk?
         </span>
-        <span>Call {clinic.phone.display}</span>
-        <span>WhatsApp {clinic.whatsapp.display}</span>
+        <a href={clinic.phone.href}>Call {clinic.phone.display}</a>
+        <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer">
+          WhatsApp {clinic.whatsapp.display}
+        </a>
       </div>
       <span className="bk-orb" aria-hidden="true" />
       <span className="bk-ring" aria-hidden="true" />

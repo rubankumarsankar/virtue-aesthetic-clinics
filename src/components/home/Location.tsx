@@ -1,8 +1,11 @@
+import { publicClinic } from "@/lib/settings";
 import { clinicMap, contactDetails } from "@/data/home";
 import Button from "@/components/ui/Button";
 import Words from "@/components/ui/Words";
+import LazyMap from "@/components/ui/LazyMap";
 
-export default function Location() {
+export default async function Location() {
+  const clinic = await publicClinic();
   return (
     <section id="contact" className="sec" style={{ paddingBlock: 120 }}>
       <div className="wrap">
@@ -17,7 +20,7 @@ export default function Location() {
               concerns and learn about the available consultation options.
             </p>
             <div className="g2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
-              {contactDetails.map((c) => (
+              {contactDetails(clinic).map((c) => (
                 <div
                   key={c.label}
                   style={{
@@ -30,13 +33,13 @@ export default function Location() {
                     gridColumn: c.wide ? "1 / -1" : undefined,
                   }}
                 >
-                  <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#316863" }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#316863" }}>
                     {c.label}
                   </span>
                   {c.href ? (
                     <a
                       href={c.href}
-                      style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.4, textDecoration: "none", overflowWrap: "break-word" }}
+                      style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.4, textDecoration: "none", overflowWrap: "break-word", display: "inline-flex", alignItems: "center", minHeight: 28 }}
                       {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                     >
                       {c.value}
@@ -76,14 +79,7 @@ function ClinicMap() {
         backgroundSize: "22px 22px",
       }}
     >
-      <iframe
-        title="Map showing Virtue Aesthetic Clinic in Ambattur, Chennai"
-        src={clinicMap.embedUrl}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-      />
+      <LazyMap title="Map showing Virtue Aesthetic Clinic in Ambattur, Chennai" src={clinicMap.embedUrl} />
       <a
         className="lbl"
         href={clinicMap.directionsUrl}

@@ -1,112 +1,8 @@
-/* ================= Treatments page ================= */
-
-/* hero */
-.th-browse{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
-.th-browse span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.th-browse:hover span{transform:translateY(4px)}
-.th-visual{position:relative;padding:28px 0 28px 28px}
-.th-arch{height:580px;border-radius:999px 999px 32px 32px;background:linear-gradient(160deg,#B9D3CD,#6FA39B);box-shadow:0 40px 80px -50px rgba(23,53,50,.6)}
-.th-chip,.th-start{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:18px;box-shadow:0 20px 40px -24px rgba(23,53,50,.55)}
-.th-chip{top:90px;left:0;background:#fff}
-.th-chip b{font:400 17px var(--display);letter-spacing:-.01em}
-.th-start{bottom:80px;right:-12px;background:var(--ink);color:#fff}
-.th-start b{font:400 18px var(--display);letter-spacing:-.01em}
-
-/* marquee band */
-.tmarq{overflow:hidden;background:var(--ink);color:#fff;padding:22px 0;border-block:1px solid rgba(255,255,255,.08)}
-.tmarq-track{display:flex;width:max-content;animation:none}
-.tmarq:hover .tmarq-track{animation-play-state:paused}
-.tmarq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:600 22px var(--display);letter-spacing:-.02em;white-space:nowrap}
-.tmarq i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
-
-/* category cards */
-.tcat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.tcat{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 24px 50px -40px rgba(23,53,50,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.tcat:hover{color:var(--ink);transform:translateY(-8px);box-shadow:0 40px 70px -40px rgba(23,53,50,.55)}
-.tcat-media{position:relative;height:280px}
-.tcat-media img{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.tcat:hover .tcat-media img{transform:scale(1.06)}
-.tcat-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,53,50,.35),transparent 45%,transparent 70%,rgba(23,53,50,.25))}
-.tcat-num{position:absolute;top:18px;right:24px;z-index:3;font:600 64px/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.tcat:hover .tcat-num{transform:translateY(-4px) scale(1.05)}
-.tcat-body{display:flex;flex-direction:column;gap:12px;padding:28px 30px 30px;flex:1}
-.tcat-body h3{font-size:26px;font-weight:600;line-height:1.15}
-.tcat-body p{font-size:15px;line-height:1.65;color:var(--muted);flex:1}
-.tcat-cta{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:14.5px;padding-top:6px}
-.tcat-arrow{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
-.tcat:hover .tcat-arrow{transform:rotate(-45deg);background:var(--teal)}
-
+@layer legacy {
 /* featured individual service */
-/* body-contouring banner: 3:1 photo fills the card; copy sits on its built-in dark-green area */
-.tfeat{position:relative;isolation:isolate;display:flex;align-items:center;min-height:max(480px,calc(min(100vw - 64px,1216px) / 3));border-radius:36px;overflow:hidden;background:#22453D}
-.tfeat-photo{position:absolute;inset:0;z-index:-1}
-.tfeat-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(34,69,61,.97) 0%,rgba(34,69,61,.9) 28%,rgba(34,69,61,.45) 40%,rgba(34,69,61,0) 50%)}
-.tfeat-photo img{transform:scale(1.01);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.tfeat:hover .tfeat-photo img{transform:scale(1.04)}
-.tfeat-copy{position:relative;display:flex;flex-direction:column;gap:14px;width:min(42%,520px);padding:52px 0 52px 56px;color:#D6E4E0;font-size:15px;line-height:1.7}
-
-/* decision timeline */
-.tsteps-wrap{position:relative}
-.tsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}
-.tsteps-line{position:absolute;left:24px;right:24px;top:23px;height:2px;background:var(--mint-2);border-radius:2px;overflow:hidden}
-.tsteps-line i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:left;transform:scaleX(1)}
-@supports (animation-timeline: view()){
-  .tsteps-line i{animation:fill linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-  .tstep{animation:fade linear both;animation-timeline:view();animation-range:entry 5% entry 40%}
-}
-.tstep{position:relative;display:flex;flex-direction:column;gap:12px}
-.tstep-dot{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:400 17px var(--display);transition:all .35s}
-.tstep:hover .tstep-dot{background:var(--ink);color:var(--gold);transform:scale(1.08)}
-.tstep h3{font-size:24px;font-weight:400;line-height:1.25;padding-top:8px}
-.tstep p{font-size:14.5px;line-height:1.65;color:var(--muted)}
-
-/* approach (dark) */
-.tappr{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:88px clamp(28px,6vw,96px);border-radius:36px;background:var(--ink)}
-.tappr::after{content:"";position:absolute;width:460px;height:460px;right:-160px;bottom:-220px;border-radius:50%;background:#1E4440;animation:none;pointer-events:none}
-.tappr-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;color:#C9DBD7;font-size:15.5px;line-height:1.75}
-.tappr-list{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tappr-list li{display:flex;gap:18px;padding:26px 0;border-top:1px solid rgba(255,255,255,.12);transition:padding .4s}
-.tappr-list li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
-.tappr-list li:hover{padding-left:12px}
-.tappr-list h3{font-size:24px;font-weight:400;color:#fff;transition:color .3s}
-.tappr-list li:hover h3{color:var(--gold)}
-.tappr-list p{font-size:14.5px;line-height:1.65;color:#C9DBD7;margin-top:6px}
-.tappr-ico{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--gold);display:grid;place-items:center}
-
-/* closing CTA */
-.tcta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:100px 28px;border-radius:36px;background:var(--teal);color:#E6F0ED;font-size:16.5px;line-height:1.7}
-.tcta p{max-width:640px}
-.tcta-ring{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;border:1px solid rgba(255,255,255,.16);pointer-events:none;animation:none}
-.tcta-ring::after{content:"";position:absolute;inset:80px;border-radius:50%;border:1px dashed rgba(217,185,138,.35)}
-.tcta>*:not(.tcta-ring){position:relative;z-index:1}
-.tcta-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-.tcta-ghost:hover{background:#fff;color:var(--ink)}
+/* body-contouring banner: 3:1 photo fills the card;
 
 /* responsive */
-@media (max-width:960px){
-  .th-visual{padding:24px 0 0}
-  .th-arch{height:440px}
-  .th-chip{top:48px;left:12px}
-  .th-start{bottom:24px;right:12px}
-  .th-br{display:none}
-  .tfeat{flex-direction:column;align-items:stretch;min-height:0}
-  .tfeat-photo{position:relative;inset:auto;z-index:0;height:260px}
-  .tfeat-photo::before{background:linear-gradient(180deg,rgba(34,69,61,0) 60%,#22453D 100%)}
-  .tfeat-photo img{object-position:62% center !important}
-  .tfeat-copy{width:auto;padding:24px 28px 40px}
-  .tsteps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
-  .tsteps-line{display:none}
-  .tappr{grid-template-columns:minmax(0,1fr);padding:56px 28px;gap:32px}
-  .tcta{padding:72px 22px}
-}
-@media (max-width:640px){
-  .tcat-grid{grid-template-columns:minmax(0,1fr)}
-  .tcat-media{height:220px}
-  .tsteps{grid-template-columns:minmax(0,1fr)}
-  .th-arch{height:380px}
-  .tmarq span{font-size:18px}
-  .tcta-ring{width:420px;height:420px;margin:-210px 0 0 -210px}
-}
 
 /* ================= Skin & Dermatology sub-page ================= */
 
@@ -116,11 +12,6 @@
 
 /* approach with cards */
 
-@media (max-width:960px){
-}
-@media (max-width:640px){
-}
-
 /* consultation photo softly behind the dark "Not sure?" card */
 
 /* source photos have thin white edges/rounded corners baked in — crop them off with a slight zoom */
@@ -129,20 +20,6 @@
 /* treatment not yet built: shown as text, not a link */
 .hb-inc .hb-inc-off,.hb-rel .hb-inc-off{font-size:13.5px;font-weight:500;color:#5F7471;padding:6px 12px;border-radius:999px;border:1px dashed #C4D8D4}
 .hb-start.off{background:var(--mint);color:var(--ink);cursor:default}
-/* Body & Face Contouring: smaller full-width card under the four categories */
-.tc-body{flex-direction:row;flex-wrap:nowrap}
-.tc-body .hb-cat-media{flex:0 0 32%;min-height:240px}
-.tc-body .hb-cat-body{flex:1 1 auto;padding:30px 40px;gap:12px}
-.tc-body h3{font-size:28px}
-.tc-body-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:6px}
-.tc-body .hb-inc a{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.tc-body .hb-inc a:hover{background:#fff;color:var(--ink)}
-.tc-body .hb-inc-off{color:#C9DBD7;border-color:rgba(255,255,255,.3)}
-@media (max-width:960px){
-  .tc-body{flex-direction:column}
-  .tc-body .hb-cat-media{flex:none;height:200px;min-height:0}
-  .tc-body .hb-cat-body{padding:28px}
-}
 
 /* ---- treatments hub: sticky category nav + one section per category ---- */
 .tc-nav{position:sticky;top:84px;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid #E3ECEA}
@@ -150,8 +27,7 @@
 .tc-nav-row::-webkit-scrollbar{display:none}
 .tc-nav a{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--mint);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:background .3s,color .3s}
 .tc-nav a:hover{background:var(--ink);color:#fff}
-.tc-n{font:400 18px var(--display);color:var(--teal);transition:color .3s}
-.tc-nav a:hover .tc-n{color:var(--gold)}
+
 .tc-nav a.tc-alt{margin-left:auto;background:var(--ink);color:#fff}
 .tc-nav a.tc-alt:hover{background:var(--teal)}
 .tc-cat{scroll-margin-top:150px;padding-block:96px}
@@ -162,8 +38,7 @@
 /* left column stays pinned while the service cards scroll past on the right. It is capped to the space
    below the header + category bar (84 + 70 + gaps), and the photo gives way first so the button stays on screen. */
 .tc-cat-intro{max-height:calc(100vh - 190px)}
-.tc-big{font:600 120px/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--teal);letter-spacing:-.05em}
-.tc-cat.dark .tc-big{-webkit-text-stroke-color:var(--gold)}
+
 .tc-cat.dark .hb-count{color:var(--gold)}
 .tc-cat-intro h3{font-size:40px;font-weight:600;line-height:1.05}
 .tc-cat-intro h3 a{color:inherit;text-decoration:none}
@@ -175,7 +50,7 @@
 /* shorter screens: tighter pinned column */
 @media (max-height:820px){
   .tc-cat-intro{gap:12px}
-  .tc-big{font-size:88px}
+
   .tc-cat-intro h3{font-size:34px}
 }
 /* too short to pin anything useful (landscape phones, tiny windows): scroll normally */
@@ -202,7 +77,8 @@ a.tc-svc:hover .tc-sa{transform:rotate(-45deg);background:var(--gold)}
   .tc-cat{padding-block:64px}
   .tc-cat-grid{grid-template-columns:minmax(0,1fr);gap:32px}
   .tc-cat-intro{position:static;max-height:none}
-  .tc-big{font-size:80px}
+
   .tc-cat-intro h3{font-size:32px}
   .tc-nav a.tc-alt{margin-left:0}
+}
 }

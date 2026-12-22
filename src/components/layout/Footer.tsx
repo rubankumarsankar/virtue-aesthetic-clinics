@@ -1,7 +1,9 @@
+import SocialLinks from "./SocialLinks";
+import { publicClinic } from "@/lib/settings";
 import Image from "next/image";
 import Link from "next/link";
 import { bodyFaceContouring, categories, quickLinks } from "@/data/home";
-import { clinic } from "@/data/site";
+
 import SmartLink from "@/components/ui/SmartLink";
 
 // Static on purpose: `new Date()` in a prerendered Server Component breaks Cache Components.
@@ -11,7 +13,8 @@ const headingStyle = { fontFamily: "var(--body)", fontSize: 12.5, fontWeight: 60
 const columnStyle = { display: "flex", flexDirection: "column", gap: 12 } as const;
 const infoStyle = { fontSize: 14, color: "#C9DBD7" } as const;
 
-export default function Footer() {
+export default async function Footer() {
+  const clinic = await publicClinic();
   return (
     <footer className="foot" style={{ background: "#0F2624", color: "#fff", padding: "80px 0 32px" }}>
       <span className="foot-line" aria-hidden="true" />
@@ -31,6 +34,7 @@ export default function Footer() {
             <p style={{ fontSize: 15, lineHeight: 1.7, color: "#C9DBD7", maxWidth: 300 }}>
               Skin, hair and aesthetic consultation services in Ambattur, Chennai.
             </p>
+            <SocialLinks social={clinic.social} whatsapp={clinic.whatsapp} />
           </div>
 
           <div style={columnStyle}>

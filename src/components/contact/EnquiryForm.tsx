@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Honeypot from "@/components/ui/Honeypot";
 import { useActionState, useEffect, useRef } from "react";
@@ -25,7 +25,7 @@ export default function EnquiryForm() {
         </span>
         <h3 style={{ fontSize: 32, fontWeight: 600 }}>Thank you, {state.name}</h3>
         <p style={{ fontSize: 16, lineHeight: 1.65, color: "#4A5F5C", maxWidth: 420 }}>
-          Your enquiry has been received. The clinic team will call you on <strong>+91 {state.mobile}</strong> to arrange a suitable
+          Your enquiry has been received. The clinic team will contact you on <strong>+91 {state.mobile}</strong> to arrange a suitable
           consultation time.
         </p>
       </div>
@@ -38,7 +38,7 @@ export default function EnquiryForm() {
     "aria-invalid": true,
     "aria-describedby": `contact-${field}-error`,
   } : {};
-  const concern = values.concern ?? contactConcerns[0];
+  const concern = values.concern ?? "";
 
   return (
     <form ref={form} className="enq-card" action={formAction} noValidate>
@@ -52,7 +52,7 @@ export default function EnquiryForm() {
 
       <div className="form-grid">
         <Field label="Full name *" error={errors.name} errorId="contact-name-error">
-          <input name="name" {...validation("name")} autoComplete="name" required placeholder="Your name" defaultValue={values.name} />
+          <input name="name" {...validation("name")} autoComplete="name" required defaultValue={values.name} />
         </Field>
         <Field label="Mobile number *" error={errors.mobile} errorId="contact-mobile-error">
           <span className="field-prefix">
@@ -63,31 +63,31 @@ export default function EnquiryForm() {
               inputMode="numeric"
               autoComplete="tel-national"
               required
-              placeholder="10-digit mobile"
+
               defaultValue={values.mobile}
             />
           </span>
         </Field>
-        <Field label="Email (optional)" error={errors.email} errorId="contact-email-error" wide>
-          <input name="email" {...validation("email")} type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
-        </Field>
-
-        <fieldset className="field wide" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="form-legend" style={{ marginBottom: 10 }}>
-            What would you like to discuss?
-          </legend>
+        <fieldset className="field wide vc-preference">
+          <legend className="form-legend">Preferred contact *</legend>
           <div className="chips">
-            {contactConcerns.map((c) => (
-              <label key={c} className="chip">
-                <input className="sr" type="radio" name="concern" {...validation("concern")} value={c} defaultChecked={c === concern} />
-                {c}
+            {["Call", "WhatsApp"].map((option) => (
+              <label className="chip" key={option}>
+                <input type="radio" name="preference" value={option} required className="sr"
+                  defaultChecked={(values.preference ?? "Call") === option} />
+                {option}
               </label>
             ))}
           </div>
-          {errors.concern && <em id="contact-concern-error" className="field-error">{errors.concern}</em>}
         </fieldset>
+        <Field label="I’d like help with *" error={errors.concern} errorId="contact-concern-error" wide>
+          <select name="concern" required defaultValue={concern} {...validation("concern")}>
+            <option value="">Choose one</option>
+            {contactConcerns.map((option) => <option key={option}>{option}</option>)}
+          </select>
+        </Field>
 
-        <Field label="Preferred date" error={errors.date} errorId="contact-date-error">
+        <Field label="Preferred day" error={errors.date} errorId="contact-date-error">
           <input name="date" {...validation("date")} type="date" defaultValue={values.date} />
         </Field>
         <Field label="Preferred time" error={errors.time} errorId="contact-time-error">
@@ -98,15 +98,14 @@ export default function EnquiryForm() {
           </select>
         </Field>
         <Field label="Message (optional)" error={errors.message} errorId="contact-message-error" wide>
-          <textarea name="message" {...validation("message")} rows={3} maxLength={1000} placeholder="Briefly tell us what you would like help with" defaultValue={values.message} />
+          <textarea name="message" {...validation("message")} rows={3} maxLength={960} placeholder="Briefly describe your concern (optional)" defaultValue={values.message} />
         </Field>
       </div>
 
       <label className="consent">
         <input type="checkbox" name="consent" {...validation("consent")} required defaultChecked={values.consent === "on"} />
         <span>
-          I agree to be contacted by Virtue Aesthetic Clinic by phone, WhatsApp or email about my enquiry, and I have read{" "}
-          the clinic&apos;s privacy practices.{errors.consent && <em id="contact-consent-error" className="field-error">{errors.consent}</em>}
+          I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.{errors.consent && <em id="contact-consent-error" className="field-error">{errors.consent}</em>}
         </span>
       </label>
 

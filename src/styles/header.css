@@ -1,3 +1,4 @@
+@layer legacy {
 /* ================= Site header ================= */
 .hdr-row{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
 .hdr-logo{display:flex;align-items:center;text-decoration:none;flex:none}
@@ -105,7 +106,8 @@
 /* ---------- current page inside the menus ---------- */
 .mm-cat.on{background:var(--mint);box-shadow:inset 0 0 0 1.5px #B9D3CD}
 .mm-cat.on .mm-cat-title{color:var(--teal)}
-.mm-here{display:inline-flex;align-items:center;margin-left:10px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--gold);font:600 10.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;translate:0 -2px}
+.mm-here{display:inline-flex;align-items:center;margin-left:10px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--gold);font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;translate:0 -2px}
 .mm-also-links a.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .mnav-acc a[aria-current="page"]{color:var(--gold);border-left-color:var(--gold)}
 .mnav-acc a[aria-current="page"] small{color:var(--gold)}
+}

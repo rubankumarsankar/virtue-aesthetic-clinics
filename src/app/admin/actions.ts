@@ -1,5 +1,7 @@
 "use server";
 
+import { execute } from "@/lib/db";
+import { settingsTag, type defaults } from "@/lib/settings";
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, destroySession, requireAdmin, verifyCredentials } from "@/lib/auth";
@@ -188,4 +190,43 @@ export async function deleteServiceAction(fd: FormData): Promise<void> {
   await dbWrite("delete the service", () => deleteService(id));
   updateTag(SERVICES_TAG);
   refresh();
+}
+
+type SettingsState = { values: typeof defaults; error?: string; saved?: boolean };
+
+export async function saveSettings(_prev: SettingsState, fd: FormData): Promise<SettingsState> {
+  await requireAdmin();
+  const values = {
+    email: text(fd, "email"), opens: text(fd, "opens"), closes: text(fd, "closes"),
+    instagram: text(fd, "instagram"), facebook: text(fd, "facebook"), youtube: text(fd, "youtube"),
+  };
+  const { email, opens, closes, instagram, facebook, youtube } = values;
+  if (email.length > 254 || !/^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$/i.test(email)) {
+    return { values, error: "Enter a valid email address." };
+  }
+  const time = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/;
+  if (!time.test(opens) || !time.test(closes) || opens >= closes) {
+    return { values, error: "Choose opening and closing times with closing later on the same day." };
+  }
+  for (const key of ["instagram", "facebook", "youtube"] as const) {
+    const value = values[key];
+    if (!value) continue;
+    const url = URL.parse(value);
+    if (value.length > 512 || !url || url.protocol !== "https:" || url.username || url.password ||
+        ![key + ".com", "www." + key + ".com"].includes(url.host) || url.pathname === "/") {
+      return { values, error: "Enter an HTTPS profile URL on " + key + ".com or clear the field." };
+    }
+  }
+  const fields = [email, opens, closes, instagram, facebook, youtube];
+  try {
+    await execute(
+      "INSERT INTO clinic_settings (id, email, opens, closes, instagram, facebook, youtube) VALUES (1, ?, ?, ?, ?, ?, ?) " +
+      "ON DUPLICATE KEY UPDATE email=?, opens=?, closes=?, instagram=?, facebook=?, youtube=?",
+      [...fields, ...fields],
+    );
+  } catch {
+    return { values, error: "Settings could not be saved. Check the database connection and try again." };
+  }
+  updateTag(settingsTag);
+  return { values, saved: true };
 }

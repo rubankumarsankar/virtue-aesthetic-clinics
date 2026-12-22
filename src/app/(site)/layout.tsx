@@ -1,3 +1,4 @@
+import { publicClinic } from "@/lib/settings";
 import type { ReactNode } from "react";
 import SiteChrome from "@/components/layout/SiteChrome";
 import JsonLd from "@/components/seo/JsonLd";
@@ -9,7 +10,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const services = await getPublicServices();
   return (
     <>
-      <JsonLd data={graph(clinicSchema(services), websiteSchema(), doctorSchemas())} />
+      <JsonLd data={graph(clinicSchema(services, await publicClinic()), websiteSchema(), doctorSchemas())} />
       <SiteChrome>{children}</SiteChrome>
     </>
   );

@@ -51,7 +51,7 @@ export default function DoctorsPage() {
                 <p>{doctor.text}</p>
                 <div className="ad-actions">
                   <BookButton trackLocation="doctors_page" />
-                  <Link href="/contact" className="btn b2 plain">Contact the Clinic</Link>
+                  <Link href={doctor.link} className="btn b2 plain">View Doctor Profile</Link>
                 </div>
               </div>
             </article>

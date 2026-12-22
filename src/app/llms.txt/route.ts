@@ -1,4 +1,5 @@
-import { clinic, USING_DUMMY_CONTACTS } from "@/data/site";
+import { publicClinic } from "@/lib/settings";
+import { USING_DUMMY_CONTACTS } from "@/data/site";
 import { categories, doctors, faqs } from "@/data/home";
 import { getPublicServices } from "@/lib/services";
 import { bookingFaqs } from "@/data/contact";
@@ -9,6 +10,7 @@ import { absoluteUrl, liveUrl, siteConfig } from "@/lib/seo";
  * Built from the same data as the pages, so it never contradicts the website.
  */
 export async function GET() {
+  const clinic = await publicClinic();
   const services = await getPublicServices();
   const isPlaceholder = (v: string) => v.includes("[Insert");
   const fact = (label: string, value: string) => (isPlaceholder(value) ? null : `- ${label}: ${value}`);

@@ -39,6 +39,10 @@ function getPool(): Pool {
 }
 
 const schema = [
+  `CREATE TABLE IF NOT EXISTS clinic_settings (
+    id TINYINT PRIMARY KEY, email VARCHAR(254) NOT NULL, opens CHAR(5) NOT NULL, closes CHAR(5) NOT NULL,
+    instagram VARCHAR(512) NOT NULL, facebook VARCHAR(512) NOT NULL, youtube VARCHAR(512) NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS services (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     slug VARCHAR(120) NOT NULL UNIQUE,

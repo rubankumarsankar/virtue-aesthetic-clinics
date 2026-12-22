@@ -37,17 +37,19 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return { status: "success", name: parsed.enquiry.name, mobile: parsed.enquiry.mobile };
   }
 
+  const values = Object.fromEntries(
+    ["name", "mobile", "email", "concern", "date", "time", "message", "preference", "consent"].map((key) => {
+      const value = formData.get(key);
+      return [key, typeof value === "string" ? value : ""];
+    }),
+  );
+
   if (!(await hit(`enquiry:${await clientIp()}`, ENQUIRY_LIMIT, ENQUIRY_WINDOW_MS)) || !(await hit("enquiry:all", ENQUIRY_GLOBAL_LIMIT, ENQUIRY_WINDOW_MS))) {
     return {
       status: "error",
       message: "We have already received several enquiries from you. Please call the clinic, or try again in a little while.",
       errors: {},
-      values: Object.fromEntries(
-        ["name", "mobile", "email", "concern", "date", "time", "message"].map((k) => {
-          const v = formData.get(k);
-          return [k, typeof v === "string" ? v : ""];
-        }),
-      ),
+      values,
     };
   }
 
@@ -59,7 +61,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
       status: "error",
       message: "Something went wrong sending your enquiry. Please try again or call the clinic.",
       errors: {},
-      values: {},
+      values,
     };
   }
 

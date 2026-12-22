@@ -1,3 +1,4 @@
+@layer legacy {
 .ad-hero{padding:44px 0 112px;background:linear-gradient(125deg,#fff 58%,var(--mint))}
 .ad-hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(420px,1.12fr);gap:72px;align-items:center}
 .ad-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
@@ -26,3 +27,4 @@
 @media(max-width:640px){.ad-hero,.ad-doctors-hero{padding-top:28px;padding-bottom:72px}.ad-hero-grid{gap:42px}.ad-hero-media{min-height:420px;border-radius:180px 180px 26px 26px}.ad-principles,.ad-story,.ad-pillars,.ad-team-process{padding:76px 0}.ad-principles-grid,.ad-story-grid,.ad-team-grid{gap:42px}.ad-principle{grid-template-columns:1fr}.ad-story-media,.ad-team-media{height:420px}.ad-pillar-grid{grid-template-columns:minmax(0,1fr)}.ad-final-inner{align-items:flex-start;flex-direction:column}.ad-doctor-feature{margin-top:42px}.ad-doctor-copy{padding:30px 24px}.ad-actions{width:100%}.ad-actions .btn{width:100%}}
 
 @media(max-width:960px){.ad-doctor-portrait{display:none}.ad-doctor-feature{margin-top:24px}.ad-doctor-copy{padding:24px}}
+}

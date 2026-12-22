@@ -1,3 +1,4 @@
+@layer legacy {
 /* 404 page */
 .nf{position:relative;overflow:hidden;padding-block:56px 120px}
 .nf-bg{position:absolute;inset:0;pointer-events:none;background:
@@ -8,7 +9,6 @@
 .nf-arch{position:relative;flex:none;width:clamp(110px,16vw,210px);height:clamp(150px,22vw,290px);border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(23,53,50,.55);animation:fade 1s cubic-bezier(.2,.8,.2,1) .35s both}
 .nf-arch>.img{position:absolute;inset:0}
 .nf-arch-inner{position:absolute;inset:0;animation:none}
-.nf-orbit{position:absolute;inset:-18px;border:1px dashed rgba(49,104,99,.35);border-radius:inherit;animation:none}
 
 .nf-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}
 .nf-link{display:flex;flex-direction:column;gap:22px;padding:22px;border-radius:24px;background:#fff;border:1px solid var(--mint-2);color:var(--ink);text-decoration:none;text-align:left;transition:all .45s cubic-bezier(.2,.8,.2,1)}
@@ -28,4 +28,5 @@
 @media (max-width:520px){
   .nf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nf-link{padding:16px;gap:16px;border-radius:20px}
+}
 }

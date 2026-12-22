@@ -102,10 +102,10 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
 /**
  * Doctors shown on the home page and in structured data.
  * Dr. Jaitilak M. A. is held back until the clinic confirms he is still at the clinic.
- * The portrait is a design mockup: replace it with Dr. Abinaya RM's approved headshot before publishing.
+ * The portrait is a design mockup: replace it with Dr. Abinayaa RM's approved headshot before publishing.
  */
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinaya RM and learn about her approach to dermatology consultations.", link: "/doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
+  { name: "Dr. Abinayaa RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinayaa RM and learn about her approach to dermatology consultations.", link: "/doctors/dr-abinayaa-rm", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
 ];
 
 /**
@@ -181,7 +181,7 @@ export const treatmentPageHeroes = {
   prp: { src: "/images/hubs/hair/prp-hair-treatment.webp", alt: "PRP sample on a tray during a scalp assessment" },
 } satisfies Record<string, ImageRef>;
 
-export const contactDetails: { label: string; value: string; href?: string; wide?: boolean }[] = [
+export const contactDetails = (clinic: typeof import("./site").clinic): { label: string; value: string; href?: string; wide?: boolean }[] => [
   { label: "Phone", value: clinic.phone.display, href: clinic.phone.href, wide: true },
   { label: "Email", value: clinic.emailContact.display, href: clinic.emailContact.href, wide: true },
   { label: "Opening hours", value: clinic.hours, wide: true },
@@ -193,7 +193,7 @@ export const quickLinks = [
   { label: "About Us", link: "/about" },
   { label: "Our Doctors", link: "/doctors" },
   ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", link: "/#stories" }] : []),
-  { label: "FAQs", link: "/#faqs" },
-  { label: "Learn", link: "/#blogs" },
+  { label: "FAQs", link: "/#" },
+  { label: "Learn", link: "/#" },
   { label: "Contact", link: "/contact" },
 ];

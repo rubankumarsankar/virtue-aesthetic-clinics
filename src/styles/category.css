@@ -1,3 +1,4 @@
+@layer legacy {
 /* ================= Category hub pages: body sections (redesign 22 Dec 2026) =================
    Editorial and restrained: hairline rules instead of boxes, one dark band, one type scale.
    Tokens: ink var(--ink) · teal var(--teal) · gold var(--gold) · mist var(--mint) · line var(--mint-2) · muted var(--muted) */
@@ -165,3 +166,4 @@
 .ct-card-media:not(:has(img))::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 12% 0%,rgba(217,185,138,.35),transparent 50%);transition:opacity .6s}
 .ct-card-mono{z-index:1;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .ct-card a:hover .ct-card-mono{transform:translateY(-4px)}
+}

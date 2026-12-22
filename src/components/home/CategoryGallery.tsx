@@ -53,7 +53,7 @@ export default function CategoryGallery() {
           {bodyFaceContouring.links.slice(1).map((l, i) => (
             <span key={l.label} style={{ display: "inline-flex", gap: 14 }}>
               {i > 0 && <span aria-hidden="true">·</span>}
-              <Link href={l.link} style={{ fontWeight: 600 }}>
+              <Link href={l.link} style={{ fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>
                 {l.label === "Lipolysis" ? "Lipolysis Treatment" : l.label}
               </Link>
             </span>

@@ -1,91 +1,65 @@
-import Link from "next/link";
-import type { ComponentType } from "react";
-import { clinic } from "@/data/site";
-import { ArrowRight, ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { publicClinic } from "@/lib/settings";
+﻿
+import Button from "@/components/ui/Button";
+import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { Crumbs, Title } from "@/components/ui/ClinicPage";
 
-const headline = [
-  { word: "Contact", delay: ".1s" },
-  { word: "Virtue", delay: ".18s" },
-  { word: "Aesthetic", delay: ".26s" },
-  { word: "Clinic,", delay: ".34s" },
-  { word: "Ambattur", delay: ".42s", accent: true },
-];
-
-type ContactCard = {
-  icon: ComponentType<{ size?: number }>;
-  title: string;
-  value: string;
-  href?: string;
-  external?: boolean;
-};
-
-const cards: ContactCard[] = [
-  { icon: PhoneIcon, title: "Call the clinic", value: clinic.phone.display, href: clinic.phone.href },
-  { icon: WhatsAppIcon, title: "WhatsApp us", value: clinic.whatsapp.display, href: clinic.whatsapp.href, external: true },
-  { icon: PinIcon, title: "Visit the clinic", value: clinic.address, href: clinic.map.directionsUrl, external: true },
-  { icon: ClockIcon, title: "Opening hours", value: clinic.hours },
-];
-
-export default function ContactHero() {
-  return (
-    <section className="sec" style={{ paddingBlock: "40px 100px" }}>
-      <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
-        <div className="g2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, .8fr)", gap: 48, alignItems: "end" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <nav aria-label="Breadcrumb" className="crumbs f1" style={{ animationDelay: ".05s" }}>
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Contact</span>
-            </nav>
-            <h1 className="h1" style={{ fontSize: 84, lineHeight: 0.98, fontWeight: 600 }}>
-              {headline.map(({ word, delay, accent }, i) => (
-                <span key={word}>
-                  {i > 0 && " "}
-                  <span className="w">
-                    <span style={{ animationDelay: delay, ...(accent && { color: "#316863", fontStyle: "italic" }) }}>{word}</span>
-                  </span>
-                </span>
-              ))}
-            </h1>
-          </div>
-          <p className="f1" style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C", maxWidth: 440, paddingBottom: 8 }}>
-            Have a skin, hair or aesthetic concern you would like to discuss? Call, message us on WhatsApp or send an enquiry, and the clinic
-            team will get back to you to arrange a consultation.
-          </p>
+export default async function ContactHero() {
+  const clinic = await publicClinic();
+  const { phone, whatsapp, emailContact, map, address, openingHours } = clinic;
+  const hours = openingHours[0];
+  const time = (value: string) => {
+    const [hour, minutes] = value.split(":");
+    return `${Number(hour) % 12 || 12}:${minutes} ${Number(hour) < 12 ? "am" : "pm"}`;
+  };
+  const schedule = `${time(hours.opens)} – ${time(hours.closes)}`;
+  return <>
+    <section className="wrap vc-intro vc-contact">
+      <Crumbs current="Contact" />
+      <div className="vc-grid">
+        <div>
+          <span className="vc-label">Contact us · Ambattur, Chennai</span>
+          <h1>Contact <em>Virtue</em><br />Aesthetic Clinic,<br />Ambattur</h1>
+          <p className="vc-lead">Call, message or visit us. We’re open every day, {schedule}.</p>
         </div>
-
-        <div className="g4 f2" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 16 }}>
-          {cards.map(({ icon: Icon, title, value, href, external }) => {
-            const body = (
-              <>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                  <span className="cc-ico">
-                    <Icon size={18} />
-                  </span>
-                  {href && (
-                    <span className="cc-arrow">
-                      <ArrowRight size={16} />
-                    </span>
-                  )}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 600 }}>{title}</h2>
-                  <p style={{ fontSize: 14.5, lineHeight: 1.55, color: "#4A5F5C" }}>{value}</p>
-                </div>
-              </>
-            );
-            return href ? (
-              <a key={title} className="cc" href={href} {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
-                {body}
-              </a>
-            ) : (
-              <div key={title} className="cc">
-                {body}
-              </div>
-            );
-          })}
+        <div className="vc-stack">
+          <Button href={phone.href ?? "#enquiry"}>Call {phone.display}</Button>
+          <Button variant="b2" href={whatsapp.href ?? "#enquiry"}>WhatsApp Us</Button>
+          <Button variant="b2" href={map.directionsUrl}>Get Directions</Button>
         </div>
       </div>
     </section>
-  );
+    <section className="vc-mint vc-section">
+      <div className="wrap">
+        <Title label="Contact details">How to Reach Us</Title>
+        <div className="vc-details">
+          <a href={phone.href}>
+            <i><PhoneIcon size={20}/></i><small>Call</small>
+            <strong>{phone.display}</strong><span>Tap to call</span>
+          </a>
+          <a href={whatsapp.href}>
+            <i><WhatsAppIcon size={20}/></i><small>WhatsApp</small>
+            <strong>{whatsapp.display}</strong><span>Message us your question or preferred appointment time</span>
+          </a>
+          <div>
+            <i><ClockIcon size={20}/></i><small>Opening hours</small>
+            <strong>Monday to Sunday</strong><span>{schedule}</span>
+          </div>
+          <a href={map.directionsUrl} className="vc-address">
+            <i><PinIcon size={20}/></i><small>Visit</small>
+            <strong>{address}</strong><u>Get Directions →</u>
+          </a>
+          <a href={emailContact.href}>
+            <i><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></i>
+            <small>Email</small><strong>{emailContact.display}</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+    <nav className="vc-quick" aria-label="Quick contact">
+      <a href={phone.href}><PhoneIcon size={20} />Call</a>
+      <a href={whatsapp.href}><WhatsAppIcon size={20} />WhatsApp</a>
+      <a href={map.directionsUrl}><PinIcon size={20} />Directions</a>
+    </nav>
+  </>;
 }

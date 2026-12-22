@@ -1,3 +1,4 @@
+@layer legacy {
 /* ================= Service detail pages (design: service template, 07 Dec) ================= */
 .sd-mist{background:var(--mint)}
 .sd-stack{display:flex;flex-direction:column;gap:36px}
@@ -25,7 +26,7 @@
 .sd-tbl td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .25s,text-decoration-color .25s}
 .sd-tbl td a:hover{color:var(--teal);text-decoration-color:var(--teal)}
 .sd-tbl th a{color:inherit;text-underline-offset:4px}.sd-tbl th a:hover{color:#fff}
-.sd-tag{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:6px}
+.sd-tag{display:inline-block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:6px}
 .sd-tag.rx{background:var(--mint);color:var(--teal)}.sd-tag.ic{background:#F1E4D4;color:#8A5A3B}
 .sd-dot{display:inline-flex;align-items:center;gap:12px}
 .sd-dot i{flex:none;border-radius:50%;display:block;box-shadow:0 0 0 5px #F6FAF9}
@@ -39,7 +40,6 @@
 .sd-cause p{font-size:16px;line-height:1.55;color:var(--ink);padding-top:8px}
 .sd-cause p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .sd-cause p a:hover{color:var(--teal);text-decoration-color:var(--teal)}
-.sd-cn{width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--teal);display:grid;place-items:center;flex:none;font:400 18px var(--display)}
 
 /* dark panel */
 .sd-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;background:var(--ink);color:#fff;border-radius:28px;padding:48px}
@@ -91,7 +91,7 @@
 .sd-related-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .sd-related-card:hover .sd-related-media img{transform:scale(1.035)}
 .sd-related-copy{display:flex;flex-direction:column;gap:9px;padding:22px}
-.sd-related-copy small{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#5F7471}
+.sd-related-copy small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#5F7471}
 .sd-related-copy strong{font:400 clamp(22px,2vw,28px)/1.12 var(--display)}
 .sd-related-copy>span{display:flex;justify-content:space-between;gap:12px;padding-top:5px;font-size:14px;font-weight:600;color:var(--teal)}
 
@@ -106,7 +106,7 @@
   .sd-tbl,.sd-tbl tbody,.sd-tbl tr,.sd-tbl td{display:block;width:100%}
   .sd-tbl tr{border-top:8px solid var(--mint);padding:6px 0}
   .sd-tbl td{border:0;padding:6px 20px}
-  .sd-tbl td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#5F7471;margin-bottom:4px}
+  .sd-tbl td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#5F7471;margin-bottom:4px}
   .sd-related{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
@@ -123,7 +123,7 @@
 .dp-portrait{aspect-ratio:4/5;border-radius:220px 220px 32px 32px;background:linear-gradient(160deg,var(--mint) 0%,#B9D3CD 55%,var(--teal) 100%);display:grid;place-items:center;box-shadow:0 40px 80px -40px rgba(23,53,50,.5)}
 .dp-portrait span{font:600 120px/1 var(--display);color:rgba(255,255,255,.85)}
 .dp-langs{position:absolute;left:-24px;bottom:32px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px -20px rgba(23,53,50,.4);display:flex;flex-direction:column;gap:4px;color:var(--ink)}
-.dp-langs-k{font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8A6A48}
+.dp-langs-k{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8A6A48}
 .dp-list{padding:28px}
 .dp-list a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .dp-list a:hover{color:var(--teal)}
@@ -133,3 +133,4 @@
 @media (max-width:960px){.dp-hero,.dp-plans{grid-template-columns:minmax(0,1fr)}.dp-langs{left:12px}}
 
 .sd-num i{width:10px;height:10px;border-radius:50%;background:currentColor}
+}

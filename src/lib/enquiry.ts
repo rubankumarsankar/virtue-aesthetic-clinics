@@ -27,7 +27,7 @@ export type PreferredTime = (typeof preferredTimes)[number];
 
 const allowedConcerns = new Set<string>([...contactConcerns, ...bookingConcerns]);
 
-export type EnquiryField = "name" | "mobile" | "email" | "concern" | "date" | "time" | "message" | "consent";
+export type EnquiryField = "name" | "mobile" | "email" | "concern" | "date" | "time" | "message" | "consent" | "preference";
 
 export type EnquiryValues = Partial<Record<EnquiryField, string>>;
 
@@ -93,6 +93,7 @@ export function parseEnquiry(
     time: text(formData, "time") || "Any time",
     message: text(formData, "message"),
     consent: text(formData, "consent"),
+    preference: text(formData, "preference") === "WhatsApp" ? "WhatsApp" : "Call",
   } satisfies EnquiryValues;
 
   const errors: Partial<Record<EnquiryField, string>> = {};
@@ -112,7 +113,9 @@ export function parseEnquiry(
   const time = preferredTimes.find((choice) => choice === values.time);
   if (!time) errors.time = "Please choose a preferred time.";
 
-  if (values.message.length > 1000) errors.message = "Please keep your message under 1000 characters.";
+  const booking = text(formData, "source") === "booking-modal";
+  const limit = booking ? 1000 : 960;
+  if (values.message.length > limit) errors.message = `Please keep your message under ${limit} characters.`;
 
   if (values.consent !== "on") errors.consent = "Please confirm that the clinic may contact you.";
 
@@ -129,8 +132,8 @@ export function parseEnquiry(
       concern: values.concern,
       date: values.date || undefined,
       time,
-      message: values.message || undefined,
-      source: text(formData, "source") === "booking-modal" ? "booking-modal" : "contact-page",
+      message: booking ? values.message || undefined : `Preferred contact: ${values.preference}\n${values.message}`.trim(),
+      source: booking ? "booking-modal" : "contact-page",
     },
   };
 }

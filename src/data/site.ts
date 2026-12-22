@@ -19,7 +19,21 @@ export const USING_DUMMY_CONTACTS = false;
 
 const phone: ContactPoint = { display: "+91 75300 30580", href: "tel:+917530030580" };
 // Same number as the phone line — change here if WhatsApp uses a different number.
-const whatsapp: ContactPoint = { display: "+91 75300 30580", href: "https://wa.me/917530030580" };
+const WHATSAPP_NUMBER = "917530030580";
+
+/** Message typed into WhatsApp when a visitor taps a WhatsApp button (they can edit it before sending). */
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hello Virtue Aesthetic Clinic, I would like to book a consultation. Please share the available dates and timings.";
+
+/** wa.me link that opens a chat with the clinic, with `message` already filled in. */
+export const whatsappLink = (message: string = WHATSAPP_DEFAULT_MESSAGE) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+/** Prefilled message for a specific treatment page, so the clinic knows what the visitor is asking about. */
+export const whatsappLinkFor = (treatment: string) =>
+  whatsappLink(`Hello Virtue Aesthetic Clinic, I would like to know more about ${treatment}. Please share the available dates and timings for a consultation.`);
+
+const whatsapp: ContactPoint = { display: "+91 75300 30580", href: whatsappLink() };
 const email: ContactPoint = { display: "virtueaestheticambattur@gmail.com", href: "mailto:virtueaestheticambattur@gmail.com" };
 
 /** Full postal address shown on the site (one place to change it). */

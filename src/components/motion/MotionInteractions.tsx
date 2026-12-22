@@ -42,6 +42,30 @@ export default function MotionInteractions() {
       { rootMargin: "0px 0px -12% 0px" },
     );
     headings.forEach((h) => headingObserver.observe(h));
+
+    // ---- motion budget: ambient loops (spinning badges, bobbing cards, marquees) only run while on screen ----
+    const loops = new Map<Element, CSSAnimation[]>();
+    for (const animation of document.getAnimations()) {
+      if (!(animation instanceof CSSAnimation) || animation.effect?.getTiming().iterations !== Infinity) continue;
+      const target = (animation.effect as KeyframeEffect | null)?.target;
+      if (target instanceof Element) loops.set(target, [...(loops.get(target) ?? []), animation]);
+    }
+    const loopObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          for (const animation of loops.get(entry.target) ?? []) {
+            if (entry.isIntersecting) animation.play();
+            else animation.pause();
+          }
+        }
+      },
+      { rootMargin: "100px 0px" },
+    );
+    loops.forEach((_, target) => loopObserver.observe(target));
+    cleanups.push(() => {
+      loopObserver.disconnect();
+      loops.forEach((list) => list.forEach((animation) => animation.play()));
+    });
     cleanups.push(() => {
       headingObserver.disconnect();
       animations.forEach((animation) => animation.cancel());

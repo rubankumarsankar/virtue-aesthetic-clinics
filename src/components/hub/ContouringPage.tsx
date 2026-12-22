@@ -3,7 +3,7 @@ import HubHero from "@/components/hub/HubHero";
 import ServiceDetailSections from "@/components/hub/ServiceDetailSections";
 import { detailJsonLd } from "@/components/hub/ServicePage";
 import type { ServiceDetail } from "@/data/service-details/types";
-import { clinic } from "@/data/site";
+import { whatsappLinkFor } from "@/data/site";
 
 type ContouringDetail = ServiceDetail & { name: string; image: { src: string; alt: string } };
 
@@ -30,7 +30,7 @@ export default function ContouringPage({ d, path }: { d: ContouringDetail; path:
         size={d.hero.words.length > 4 ? 90 : 96}
         lead={d.hero.lead}
         bookLabel={d.hero.bookLabel}
-        secondary={{ label: "Ask a Question on WhatsApp", href: clinic.whatsapp.href ?? "/contact", whatsapp: true }}
+        secondary={{ label: "Ask a Question on WhatsApp", href: whatsappLinkFor(d.name), whatsapp: true }}
         image={d.image}
         imageAlt={d.image.alt}
         tint="linear-gradient(120deg,#F1E4D4 0%,#D9B98A 60%,#8A6A52 100%)"

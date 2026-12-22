@@ -9,6 +9,7 @@ const items: { href: string; label: string; icon: ComponentType<{ size?: number 
   { href: "/admin", label: "Dashboard", icon: HomeIcon },
   { href: "/admin/bookings", label: "Bookings", icon: CalendarIcon },
   { href: "/admin/enquiries", label: "Contact enquiries", icon: PhoneIcon },
+  { href: "/admin/settings", label: "Settings", icon: SettingsIcon },
   // Services (/admin/services) is hidden from the menu at the client's request; the page and its data are kept.
 ];
 
@@ -35,4 +36,11 @@ export function AdminNavLinks({ pathname = null }: { pathname?: string | null })
 /** Reads the URL, so it must render inside <Suspense> on dynamic routes. */
 export default function AdminNav() {
   return <AdminNavLinks pathname={usePathname()} />;
+}
+
+function SettingsIcon({ size = 18 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+    <path d="M3 7h4m6 0h8M3 17h9m6 0h3" />
+    <circle cx="10" cy="7" r="3" /><circle cx="15" cy="17" r="3" />
+  </svg>;
 }

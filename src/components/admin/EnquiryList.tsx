@@ -4,6 +4,12 @@ import { ENQUIRY_PAGE_SIZE, enquiryStatuses, listEnquiries, type EnquirySource, 
 import { Badge, DbErrorNotice, Panel, formatDate, formatDateTime } from "./ui";
 import EnquiryActions from "./EnquiryActions";
 
+/** Opens WhatsApp to the patient with a reply already typed, which the clinic can edit before sending. */
+const replyOnWhatsApp = (mobile: string, name: string, concern: string | null) =>
+  `https://wa.me/91${mobile}?text=${encodeURIComponent(
+    `Hello ${name}, this is Virtue Aesthetic Clinic, Ambattur. Thank you for your enquiry${concern ? ` about ${concern}` : ""}. We would be happy to help you book a consultation. Which date and time suits you?`,
+  )}`;
+
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -90,7 +96,7 @@ export default async function EnquiryList({ source, searchParams, basePath }: { 
                       <dt>Mobile</dt>
                       <dd>
                         <a href={`tel:+91${r.mobile}`}>+91 {r.mobile}</a> ·{" "}
-                        <a href={`https://wa.me/91${r.mobile}`} target="_blank" rel="noopener noreferrer">
+                        <a href={replyOnWhatsApp(r.mobile, r.name, r.concern)} target="_blank" rel="noopener noreferrer">
                           WhatsApp
                         </a>
                       </dd>

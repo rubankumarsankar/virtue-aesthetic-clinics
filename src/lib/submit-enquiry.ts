@@ -1,7 +1,7 @@
 import { submitEnquiry } from "@/app/actions/enquiry";
 import type { EnquiryField, EnquiryState, EnquiryValues } from "./enquiry";
 
-const fields: EnquiryField[] = ["name", "mobile", "email", "concern", "date", "time", "message", "consent"];
+const fields: EnquiryField[] = ["name", "mobile", "email", "concern", "date", "time", "message", "consent", "preference"];
 
 /**
  * Client-side wrapper for the enquiry Server Action. If the request never reaches the server (offline, dropped
