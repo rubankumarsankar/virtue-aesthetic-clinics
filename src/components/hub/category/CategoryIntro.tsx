@@ -1,10 +1,11 @@
 import { ArrowDown } from "@/components/ui/Icons";
 import { Tbc } from "../Tbc";
+import { cx, h2, head, section, statement, textLink } from "./ui";
 
 type Props = {
   kicker: string;
   title: string;
-  paragraphs: string[];
+  paragraphs: readonly string[];
   servicesAnchor: string;
 };
 
@@ -12,25 +13,25 @@ type Props = {
 export default function CategoryIntro({ kicker, title, paragraphs, servicesAnchor }: Props) {
   const [lead, ...rest] = paragraphs;
   return (
-    <section id="overview" className="ct-sec ct-intro">
+    <section id="overview" className={cx(section, "pt-[120px] pb-[110px]")}>
       <div className="wrap">
-        <div className="ct-head rv">
+        <div className={cx(head, "rv")}>
           <span className="kick">{kicker}</span>
-          <h2 className="h2 ct-h2 ct-intro-title">{title}</h2>
+          <h2 className={cx(h2, "max-w-[900px]")}>{title}</h2>
         </div>
-        <div className="ct-intro-grid rv">
+        <div className="rv mt-14 grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-[clamp(40px,7vw,112px)] border-t border-line pt-11 max-[960px]:mt-10 max-[960px]:grid-cols-[minmax(0,1fr)] max-[960px]:pt-8">
           {lead && (
-            <p className="ct-statement">
+            <p className={statement}>
               <Tbc text={lead} />
             </p>
           )}
-          <div className="ct-intro-side">
+          <div className="flex flex-col items-start gap-[18px] pt-1.5 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_p]:text-muted">
             {rest.map((t) => (
               <p key={t}>
                 <Tbc text={t} />
               </p>
             ))}
-            <a className="ct-textlink" href={`#${servicesAnchor}`}>
+            <a className={textLink} href={`#${servicesAnchor}`}>
               See the services <ArrowDown size={15} />
             </a>
           </div>

@@ -17,7 +17,6 @@ import "@/styles/canvas.css";
 import "@/styles/chrome-motion.css";
 import "@/styles/service-detail.css";
 import "@/styles/about-doctors.css";
-import "@/styles/category.css";
 import "@/styles/clinic-pages.css";
 
 /** Headings: Instrument Serif (one weight, with a true italic for accent words). */

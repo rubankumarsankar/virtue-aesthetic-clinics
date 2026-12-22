@@ -19,7 +19,12 @@
   --font-display: var(--display);
   --font-body: var(--body);
   --ease-out-soft: cubic-bezier(.2, .8, .2, 1);
+  --animate-ct-in: ct-in .7s cubic-bezier(.2, .8, .2, 1) both;
 }
+
+/* Keyframes used by Tailwind classes (kept outside @theme so they are always emitted). */
+@keyframes ct-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes ct-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @layer legacy {
 :root {
