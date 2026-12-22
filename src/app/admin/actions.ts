@@ -3,7 +3,7 @@
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, destroySession, requireAdmin, verifyCredentials } from "@/lib/auth";
-import { deleteEnquiry, enquiryStatuses, updateEnquiry, type EnquiryStatus } from "@/lib/enquiries";
+import { deleteEnquiry, enquiryStatuses, updateEnquiry } from "@/lib/enquiries";
 import {
   SERVICES_TAG,
   createService,
@@ -91,8 +91,9 @@ async function dbWrite(what: string, write: () => Promise<unknown>): Promise<voi
 export async function updateEnquiryAction(fd: FormData): Promise<void> {
   await requireAdmin();
   const id = toId(fd);
-  const status = text(fd, "status") as EnquiryStatus;
-  if (!id || !enquiryStatuses.includes(status)) return;
+  const requestedStatus = text(fd, "status");
+  const status = enquiryStatuses.find((choice) => choice === requestedStatus);
+  if (!id || !status) return;
   const notes = text(fd, "notes").slice(0, 2000);
   await dbWrite("update the enquiry", () => updateEnquiry(id, status, notes || null));
   refresh();

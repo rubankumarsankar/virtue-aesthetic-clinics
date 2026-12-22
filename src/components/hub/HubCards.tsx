@@ -25,9 +25,8 @@ export default function HubCards({ kicker, title, cards, bookLabel, columns = 2,
           </h2>
         </div>
         <div className={columns === 3 ? "hb-grid3" : "hb-grid2"}>
-          {cards.map((c, i) => (
+          {cards.map((c) => (
             <div key={c.title} className={`hb-chs rv${ring ? " ring" : ""}`}>
-              <span className="hb-chn">{String(i + 1).padStart(2, "0")}</span>
               <h3>{c.title}</h3>
               {c.text && (
                 <p>

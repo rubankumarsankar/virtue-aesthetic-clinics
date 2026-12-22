@@ -1,8 +1,14 @@
 # Virtue Aesthetic Clinic — website & admin panel
 
+Use Node.js 22.18+ on the 22.x line or Node.js 24+ with native TypeScript enabled. The production host relies on Node to load `next.config.mts` without native SWC.
+
+Install dependencies with `npm ci`. Run `npm run typecheck` and `npm run lint` to check the app and scripts.
+
+For a release, set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS origin and run `npm run build:release` in a separate checkout. Never rebuild a directory while a server uses it. Promote the tested build as a new release and verify the live sitemap and robots file.
+
 The marketing site and enquiry/booking admin for Virtue Aesthetic Clinic, Ambattur (Chennai).
 
-- **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, MySQL (`mysql2`), `motion`.
+- **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, MySQL (`mysql2`), CSS animations.
 - **Public site:** home, contact, treatments hub, four category hubs (skin, hair, laser, skin rejuvenation), one page per service, and body contouring.
 - **Admin (`/admin`):** bookings and enquiries (status and notes), and the services shown on the home page.
 
@@ -56,7 +62,7 @@ src/proxy.ts             redirects /admin to the login page when there is no ses
 
 - **Clinic facts** (phone, WhatsApp, email, address, hours, map) are in `src/data/site.ts`.
 - **Treatment hubs and services** are in `src/data/hubs/*.ts`. Adding a service there creates its page, sitemap entry and links automatically.
-- Text in `[square brackets]` is a fact still to be confirmed. It is highlighted on the page and removed from structured data. Replace all of them before launch.
+- Text in `[square brackets]` is a fact still to be confirmed. The Tbc component strips these notes before rendering. Replace all of them before launch.
 
 ## Before going live
 

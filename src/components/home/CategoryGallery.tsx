@@ -4,15 +4,6 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
 
-/** Bento position of each category tile (12-column grid; Skin is the large tile). */
-const placement = [
-  { gridColumn: "span 7", gridRow: "span 2" },
-  { gridColumn: "span 5" },
-  { gridColumn: "span 5" },
-  { gridColumn: "span 6" },
-  { gridColumn: "span 6" },
-];
-
 /** Category bento: one linked tile per category, with Body & Face Contouring's other pages listed underneath. */
 export default function CategoryGallery() {
   return (
@@ -37,9 +28,9 @@ export default function CategoryGallery() {
 
         <div className="cv-gal photo">
           {categories.map((c, i) => (
-            <Link key={c.title} href={c.link} className="cv-tile t-dark rv" style={{ ...placement[i], background: c.bg, "--tile": c.bg }}>
+            <Link key={c.title} href={c.link} className="cv-tile t-dark rv" style={{ background: c.bg }}>
               <div className="media img still">
-                <Photo src={c.image.src} alt={c.image.alt} sizes={i === 0 ? "(max-width: 960px) 100vw, 760px" : "(max-width: 960px) 100vw, 640px"} objectPosition={i === 0 ? "35% 20%" : "center 30%"} />
+                <Photo src={c.image.src} alt={c.image.alt} sizes={i < 3 ? "(max-width: 960px) 100vw, 410px" : "(max-width: 960px) 100vw, 610px"} />
               </div>
               <div className="tin">
                 <h3 className="tt">{c.title}</h3>
@@ -53,9 +44,6 @@ export default function CategoryGallery() {
                   </span>
                 </span>
               </div>
-              <span className="gn" aria-hidden="true">
-                0{c.n}
-              </span>
             </Link>
           ))}
         </div>

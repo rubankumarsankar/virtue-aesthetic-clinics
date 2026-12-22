@@ -60,10 +60,10 @@ export const bodyFaceContouring = {
 } as const;
 
 export const categories: Category[] = [
-  { n: 1, title: "Skin & Dermatology", text: "From acne and acne scars to pigmentation, warts, skin tags and other skin concerns, explore dermatologist-assessed treatment options.", cta: "Explore Skin Treatments", link: "/treatments/skin/", bg: "#173532", image: { src: "/images/features/categories/skin-dermatology-800x450.webp", alt: "Clinician examining facial skin" } },
-  { n: 2, title: "Hair & Scalp", text: "Explore treatment options for hair fall, thinning, scalp concerns and hair restoration, including hair boosters with mesotherapy and exosomes.", cta: "Explore Hair Treatments", link: "/treatments/hair/", bg: "#316863", image: { src: "/images/features/categories/hair-scalp-800x450.webp", alt: "Clinician examining the scalp" } },
-  { n: 3, title: "Laser & Energy-Based Treatments", text: "Learn about available laser and energy-based procedures, such as laser hair reduction, CO2 laser and RF microneedling (MNRF), for selected skin and aesthetic concerns.", cta: "Explore Laser Treatments", link: "/treatments/laser/", bg: "#3F7A73", image: { src: "/images/features/categories/laser-treatment-800x450.webp", alt: "Clinician preparing for a laser treatment" } },
-  { n: 4, title: "Skin Rejuvenation & Aesthetics", text: "Discover facials including the ZO medical-grade celebrity facial, peels, dermaplaning, skin boosters and injectables such as Botox, fillers and thread lifts, plus pre-bridal programmes.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/", bg: "#24504B", image: { src: "/images/features/categories/skin-rejuvenation-800x450.webp", alt: "Clinician discussing skin rejuvenation with a patient" } },
+  { n: 1, title: "Skin & Dermatology", text: "From acne and acne scars to pigmentation, warts, skin tags and other skin concerns, explore dermatologist-assessed treatment options.", cta: "Explore Skin Treatments", link: "/treatments/skin/", bg: "#173532", image: { src: "/images/features/categories/skin-dermatology.webp", alt: "Clinician examining facial skin" } },
+  { n: 2, title: "Hair & Scalp", text: "Explore treatment options for hair fall, thinning, scalp concerns and hair restoration, including hair boosters with mesotherapy and exosomes.", cta: "Explore Hair Treatments", link: "/treatments/hair/", bg: "#316863", image: { src: "/images/features/categories/hair-scalp.webp", alt: "Clinician examining the scalp" } },
+  { n: 3, title: "Laser & Energy-Based Treatments", text: "Learn about available laser and energy-based procedures, such as laser hair reduction, CO2 laser and RF microneedling (MNRF), for selected skin and aesthetic concerns.", cta: "Explore Laser Treatments", link: "/treatments/laser/", bg: "#3F7A73", image: { src: "/images/features/categories/laser-treatment.webp", alt: "Clinician preparing for a laser treatment" } },
+  { n: 4, title: "Skin Rejuvenation & Aesthetics", text: "Discover facials including the ZO medical-grade celebrity facial, peels, dermaplaning, skin boosters and injectables such as Botox, fillers and thread lifts, plus pre-bridal programmes.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/", bg: "#24504B", image: { src: "/images/features/categories/skin-rejuvenation.webp", alt: "Clinician discussing skin rejuvenation with a patient" } },
   {
     n: 5,
     title: bodyFaceContouring.label,
@@ -71,7 +71,7 @@ export const categories: Category[] = [
     cta: "Explore Body Contouring",
     link: bodyFaceContouring.links[0].link,
     bg: "#26524E",
-    image: { src: "/images/features/categories/body-contouring-800x450.webp", alt: "Clinician and patient discussing body contouring equipment" },
+    image: { src: "/images/features/categories/body-contouring.webp", alt: "Clinician showing a patient a body contouring applicator" },
     subLinks: bodyFaceContouring.links.slice(1),
   },
 ];
@@ -105,7 +105,7 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
  * The portrait is a design mockup: replace it with Dr. Abinaya RM's approved headshot before publishing.
  */
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Learn more about Dr. Abinaya RM, including verified medical qualifications, registration, clinical experience and areas of practice.", link: "/doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
+  { name: "Dr. Abinaya RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinaya RM and learn about her approach to dermatology consultations.", link: "/doctors", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
 ];
 
 /**
@@ -145,10 +145,10 @@ export const PATIENT_STORIES_PUBLISHED = false;
 
 /** Phase 2: suggested editorial topics, not published articles. All link to the /blogs/ placeholder for now. */
 export const blogs = [
-  { title: "Understanding Common Causes of Acne", tag: "Skin", link: "/treatments/skin/acne-treatment", image: { src: "/images/home/editorial/acne-guide.webp", alt: "Portrait showing mild forehead acne" } },
-  { title: "What Should You Know About Skin Pigmentation?", tag: "Skin", link: "/treatments/skin/pigmentation-treatment", image: { src: "/images/home/editorial/pigmentation-guide.webp", alt: "Close-up of natural cheek pigmentation" } },
-  { title: "Hair Fall and Hair Thinning: When Should You Seek Advice?", tag: "Hair", link: "/treatments/hair/hair-loss-treatment", image: { src: "/images/home/editorial/hair-thinning-guide.webp", alt: "Woman checking her hair parting in a mirror" } },
-  { title: "What to Know Before Considering Laser Hair Reduction", tag: "Laser", link: "/treatments/laser/laser-hair-reduction", image: { src: "/images/home/editorial/laser-reduction-guide.webp", alt: "Protective eyewear beside a laser hair reduction handpiece" } },
+  { title: "Acne Assessment and Treatment Options", tag: "Skin", link: "/treatments/skin/acne-treatment", image: { src: "/images/home/editorial/acne-guide.webp", alt: "Portrait showing mild forehead acne" } },
+  { title: "Skin Pigmentation Treatment Options", tag: "Skin", link: "/treatments/skin/pigmentation-treatment", image: { src: "/images/home/editorial/pigmentation-guide.webp", alt: "Close-up of natural cheek pigmentation" } },
+  { title: "Hair Loss Assessment and Treatment", tag: "Hair", link: "/treatments/hair/hair-loss-treatment", image: { src: "/images/home/editorial/hair-thinning-guide.webp", alt: "Woman checking her hair parting in a mirror" } },
+  { title: "A Guide to Laser Hair Reduction", tag: "Laser", link: "/treatments/laser/laser-hair-reduction", image: { src: "/images/home/editorial/laser-reduction-guide.webp", alt: "Protective eyewear beside a laser hair reduction handpiece" } },
 ];
 
 export const faqs = [
@@ -164,8 +164,8 @@ export const faqs = [
 /** Section photographs for the home page (public/images/home). */
 export const homeImages = {
   heroLeft: { src: "/images/home/01-hero/skin-profile.webp", alt: "South Indian woman with healthy skin against a teal backdrop" },
-  hero: { src: "/images/home/01-hero/consultation.webp", alt: "Dermatologist discussing a patient's skin concern during a consultation at Virtue Aesthetic Clinic, Ambattur" },
-  heroRight: { src: "/images/home/01-hero/clinic-interior.webp", alt: "Virtue Aesthetic Clinic reception and waiting area in Ambattur, Chennai" },
+  hero: { src: "/images/home/01-hero/consultation.webp", alt: "Clinician discussing a patient's skin concerns" },
+  heroRight: { src: "/images/home/01-hero/clinic-interior.webp", alt: "Clinic reception with a curved desk and indoor plants" },
   why: { src: "/images/home/editorial/why-virtue.webp", alt: "Clinician explaining the findings of a dermatology assessment" },
   faq: { src: "/images/home/editorial/faq.webp", alt: "" },
   cta: { src: "/images/home/editorial/booking-banner.webp", alt: "" },
@@ -177,8 +177,8 @@ export const clinicMap = clinic.map;
 
 /** Hero images for treatment pages that are not built yet. */
 export const treatmentPageHeroes = {
-  antiAgeing: { src: "/images/features/categories/skin-rejuvenation-800x450.webp", alt: "Natural skin radiance consultation in champagne light" },
-  prp: { src: "/images/home/06-treatment-options/prp.webp", alt: "PRP treatment preparation in a clinic" },
+  antiAgeing: { src: "/images/hubs/rejuvenation/anti-aging-treatments.webp", alt: "Mature woman discussing skin ageing with a clinician" },
+  prp: { src: "/images/hubs/hair/prp-hair-treatment.webp", alt: "PRP sample on a tray during a scalp assessment" },
 } satisfies Record<string, ImageRef>;
 
 export const contactDetails: { label: string; value: string; href?: string; wide?: boolean }[] = [

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { getEnquiryStats, listEnquiries } from "@/lib/enquiries";
-import { listServices } from "@/lib/services";
 import { Badge, DbErrorNotice, PageHeader, Panel, TableSkeleton, formatDateTime } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -23,12 +22,12 @@ async function Dashboard() {
   await requireAdmin();
   let data;
   try {
-    const [stats, { rows: recent }, services] = await Promise.all([getEnquiryStats(), listEnquiries({ limit: 8 }), listServices()]);
-    data = { stats, recent, services };
+    const [stats, { rows: recent }] = await Promise.all([getEnquiryStats(), listEnquiries({ limit: 8 })]);
+    data = { stats, recent };
   } catch (error) {
     return <DbErrorNotice error={error} />;
   }
-  const { stats, recent, services } = data;
+  const { stats, recent } = data;
   const b = stats["booking-modal"];
   const c = stats["contact-page"];
 
@@ -36,7 +35,6 @@ async function Dashboard() {
     { label: "New bookings", value: b.new, sub: `${b.total} total`, href: "/admin/bookings?status=new", accent: true },
     { label: "New contact enquiries", value: c.new, sub: `${c.total} total`, href: "/admin/enquiries?status=new", accent: true },
     { label: "Booked consultations", value: b.booked + c.booked, sub: "across both channels", href: "/admin/bookings?status=booked" },
-    { label: "Published services", value: services.filter((s) => s.isPublished).length, sub: `${services.length} total`, href: "/admin/services" },
   ];
 
   return (

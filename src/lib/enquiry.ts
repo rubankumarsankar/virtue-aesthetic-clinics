@@ -26,7 +26,6 @@ export const preferredTimes = ["Any time", "Morning", "Afternoon", "Evening"] as
 export type PreferredTime = (typeof preferredTimes)[number];
 
 const allowedConcerns = new Set<string>([...contactConcerns, ...bookingConcerns]);
-const allowedTimes = new Set<string>(preferredTimes);
 
 export type EnquiryField = "name" | "mobile" | "email" | "concern" | "date" | "time" | "message" | "consent";
 
@@ -110,13 +109,14 @@ export function parseEnquiry(
   const dateError = values.date ? checkPreferredDate(values.date) : null;
   if (dateError) errors.date = dateError;
 
-  if (!allowedTimes.has(values.time)) errors.time = "Please choose a preferred time.";
+  const time = preferredTimes.find((choice) => choice === values.time);
+  if (!time) errors.time = "Please choose a preferred time.";
 
   if (values.message.length > 1000) errors.message = "Please keep your message under 1000 characters.";
 
   if (values.consent !== "on") errors.consent = "Please confirm that the clinic may contact you.";
 
-  if (Object.keys(errors).length > 0 || !mobile) {
+  if (Object.keys(errors).length > 0 || !mobile || !time) {
     return { ok: false, errors, values };
   }
 
@@ -128,7 +128,7 @@ export function parseEnquiry(
       email: values.email || undefined,
       concern: values.concern,
       date: values.date || undefined,
-      time: values.time as PreferredTime,
+      time,
       message: values.message || undefined,
       source: text(formData, "source") === "booking-modal" ? "booking-modal" : "contact-page",
     },

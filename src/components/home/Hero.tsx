@@ -1,5 +1,4 @@
 import BookButton from "@/components/booking/BookButton";
-import RotatingBadge from "@/components/booking/RotatingBadge";
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
 import { homeImages } from "@/data/home";
@@ -83,7 +82,6 @@ export default function Hero() {
           <i />
           Ambattur, Chennai
         </span>
-        <RotatingBadge id="ring-home" trackLocation="hero_badge" style={{ left: "50%", top: -74, marginLeft: -74 }} />
       </div>
 
       {/* slow rotating glow behind the hero (last child so the scroll-linked headline rule still matches) */}

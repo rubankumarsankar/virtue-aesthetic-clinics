@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
-import { CalendarIcon, HomeIcon, PhoneIcon, SparkleIcon } from "@/components/ui/Icons";
+import { CalendarIcon, HomeIcon, PhoneIcon } from "@/components/ui/Icons";
 
 const items: { href: string; label: string; icon: ComponentType<{ size?: number }> }[] = [
   { href: "/admin", label: "Dashboard", icon: HomeIcon },
   { href: "/admin/bookings", label: "Bookings", icon: CalendarIcon },
   { href: "/admin/enquiries", label: "Contact enquiries", icon: PhoneIcon },
-  { href: "/admin/services", label: "Services", icon: SparkleIcon },
+  // Services (/admin/services) is hidden from the menu at the client's request; the page and its data are kept.
 ];
 
 const isActive = (href: string, pathname: string | null) =>

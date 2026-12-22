@@ -8,9 +8,9 @@ import Directions from "@/components/contact/Directions";
 import BookingQuestions from "@/components/contact/BookingQuestions";
 import BookingCta from "@/components/contact/BookingCta";
 
-const title = "Contact Us – Book a Consultation in Ambattur";
+const title = "Contact Us in Ambattur";
 const description =
-  "Contact Virtue Aesthetic Clinic in Ambattur, Chennai. Call, WhatsApp or send an enquiry to book a skin, hair or aesthetic consultation, and get directions to the clinic.";
+  "Call, message or book a skin, hair or aesthetic consultation at Virtue Aesthetic Clinic in Ambattur, Chennai. Find directions and opening hours.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/contact" });
 

@@ -122,7 +122,7 @@ export default function DrAkshayaaPage() {
                   <Image src={d.portrait} alt={`Dr. Akshayaa JC, aesthetic doctor at Virtue Aesthetic Clinic`} fill sizes="(max-width: 960px) 100vw, 480px" style={{ objectFit: "cover", objectPosition: "center top" }} />
                 </div>
               ) : (
-                <div role="img" aria-label={`Professional headshot of ${d.name} pending`} className="dp-portrait">
+                <div role="img" aria-label={`Portrait of ${d.name}`} className="dp-portrait">
                   <span aria-hidden="true">AJ</span>
                 </div>
               )}
@@ -147,9 +147,8 @@ export default function DrAkshayaaPage() {
             <p className="sd-sub">{d.quote}</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {d.approach.map((a, i) => (
+            {d.approach.map((a) => (
               <div key={a.title} className="sd-cause rv">
-                <span className="sd-cn">{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingTop: 6 }}>
                   <h3 style={{ fontSize: 19, fontWeight: 600 }}>{a.title}</h3>
                   <p style={{ fontSize: 16, lineHeight: 1.6, color: "#4A5F5C", paddingTop: 0 }}>{a.text}</p>

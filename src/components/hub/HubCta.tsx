@@ -25,8 +25,6 @@ export default function HubCta({ title, text, bookLabel, extraLink, trackLocatio
         <div className="hb-cta-grid">
           <div className="hb-cta-copy">
             <div className="hb-cta-kicker">
-              <span>01</span>
-              <i aria-hidden="true" />
               <b>Next step</b>
             </div>
             <h2 className="h2">{title}</h2>

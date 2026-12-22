@@ -87,13 +87,13 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
   // Phase 2: suggested topics only — every card points to the /blogs/ placeholder until articles are published.
   const list = (
     <div className="blog-g">
-      {blogs.map((b, i) => (
+      {blogs.map((b) => (
         <Link key={b.title} href={b.link} className="blog-card rv">
           <span className="img still blog-media" aria-hidden="true">
             <Photo src={b.image.src} alt={b.image.alt} sizes="(max-width: 960px) 100vw, 340px" objectPosition="center 30%" />
           </span>
           <span className="blog-tag">
-            0{i + 1} · {b.tag}
+            {b.tag}
           </span>
           <span className="blog-t">{b.title}</span>
           <span className="blog-go" aria-hidden="true">

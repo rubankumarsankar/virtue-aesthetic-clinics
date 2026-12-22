@@ -111,12 +111,13 @@ export default function Journey() {
 
         <div ref={trackRef} className="jn-track" style={{ "--jn-steps": STEPS }}>
           <div ref={stickyRef} className="jn-sticky">
-            <div ref={stepsRef} className="steps scrub rv" aria-label="Consultation steps" style={{ display: "flex", gap: 20 }}>
+            <div ref={stepsRef} className="steps scrub rv" role="group" aria-label="Consultation steps" style={{ display: "flex", gap: 20 }}>
               {journeySteps.map((s, i) => (
                 <button
                   key={s.title}
                   type="button"
                   className={`sbtn ${i === step ? "on" : i < step ? "done" : ""}`}
+                  aria-label={s.title}
                   aria-controls={`journey-step-${i}`}
                   aria-current={i === step ? "step" : undefined}
                   onClick={() => goTo(i)}
@@ -128,7 +129,6 @@ export default function Journey() {
                     <span className="img still jn-icon" aria-hidden="true">
                       <Photo src={s.icon} alt="" sizes="48px" objectPosition="center top" />
                     </span>
-                    STEP 0{i + 1}
                   </span>
                   <span className="st">{s.title}</span>
                 </button>
@@ -146,7 +146,6 @@ export default function Journey() {
                     aria-label={`Step ${i + 1} of ${STEPS}: ${s.title}`}
                   >
                     <div className="jn-side">
-                      <span className="jn-num">0{i + 1}</span>
                       <div className="img still jn-bigicon" aria-hidden="true">
                         <Photo src={s.icon} alt="" sizes="120px" objectPosition="center top" />
                       </div>

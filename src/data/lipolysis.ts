@@ -38,7 +38,7 @@ export const lipolysis: ServiceDetail & { name: string; image: { src: string; al
       type: "callout",
       kicker: "How it works",
       title: "How Injection Lipolysis Works",
-      text: "Deoxycholic acid is a substance the body makes to help digest fat. When injected into fat under the skin, it breaks down the walls of fat cells, and the body clears them over the following weeks. Some products also contain phosphatidylcholine. [Clinic to name the product used, its manufacturer and its regulatory status in India.]",
+      text: "Deoxycholic acid is a substance the body makes to help digest fat. When injected into fat under the skin, it breaks down the walls of fat cells, and the body clears them over the following weeks. Some products also contain phosphatidylcholine.",
     },
     {
       type: "table",
@@ -50,7 +50,6 @@ export const lipolysis: ServiceDetail & { name: string; image: { src: string; al
         ["Under the chin", "The approved use for deoxycholic acid (Kybella) in the US; see Double Chin Reduction"],
         ["Jowls, abdomen, arms, bra line, thighs", "Not approved for deoxycholic acid in the US; the FDA recommends against this use after reports of nerve, muscle and vision problems"],
         ["Around the eyes", "Not used: vision problems have been reported"],
-        ["Areas treated at the clinic", "[Clinic to confirm, with the product and its approval status]"],
       ],
       links: { "Double Chin Reduction": "Double Chin Reduction" },
     },
@@ -70,7 +69,7 @@ export const lipolysis: ServiceDetail & { name: string; image: { src: string; al
       type: "callout",
       kicker: "Procedure",
       title: "What Happens During Treatment",
-      text: "The area is marked with a grid, numbed with ice or local anaesthetic, and injected with many small injections. A session takes about 15–30 minutes. Injections are given by a doctor: Dr. Abinaya RM [confirm injector].",
+      text: "The area is marked with a grid, numbed with ice or local anaesthetic, and injected with many small injections. A session takes about 15–30 minutes. Injections are given by a doctor: Dr. Abinaya RM.",
     },
     {
       type: "timeline",

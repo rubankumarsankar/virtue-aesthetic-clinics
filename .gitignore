@@ -12,11 +12,6 @@
 
 # testing
 /coverage
-# QA suite output (screenshots, Playwright/axe/Lighthouse JSON); regenerate with the suite in /tests
-/test-reports/
-/tests/node_modules/
-/tests/test-results/
-/tests/playwright-report/
 
 # next.js
 /.next/
@@ -34,6 +29,8 @@ desktop.ini
 *.swp
 
 # debug
+/.audit-next.*.log
+/audit-home.png
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

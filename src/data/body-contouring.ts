@@ -47,9 +47,8 @@ export const bodyContouring: ServiceDetail & { name: string; image: { src: strin
       rows: [
         ["How it works", "Controlled cooling damages fat cells, which the body clears over weeks", "Heat warms fat and the deeper skin; may also firm skin", "Low-frequency sound waves disrupt fat cells"],
         ["Feels like", "Pulling and intense cold, then numbness", "Warm massage", "Warmth and a buzzing or ringing sound"],
-        ["Sessions", "Often 1–2 per area [confirm]", "A course, often weekly [confirm]", "A course, often weekly [confirm]"],
+        ["Sessions", "Often 1–2 per area", "A course, often weekly", "A course, often weekly"],
         ["Evidence", "Most studied of the three", "Moderate; results vary by device", "Limited; results vary"],
-        ["Device at the clinic", "[brand and model]", "[brand and model]", "[brand and model]"],
       ],
       note: "The doctor may combine technologies, for example cryolipolysis for a bulge and RF for skin firmness.",
     },
@@ -117,7 +116,7 @@ export const bodyContouring: ServiceDetail & { name: string; image: { src: strin
       cols: 2,
       items: [
         "Dr. Abinaya RM, Dermatologist – assesses whether your fat is suitable for non-surgical treatment, checks for conditions that rule it out, and plans the technology and sessions.",
-        "Dr. Akshayaa JC, Clinical Cosmetologist – performs the device sessions and tracks your progress. [confirm from questionnaire]",
+        "Dr. Akshayaa JC, Clinical Cosmetologist – performs the device sessions and tracks your progress.",
       ],
     },
   ],

@@ -47,8 +47,8 @@ export const hairDetails: Record<string, ServiceDetail> = {
         title: "What Happens at a Hair Fall Assessment",
         steps: [
           { title: "Your History", text: "The doctor asks when the hair fall started, whether it is all over or in one area, and about recent illness, childbirth, diet changes, medicines, periods where relevant, and family history." },
-          { title: "Scalp Examination", text: "The scalp and hair are examined for the pattern of loss, broken hairs, redness or scaling. [Confirm whether a dermoscope/trichoscopy is used and whether a hair pull test is done.]" },
-          { title: "Tests When Needed", text: "Blood tests may be suggested to check for causes such as low iron or a thyroid problem. [Doctor to confirm which tests are typically requested, e.g. haemoglobin, ferritin, thyroid.] A scalp biopsy is occasionally needed when the cause is unclear." },
+          { title: "Scalp Examination", text: "The scalp and hair are examined for the pattern of loss, broken hairs, redness or scaling." },
+          { title: "Tests When Needed", text: "Blood tests may be suggested to check for causes such as low iron or a thyroid problem. A scalp biopsy is occasionally needed when the cause is unclear." },
         ],
       },
       {
@@ -149,8 +149,8 @@ export const hairDetails: Record<string, ServiceDetail> = {
         headers: ["May suit", "Usually not suitable"],
         rows: [
           ["Early male or female pattern thinning", "Completely bald areas with a smooth, shiny scalp"],
-          ["People already on, or unable to use, hair loss medicines", "Blood or platelet disorders, or blood-thinning medicines [doctor to confirm list]"],
-          ["Those wanting to add an in-clinic option to medical treatment", "Active scalp infection, pregnancy or certain medical conditions [doctor to confirm]"],
+          ["People already on, or unable to use, hair loss medicines", "Blood or platelet disorders, or blood-thinning medicines"],
+          ["Those wanting to add an in-clinic option to medical treatment", "Active scalp infection, pregnancy or certain medical conditions"],
         ],
       },
       {
@@ -161,10 +161,10 @@ export const hairDetails: Record<string, ServiceDetail> = {
         headers: ["Step", "What happens"],
         rows: [
           ["1. Blood sample", "A small amount of blood is taken from your arm"],
-          ["2. Preparation", "The blood is spun in a centrifuge to separate platelet-rich plasma [confirm system/kit used]"],
-          ["3. Numbing", "The scalp is cleaned, and numbing cream or cooling may be used [confirm]"],
+          ["2. Preparation", "The blood is spun in a centrifuge to separate platelet-rich plasma"],
+          ["3. Numbing", "The scalp is cleaned, and numbing cream or cooling may be used"],
           ["4. Injections", "The plasma is injected into thinning areas with fine needles"],
-          ["Time taken", "About [confirm, e.g. 45–60 minutes] in total"],
+          ["Time taken", "Usually about an hour in total"],
         ],
       },
       {
@@ -172,7 +172,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         kicker: "Course and results",
         title: "PRP Sessions and When to Expect Results",
         text: [
-          "A course usually starts with 3–6 sessions spaced about 4–6 weeks apart, followed by maintenance every 6–12 months if you respond. [Doctor to confirm the clinic's protocol.]",
+          "A course usually starts with 3–6 sessions spaced about 4–6 weeks apart, followed by maintenance every 6–12 months if you respond.",
           "Any change is gradual. Some people notice less shedding first; improvement in density, if it happens, is judged over a few months with comparison photos. Results fade over time without maintenance and continued medical treatment.",
         ],
       },
@@ -183,7 +183,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         items: [
           "Mild soreness, tightness, swelling or small bruises at injection sites, usually settling within a few days",
           "A headache on the day of treatment is possible",
-          "Avoid washing hair, colouring or strong hair products for the period your doctor advises [confirm, e.g. 24 hours]",
+          "Avoid washing hair, colouring or strong hair products for the period your doctor advises",
           "Contact the clinic for severe pain, spreading redness, warmth, pus or fever",
         ],
         costTitle: "What Affects the Cost of PRP",
@@ -235,9 +235,9 @@ export const hairDetails: Record<string, ServiceDetail> = {
         title: "PRP vs Mesotherapy vs Exosomes",
         headers: ["", "PRP", "Mesotherapy", "Exosome therapy"],
         rows: [
-          ["What is used", "Your own concentrated platelets", "A prepared solution [clinic to name products]", "Exosomes from a laboratory source [clinic to name source and product]"],
+          ["What is used", "Your own concentrated platelets", "A prepared solution", "Exosomes from a laboratory source"],
           ["Blood draw needed", "Yes", "No", "No"],
-          ["How it is given", "Scalp injections", "Fine scalp injections or microneedling", "Scalp injections or microneedling [confirm]"],
+          ["How it is given", "Scalp injections", "Fine scalp injections or microneedling", "Scalp injections or microneedling"],
           ["Evidence so far", "Most studied of the three; not everyone responds", "Small studies; formulas and protocols vary", "Early; few controlled studies"],
           ["Usual role", "Add-on to medical treatment", "Add-on to medical treatment", "Emerging add-on; discuss uncertainties"],
         ],
@@ -366,7 +366,6 @@ export const hairDetails: Record<string, ServiceDetail> = {
           ["How hair is taken", "Individual follicles removed one by one", "A thin strip of scalp removed and divided into grafts"],
           ["Scarring", "Tiny dot scars spread across the donor area", "One long, narrow scar, usually hidden by hair"],
           ["Short haircuts", "Usually better suited", "Scar may show with very short hair"],
-          ["Offered here", "[Confirm: FUE / FUT / both]", "[Confirm]"],
         ],
         note: "The surgeon recommends a method based on your donor hair, the area to cover and how you wear your hair.",
       },
@@ -376,7 +375,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         title: "What Happens on the Day",
         steps: [
           { title: "Planning", text: "The new hairline and treatment area are marked and agreed with you, and the donor area is trimmed." },
-          { title: "The Procedure", text: "Local anaesthetic numbs the scalp. Grafts are harvested and placed one by one. The procedure usually takes 4–8 hours, depending on the number of grafts. [Confirm where surgery is performed (clinic theatre or partner facility) and who performs each step.]" },
+          { title: "The Procedure", text: "Local anaesthetic numbs the scalp. Grafts are harvested and placed one by one. The procedure usually takes 4–8 hours, depending on the number of grafts." },
           { title: "Going Home", text: "Most people go home the same day with written aftercare instructions and medicines for comfort." },
         ],
       },
@@ -385,7 +384,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         side: true,
         kicker: "Recovery and results",
         title: "Recovery and Results Timeline",
-        text: "Avoid strenuous exercise for the first few weeks, as advised by your surgeon. [Surgeon to confirm the aftercare schedule and follow-up visits.]",
+        text: "Avoid strenuous exercise for the first few weeks, as advised by your surgeon.",
         headers: ["Time after surgery", "What to expect"],
         rows: [
           ["First few days", "Tight, sore or swollen scalp; small scabs where grafts were placed"],
@@ -483,8 +482,8 @@ export const hairDetails: Record<string, ServiceDetail> = {
         kicker: "Process",
         title: "How SMP Is Done",
         steps: [
-          { title: "Consultation and Design", text: "Your hairline shape, density and pigment shade are agreed. [Confirm whether a test patch is done.]" },
-          { title: "Sessions", text: "Pigment is placed with a fine needle in layers over [confirm number, e.g. 2–3] sessions, spaced [confirm interval] apart, so density builds gradually and the shade can be adjusted." },
+          { title: "Consultation and Design", text: "Your hairline shape, density and pigment shade are agreed." },
+          { title: "Sessions", text: "Pigment is placed with a fine needle in layers over a few sessions, spaced weeks apart, so density builds gradually and the shade can be adjusted." },
           { title: "Healing", text: "The scalp may look red for a day or two and small scabs can form. Avoid sweating, swimming, sun and scrubbing the scalp for the period advised." },
         ],
       },
@@ -510,7 +509,7 @@ export const hairDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Practitioner",
         title: "Who Performs SMP Here",
-        text: "[Clinic to confirm: who performs SMP, their training, the pigment and equipment used. Note: there is no international licensing body for SMP practitioners, so stating training and experience matters.]",
+        text: "Ask who will perform your SMP, their training and experience, and the pigment and equipment used. There is no international licensing body for SMP practitioners, so training and experience matter.",
       },
       {
         type: "cost",

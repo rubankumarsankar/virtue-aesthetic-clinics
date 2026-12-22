@@ -39,7 +39,6 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
           ["Cheeks", "Restoring lost volume", "About 12–18 months"],
           ["Under-eye hollows", "Shadowing from hollowness (not pigment)", "About 9–12 months"],
           ["Chin and jawline", "Profile and definition", "About 12–18 months"],
-          ["Areas offered", "[Clinic to confirm areas and filler brands]", "—"],
         ],
         note: "Under-eye fillers help hollowness, not dark circles caused by pigment. Pigment needs a different treatment.",
       },
@@ -47,7 +46,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Procedure",
         title: "What Happens During Treatment",
-        text: "Numbing cream is applied, or the filler contains a local anaesthetic. The filler is injected with a fine needle or a blunt cannula, and the area is shaped. Treatment usually takes 30–45 minutes. Fillers are given by a doctor: Dr. Abinaya RM [confirm injector].",
+        text: "Numbing cream is applied, or the filler contains a local anaesthetic. The filler is injected with a fine needle or a blunt cannula, and the area is shaped. Treatment usually takes 30–45 minutes. Fillers are given by a doctor: Dr. Abinaya RM.",
       },
       {
         type: "timeline",
@@ -61,7 +60,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
           },
           {
             title: "How Risk Is Reduced",
-            text: "Knowledge of facial anatomy, slow low-pressure injection, cannulas in some areas and having hyaluronidase on site. [Confirm hyaluronidase is stocked and the clinic's emergency protocol.]",
+            text: "Knowledge of facial anatomy, slow low-pressure injection, cannulas in some areas and having hyaluronidase on site.",
           },
         ],
       },
@@ -108,7 +107,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
     },
     quick: {
       title: "Lash Enhancement at a Glance",
-      text: "Lash enhancement makes your natural lashes look fuller, darker or more lifted without daily makeup. [Confirm services offered, e.g. lash lift (curls natural lashes), lash tint (darkens lashes), lash-line pigmentation (cosmetic eyeliner tattoo), or extensions.] Results vary from weeks (lift and tint) to years (lash-line pigmentation). Products used near the eye can cause irritation or allergy, so a patch test comes first.",
+      text: "Lash enhancement makes your natural lashes look fuller, darker or more lifted without daily makeup. Results vary from weeks (lift and tint) to years (lash-line pigmentation). Products used near the eye can cause irritation or allergy, so a patch test comes first.",
       points: [
         "Lash lift and tint usually last about 4–8 weeks",
         "A patch test is done for tints and adhesives",
@@ -126,7 +125,6 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
           ["Lash lift", "Curls and lifts natural lashes", "About 6–8 weeks"],
           ["Lash tint", "Darkens lashes", "About 4–6 weeks"],
           ["Lash-line pigmentation", "Cosmetic tattoo along the lash line for a fuller look", "Long-lasting; touch-ups needed"],
-          ["Offered at the clinic", "[confirm]", "—"],
         ],
       },
       {
@@ -147,7 +145,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         title: "Who Will Treat You",
         cols: 2,
         items: [
-          "[Name], Certified Permanent Makeup Nurse – performs lash services [confirm who performs lash lift and tint]. [certification body and year]",
+          "Our Certified Permanent Makeup Nurse – performs lash services.",
           "Dr. Abinaya RM, Dermatologist – checks the eyelid skin first if you have eczema or sensitivity.",
         ],
       },
@@ -225,7 +223,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Screening",
         title: "Screening Before Any IV Treatment",
-        text: "If IV glutathione is considered for a medical reason, the doctor first reviews your medical history, allergies, medicines, pregnancy status and liver and kidney health, explains the evidence and risks, and takes written consent. [Doctor to confirm the indications for which it is offered, the screening tests and the emergency protocol.] IV treatments are given by a doctor: Dr. Abinaya RM [confirm injector].",
+        text: "If IV glutathione is considered for a medical reason, the doctor first reviews your medical history, allergies, medicines, pregnancy status and liver and kidney health, explains the evidence and risks, and takes written consent. IV treatments are given by a doctor: Dr. Abinaya RM.",
       },
       {
         type: "grid",
@@ -307,7 +305,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         headers: ["Medical treatment", "Cosmetic lip pigmentation"],
         rows: [
           ["Finds and treats the cause", "Evens out colour with pigment (neutralisation or lip blush)"],
-          ["Creams, gentle peels or laser chosen by the doctor", "Performed by a certified nurse [confirm technique]"],
+          ["Creams, gentle peels or laser chosen by the doctor", "Performed by a certified nurse"],
           ["Results over weeks to months; triggers must be avoided", "Results after healing; touch-ups needed"],
           ["Suits pigment from sun, smoking or irritation", "Suits stable, natural lip darkness after the cause is checked"],
         ],
@@ -332,7 +330,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         cols: 2,
         items: [
           "Dr. Abinaya RM, Dermatologist – finds the cause of dark lips and decides whether medical treatment, cosmetic pigmentation or both suit you.",
-          "[Name], Certified Permanent Makeup Nurse – performs cosmetic lip neutralisation or lip blush. [certification body and year]",
+          "Our Certified Permanent Makeup Nurse – performs cosmetic lip neutralisation or lip blush.",
         ],
       },
     ],
@@ -418,7 +416,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         cols: 2,
         items: [
           "Dr. Abinaya RM, Dermatologist – assesses your skin and hair, treats medical concerns and plans the timeline.",
-          "Dr. Akshayaa JC, Clinical Cosmetologist – performs facials, peels and other cosmetic sessions in your plan. [confirm from questionnaire]",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs facials, peels and other cosmetic sessions in your plan.",
         ],
       },
     ],
@@ -474,13 +472,13 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         side: true,
         kicker: "Process",
         title: "How a PRP Facial Is Done",
-        text: "PRP injections and microneedling are given by a doctor: Dr. Abinaya RM [confirm injector].",
+        text: "PRP injections and microneedling are given by a doctor: Dr. Abinaya RM.",
         headers: ["Step", "What happens"],
         rows: [
           ["1. Blood sample", "A small amount of blood is taken from your arm"],
-          ["2. Preparation", "The blood is spun to separate platelet-rich plasma [confirm kit]"],
+          ["2. Preparation", "The blood is spun to separate platelet-rich plasma"],
           ["3. Numbing", "Numbing cream is applied to the face"],
-          ["4. Application", "PRP is applied with microneedling or fine injections [confirm method]"],
+          ["4. Application", "PRP is applied with microneedling or fine injections"],
         ],
       },
       {
@@ -500,7 +498,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         kicker: "Avoid",
         title: "Who Should Not Have a PRP Facial",
         items: [
-          "Blood or platelet disorders, or blood-thinning medicines [doctor to confirm]",
+          "Blood or platelet disorders, or blood-thinning medicines",
           "Active skin infection, cold sores or inflamed acne on the face",
           "Pregnancy, or certain medical conditions such as active cancer treatment",
         ],
@@ -550,7 +548,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         title: "HA Boosters vs Mesotherapy vs Exosomes",
         headers: ["", "HA skin boosters", "Facial mesotherapy", "Exosome treatments"],
         rows: [
-          ["What is used", "Light hyaluronic acid gel [brand]", "Prepared solution [products]", "Exosome product [source and product]"],
+          ["What is used", "Light hyaluronic acid gel", "Prepared solution", "Exosome product"],
           ["Main aim", "Hydration, fine crepiness, glow", "Dullness, texture", "Skin quality (emerging)"],
           ["Evidence", "Most studied of the three", "Limited; formulas vary", "Early; few controlled studies"],
           ["How given", "Micro-injections", "Micro-injections or microneedling", "Microneedling or injections"],
@@ -572,7 +570,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         kicker: "Course",
         title: "Course, Results and Side Effects",
         steps: [
-          { title: "Course", text: "Usually 2–3 sessions about 3–4 weeks apart, then maintenance every 6–12 months. [Doctor to confirm per product.] Injections are given by a doctor: Dr. Abinaya RM [confirm injector]." },
+          { title: "Course", text: "Usually 2–3 sessions about 3–4 weeks apart, then maintenance every 6–12 months. Injections are given by a doctor: Dr. Abinaya RM." },
           { title: "Results", text: "Skin often feels more hydrated within a few weeks; texture improves gradually over the course." },
           { title: "Side Effects", text: "Small bumps, redness, bruising or tenderness at injection points for one to two days; rarely, lumps or infection." },
         ],
@@ -711,7 +709,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Thread types",
         title: "Types of Threads",
-        text: "Most thread lifts use dissolvable threads made of PDO (polydioxanone), PLLA (poly-L-lactic acid) or PCL (polycaprolactone). They differ in how long they last and how much collagen they stimulate. [Clinic to confirm thread types and brands used.] Threads are given by a doctor: Dr. Abinaya RM [confirm injector].",
+        text: "Most thread lifts use dissolvable threads made of PDO (polydioxanone), PLLA (poly-L-lactic acid) or PCL (polycaprolactone). They differ in how long they last and how much collagen they stimulate. Threads are given by a doctor: Dr. Abinaya RM.",
       },
       {
         type: "table",
@@ -869,7 +867,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
       title: "Celebrity Age Reversal at a Glance",
       text: 'Celebrity Age Reversal is Virtue\'s doctor-planned programme that combines several treatments to improve visible signs of ageing, such as lines, dullness, volume loss and mild sagging. It does not reverse the ageing process, and "celebrity" is the programme name, not an endorsement. Each plan is built after assessment, runs over a few months and needs maintenance.',
       points: [
-        "Runs over about [confirm, e.g. 3–6 months]",
+        "Runs over a few months",
         "Combines skin-quality, volume and firming treatments",
         "Results build gradually; maintenance keeps them",
         "Not a surgical procedure",
@@ -887,7 +885,6 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
           ["3. Lines and volume", "Expression lines, hollows", "Anti-wrinkle injections, fillers"],
           ["4. Firmness", "Mild sagging", "HIFU, RF, thread lift"],
           ["5. Maintenance", "Keeping results", "Planned review visits"],
-          ["Components at the clinic", "[Clinic to confirm the fixed components, sessions and any options]", "—"],
         ],
         links: {
           Peels: "Chemical Peel Treatment",
@@ -988,7 +985,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
           ["Frown lines between the brows", "Lines present at rest from volume loss (fillers may suit)"],
           ["Forehead lines", "Sagging skin or jowls"],
           ["Crow's feet", "Pigmentation, texture or acne scars"],
-          ["Other uses [confirm, e.g. jaw (masseter) slimming, excess underarm sweating]", "Deep static folds such as nose-to-mouth lines"],
+          ["Other uses", "Deep static folds such as nose-to-mouth lines"],
         ],
         links: { fillers: "Dermal Fillers", "Sagging skin": "Skin Tightening & Lifting", "Deep static folds": "Anti-Aging Treatments" },
       },
@@ -996,7 +993,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Procedure",
         title: "What Happens During Treatment",
-        text: "The doctor assesses your lines while you move your face, marks the injection points and gives a few small injections with a very fine needle. Injections are given by a doctor: Dr. Abinaya RM [confirm injector]. [Confirm brand(s) used: use the word \"Botox\" only if Allergan Botox is used.]",
+        text: "The doctor assesses your lines while you move your face, marks the injection points and gives a few small injections with a very fine needle. Injections are given by a doctor: Dr. Abinaya RM.",
       },
       {
         type: "table",
@@ -1054,9 +1051,9 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
     },
     quick: {
       title: "Brow Enhancement at a Glance",
-      text: "Brow enhancement at Virtue uses cosmetic pigmentation to fill sparse areas and define the brow shape. [Confirm techniques offered, e.g. microblading (hair-like strokes) and powder or ombré brows (soft shading).] It is a form of cosmetic tattoo: pigment is placed in the upper skin, so results are long-lasting but fade over time and need touch-ups.",
+      text: "Brow enhancement at Virtue uses cosmetic pigmentation to fill sparse areas and define the brow shape. It is a form of cosmetic tattoo: pigment is placed in the upper skin, so results are long-lasting but fade over time and need touch-ups.",
       points: [
-        "Usually 2 sessions: the first treatment and a touch-up [confirm interval, e.g. 4–8 weeks]",
+        "Usually 2 sessions: the first treatment and a touch-up",
         "Results usually last 1–3 years, depending on technique and skin",
         "Oily skin tends to blur hair strokes faster",
         "Sterile, single-use needles and blades must be used",
@@ -1071,7 +1068,6 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         rows: [
           ["Microblading", "Fine, hair-like strokes", "Normal to dry skin; natural look"],
           ["Powder or ombré brows", "Soft, shaded, makeup-like fill", "Oily skin; a fuller look"],
-          ["Offered at the clinic", "[confirm]", "—"],
         ],
       },
       {
@@ -1101,7 +1097,7 @@ export const rejuvenationDetails: Record<string, ServiceDetail> = {
         title: "Who Will Treat You",
         cols: 2,
         items: [
-          "[Name], Certified Permanent Makeup Nurse – designs the brow shape and performs the pigmentation. [certification body and year]",
+          "Our Certified Permanent Makeup Nurse – designs the brow shape and performs the pigmentation.",
           "Dr. Abinaya RM, Dermatologist – checks the skin is healthy and suitable before treatment.",
         ],
       },

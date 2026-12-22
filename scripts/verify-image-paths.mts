@@ -1,12 +1,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join } from "node:path";
 
-const files = [];
-const walk = (directory) => {
+const files: string[] = [];
+const walk = (directory: string) => {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) walk(path);
-    else if ([".ts", ".tsx", ".css", ".mjs"].includes(extname(path))) files.push(path);
+    else if ([".ts", ".tsx", ".css", ".mts"].includes(extname(path))) files.push(path);
   }
 };
 walk("src");

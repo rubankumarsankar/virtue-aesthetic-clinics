@@ -39,7 +39,7 @@
 .adm-btn:disabled{opacity:.6;cursor:wait}
 
 /* stats */
-.adm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.adm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .adm-stat{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:#fff;border:1px solid #E3ECEA;text-decoration:none;color:#173532;transition:transform .3s,box-shadow .3s}
 .adm-stat:hover{color:#173532;transform:translateY(-3px);box-shadow:0 18px 30px -22px rgba(23,53,50,.45)}
 .adm-stat span{font-size:13px;color:#5F7471;font-weight:500}

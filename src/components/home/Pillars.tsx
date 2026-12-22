@@ -30,9 +30,6 @@ export default function Pillars() {
               <div className="img still hc-pic">
                 <Photo src={p.image.src} alt={p.image.alt} sizes="(max-width: 960px) 100vw, 260px" />
               </div>
-              <span className="hn" aria-hidden="true">
-                0{p.n}
-              </span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </div>

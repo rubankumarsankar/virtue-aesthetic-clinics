@@ -1,11 +1,12 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
 const publicDir = join(root, "public");
-const ensureParent = (path) => mkdir(dirname(path), { recursive: true });
-const archived = (...parts) => join(publicDir, "_to_delete", ...parts);
+const ensureParent = (path: string) => mkdir(dirname(path), { recursive: true });
+const archived = (...parts: string[]) => join(publicDir, "_to_delete", ...parts);
 
 const generated = [
   "body-contouring",
@@ -18,6 +19,8 @@ const generated = [
 
 for (const name of generated) {
   const source = archived("images", "generated", `${name}.png`);
+  // Archived originals are optional. Preserve the shipped WebPs when unavailable.
+  if (!existsSync(source)) continue;
   const output = join(publicDir, "images", "features", "categories", `${name}.webp`);
   const cardOutput = join(publicDir, "images", "features", "categories", `${name}-800x450.webp`);
   await ensureParent(output);
@@ -25,26 +28,26 @@ for (const name of generated) {
   await sharp(source).rotate().resize(800, 450, { fit: "cover", position: "centre", withoutEnlargement: true }).webp({ quality: 80, effort: 6 }).toFile(cardOutput);
 }
 
-const whySources = [
-  ["evidence-led-assessment", archived("image-generation-sources", "why-virtue", "evidence-led-assessment.png")],
-  ["personalized-planning", archived("image-generation-sources", "why-virtue", "personalized-planning.png")],
-  ["attentive-aftercare", archived("image-generation-sources", "why-virtue", "attentive-aftercare.png")],
-];
+const whySources = ["evidence-led-assessment", "personalized-planning", "attentive-aftercare"];
 
-for (const [name, source] of whySources) {
+for (const name of whySources) {
+  const source = join(root, "design-sources", "why-virtue", `${name}.png`);
   const base = join(publicDir, "images", "features", "why-virtue");
   await mkdir(base, { recursive: true });
   await sharp(source).rotate().resize(960, 1280, { fit: "cover", position: "centre" }).webp({ quality: 82, effort: 6 }).toFile(join(base, `${name}@2x.webp`));
-  await sharp(source).rotate().resize(480, 640, { fit: "cover", position: "centre" }).webp({ quality: 82, effort: 6 }).toFile(join(base, `${name}.webp`));
 }
 
 const brandDir = join(publicDir, "images", "brand");
 await mkdir(brandDir, { recursive: true });
-await sharp(archived("images", "logo.png")).resize({ width: 720, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(join(brandDir, "logo.png"));
-await sharp(archived("images", "logo-footer.png")).resize({ width: 720, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(join(brandDir, "logo-light.png"));
+if (existsSync(archived("images", "logo.png"))) {
+  await sharp(archived("images", "logo.png")).resize({ width: 720, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(join(brandDir, "logo.png"));
+}
+if (existsSync(archived("images", "logo-footer.png"))) {
+  await sharp(archived("images", "logo-footer.png")).resize({ width: 720, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(join(brandDir, "logo-light.png"));
+}
 
 const iconSvg = (await readFile(join(brandDir, "logo-icon.svg"), "utf8")).replaceAll("#16766f", "#D9B98A").replaceAll("role=\"img\" aria-labelledby=\"title\"", "aria-hidden=\"true\"").replace(/\s*<title[^>]*>.*?<\/title>/s, "");
-const iconCanvas = async (size, paddingRatio = 0.19) => {
+const iconCanvas = async (size: number, paddingRatio = 0.19) => {
   const padding = Math.round(size * paddingRatio);
   const mark = await sharp(Buffer.from(iconSvg)).resize(size - padding * 2, size - padding * 2, { fit: "contain" }).png().toBuffer();
   return sharp({ create: { width: size, height: size, channels: 4, background: "#173532" } }).composite([{ input: mark, gravity: "centre" }]).png().toBuffer();
@@ -61,7 +64,7 @@ const icoHeader = Buffer.alloc(6);
 icoHeader.writeUInt16LE(0, 0);
 icoHeader.writeUInt16LE(1, 2);
 icoHeader.writeUInt16LE(2, 4);
-const pngs = [[16, icon16], [32, icon32]];
+const pngs = [[16, icon16], [32, icon32]] as const;
 const entries = Buffer.alloc(16 * pngs.length);
 let offset = 6 + entries.length;
 pngs.forEach(([size, png], index) => {

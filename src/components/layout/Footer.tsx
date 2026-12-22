@@ -84,6 +84,12 @@ export default function Footer() {
           }}
         >
           <span>© {COPYRIGHT_YEAR} Virtue Aesthetic Clinic. All rights reserved.</span>
+          <span className="foot-credit">
+            Designed &amp; developed by{" "}
+            <a href="https://www.virginiabusinesssolutions.in/" target="_blank" rel="noopener" data-track="footer_credit_click">
+              VBS
+            </a>
+          </span>
         </div>
       </div>
     </footer>

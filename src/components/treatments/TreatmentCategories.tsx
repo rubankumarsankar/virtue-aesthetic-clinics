@@ -52,14 +52,12 @@ export default function TreatmentCategories({ hrefs }: { hrefs: Record<string, s
     <div id="categories">
       <nav className="tc-nav" aria-label="Treatment categories">
         <div className="wrap tc-nav-row">
-          {sections.map((s, i) => (
+          {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`}>
-              <span className="tc-n">0{i + 1}</span>
               {s.short}
             </a>
           ))}
           <a href={`#${bodyId}`}>
-            <span className="tc-n">0{sections.length + 1}</span>
             Body &amp; Face
           </a>
           <a className="tc-alt" href="#browse-by-concern">
@@ -70,7 +68,7 @@ export default function TreatmentCategories({ hrefs }: { hrefs: Record<string, s
 
       <div className="wrap" style={{ paddingTop: 72 }}>
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <span className="kick">4 categories · body &amp; face contouring</span>
+          <span className="kick">Our treatment categories</span>
           <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02, fontWeight: 600 }}>
             Treatment Offered
           </h2>
@@ -81,10 +79,6 @@ export default function TreatmentCategories({ hrefs }: { hrefs: Record<string, s
         <section key={id} id={id} className={`tc-cat${i % 2 ? " mint" : ""}`}>
           <div className="wrap tc-cat-grid">
             <div className="tc-cat-intro rv">
-              <span className="tc-big" aria-hidden="true">
-                0{i + 1}
-              </span>
-              <span className="hb-count">{c.serviceCount} services</span>
               <h3>
                 <Link href={c.hub.path} data-track="category_card_click" data-track-label={c.hub.name}>
                   {c.hub.name}
@@ -110,9 +104,6 @@ export default function TreatmentCategories({ hrefs }: { hrefs: Record<string, s
       <section id={bodyId} className="tc-cat dark">
         <div className="wrap tc-cat-grid">
           <div className="tc-cat-intro rv">
-            <span className="tc-big" aria-hidden="true">
-              0{sections.length + 1}
-            </span>
             <span className="hb-count">Standalone services</span>
             <h3>
               <Link href={bodyContouringCard.href} data-track="category_card_click" data-track-label={bodyContouringCard.title}>

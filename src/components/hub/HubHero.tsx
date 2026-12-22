@@ -30,15 +30,14 @@ export type HubHeroProps = {
   specs?: { label: string; value: string }[];
   mosaic?: Img[];
   orbit?: string[];
-  /** "mosaic" variant: service count tile + marquee of group names. */
-  stats?: { count: number; groups: string[] };
+  /** "mosaic" variant: marquee of group names. */
+  stats?: { groups: string[] };
   /** Extra content under the actions (e.g. quick links). */
   children?: ReactNode;
   /** "center" variant: content under the centred text block. */
   below?: ReactNode;
 };
 
-const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 function Crumbs({ crumbs }: { crumbs: HubHeroProps["crumbs"] }) {
   return (
@@ -175,7 +174,7 @@ function DarkHero(p: HubHeroProps) {
   );
 }
 
-/** Headline left; arch + two photos + count tile on the right; group-name marquee underneath. */
+/** Headline left; arch + two photos on the right; group-name marquee underneath. */
 function MosaicHero(p: HubHeroProps) {
   const [second, third] = p.mosaic ?? [];
   const groups = p.stats?.groups ?? [];
@@ -198,20 +197,14 @@ function MosaicHero(p: HubHeroProps) {
           <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-m hx-m1" sizes="(max-width: 960px) 50vw, 280px" eager objectPosition={p.imagePosition} />
           <Media image={second} alt={p.imageAlt} tint="linear-gradient(160deg,#F1E4D4,#D2A98F)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
           <Media image={third} alt={p.imageAlt} tint="linear-gradient(160deg,#DCE9E6,#8DB8B0)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
-          {p.stats && (
-            <div className="hx-m hx-count">
-              <b>{p.stats.count}</b>
-              <span>services across {numberWords[groups.length] ?? groups.length} groups</span>
-            </div>
-          )}
           <RotatingBadge id="ring-hub" trackLocation="hub_badge" style={{ left: -64, top: 150 }} />
         </div>
       </div>
       {groups.length > 0 && (
         <div className="hx-marq" aria-hidden="true">
           <div className="hx-trk">
-            {[...groups, ...groups, ...groups, ...groups].map((g, i) => (
-              <span key={`${g}-${i}`}>{g}</span>
+            {groups.map((g) => (
+              <span key={g}>{g}</span>
             ))}
           </div>
         </div>
@@ -220,7 +213,7 @@ function MosaicHero(p: HubHeroProps) {
   );
 }
 
-/** Headline left; arch photo inside a slowly turning ring of concern labels, service count and badge on the right. */
+/** Headline left; arch photo inside a slowly turning ring of concern labels and badge on the right. */
 function OrbitHero(p: HubHeroProps) {
   const labels = p.orbit ?? [];
   return (
@@ -253,12 +246,6 @@ function OrbitHero(p: HubHeroProps) {
           </div>
         )}
         <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-orbit-photo" sizes="(max-width: 960px) 100vw, 480px" eager objectPosition={p.imagePosition} />
-        {p.stats && (
-          <div className="hx-ocount">
-            <b>{p.stats.count}</b>
-            <span>services</span>
-          </div>
-        )}
         <RotatingBadge id="ring-hub" trackLocation="hub_badge" style={{ right: 10, top: 20 }} />
       </div>
     </div>

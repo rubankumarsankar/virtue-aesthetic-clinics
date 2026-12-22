@@ -2,13 +2,18 @@
   "name": "virtue-aesthetic-clinics",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
+    "build:release": "node scripts/check-origin.mts && npm run build",
     "build": "next build --webpack",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint",
-    "admin:hash": "node scripts/hash-password.mts"
+    "admin:hash": "node scripts/hash-password.mts",
+    "services:sync": "node --env-file=.env.local scripts/sync-home-services.mts"
   },
+  "engines": { "node": "^22.18.0 || >=24.0.0" },
   "dependencies": {
     "mysql2": "^3.24.6",
     "next": "16.4.6",

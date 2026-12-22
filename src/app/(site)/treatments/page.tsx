@@ -3,7 +3,6 @@ import {
   bodyContouringCard,
   concernRows,
   hubCategories,
-  totalServices,
   treatmentsHubFaqs,
   treatmentsOverviewImage,
   treatmentUrls,
@@ -85,7 +84,7 @@ export default function TreatmentsPage() {
         imageAlt={treatmentsOverviewImage.alt}
         tint="linear-gradient(120deg,#B9D3CD 0%,#6FA39B 60%,#316863 100%)"
         chipKicker="Treatments"
-        chipTitle={`${hubCategories.length} categories · ${totalServices} services`}
+        chipTitle="Skin, hair, laser and aesthetic care"
         badge="Find yours in one click"
         variant="center"
         below={<TreatmentsBento image={treatmentsOverviewImage} />}

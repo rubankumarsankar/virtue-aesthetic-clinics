@@ -42,7 +42,6 @@ export default function WhyChoose() {
               <Photo src={homeImages.why.src} alt={homeImages.why.alt} sizes="(max-width: 960px) 100vw, 600px" objectPosition="center 25%" />
             </div>
             <div className="wbody">
-              <span className="wn">0{lead.n}</span>
               <h3>{lead.title}</h3>
               <p>{lead.text}</p>
             </div>
@@ -55,7 +54,6 @@ export default function WhyChoose() {
                     <Photo src={w.image.src} alt="" sizes="200px" />
                   </span>
                 )}
-                <span className="wn">0{w.n}</span>
                 <div className="wbody">
                   <h3>{w.title}</h3>
                   <p>{w.text}</p>

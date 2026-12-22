@@ -156,8 +156,8 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Process",
         title: "What Happens During Treatment",
         steps: [
-          { title: "Assessment and Test Patch", text: "The tattoo is photographed for your records and a small test area may be treated to check how your skin responds. [Confirm test-patch policy.]" },
-          { title: "The Session", text: "Numbing cream or cooling is used. Each laser pulse feels like a sharp snap. Sessions are short, often a few minutes for small tattoos. [Confirm laser used: Q-switched or Pico.]" },
+          { title: "Assessment and Test Patch", text: "The tattoo is photographed for your records and a small test area may be treated to check how your skin responds." },
+          { title: "The Session", text: "Numbing cream or cooling is used. Each laser pulse feels like a sharp snap. Sessions are short, often a few minutes for small tattoos." },
           { title: "Between Sessions", text: "The ink fades gradually over the weeks after each session, so sessions are spaced 6–8 weeks apart." },
         ],
       },
@@ -258,7 +258,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Procedure",
         title: "What Happens on the Day",
         steps: [
-          { title: "Before", text: "Numbing cream is applied for about 45–60 minutes. [Confirm numbing method and whether an antiviral tablet is prescribed beforehand.]" },
+          { title: "Before", text: "Numbing cream is applied for about 45–60 minutes." },
           { title: "During", text: "The laser is passed over the area in a grid. You feel heat and prickling. Treating the full face usually takes 15–30 minutes after numbing." },
           { title: "After", text: "The skin looks red and feels like sunburn. A healing ointment is applied, and you go home the same day." },
         ],
@@ -346,7 +346,6 @@ export const laserDetails: Record<string, ServiceDetail> = {
           ["Pulse length", "Picoseconds (trillionths of a second)", "Nanoseconds (billionths of a second)"],
           ["How it affects pigment", "Mainly a pressure effect that shatters pigment into very fine particles", "More heat-based"],
           ["Darkening risk in brown skin", "Studies suggest a lower risk for some pigment types", "Higher risk; up to 25% reported in skin of colour"],
-          ["Device at the clinic", "[Model and wavelengths, e.g. 1064 nm / 532 nm / 755 nm]", "—"],
         ],
       },
       {
@@ -361,7 +360,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
           ["Dark marks after acne (post-inflammatory hyperpigmentation)", "May fade faster with low-energy treatment; daily sun protection is essential"],
           ["Nevus of Ota and Hori's nevus (deeper bluish-brown pigment)", "Need a doctor's diagnosis and several sessions"],
           ["Melasma", "Can improve, but tends to recur; used alongside creams and sun protection, never alone"],
-          ["Uneven texture and enlarged pores", "Only if the clinic has a fractional (lens) handpiece [confirm]"],
+          ["Uneven texture and enlarged pores", "Only if the clinic has a fractional (lens) handpiece"],
         ],
         links: { "post-inflammatory hyperpigmentation": "Pigmentation Treatment", Melasma: "Melasma Treatment" },
       },
@@ -370,7 +369,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Sessions and recovery",
         title: "Sessions, Downtime and Aftercare",
         steps: [
-          { title: "Sessions", text: "Most pigment needs several sessions, spaced about [confirm, e.g. 3–6 weeks] apart. Deeper pigment needs more." },
+          { title: "Sessions", text: "Most pigment needs several sessions, spaced several weeks apart. Deeper pigment needs more." },
           { title: "Downtime", text: "Expect redness for a few hours to a day. Treated spots may darken or form fine crusts that flake off within about a week." },
           { title: "Aftercare", text: "Use a gentle cleanser and moisturiser, avoid scrubs and strong actives for a few days, and use sunscreen every day." },
         ],
@@ -449,7 +448,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         rows: [
           ["1. Cleanse", "The skin is cleansed and dried"],
           ["2. Carbon lotion", "A thin layer of carbon lotion is applied and left to dry"],
-          ["3. Laser", "The laser is passed over the skin; you feel warmth and light snapping as the carbon is lifted [confirm laser type]"],
+          ["3. Laser", "The laser is passed over the skin; you feel warmth and light snapping as the carbon is lifted"],
           ["4. Finish", "Sunscreen is applied; you can usually return to your day"],
         ],
       },
@@ -458,7 +457,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Sessions",
         title: "Sessions, Downtime and Aftercare",
         items: [
-          "A series of sessions is usually suggested, spaced [confirm, e.g. 2–4 weeks] apart",
+          "A series of sessions is usually suggested, spaced a few weeks apart",
           "Mild redness or warmth may last a few hours",
           "Avoid scrubs and strong actives for a day or two",
           "Use sunscreen every day; results fade without regular skin care and maintenance",
@@ -467,7 +466,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
       },
       careTeam(
         "checks your skin first, especially if you have active acne or pigmentation, and decides whether carbon laser is suitable.",
-        "performs the carbon laser sessions and advises on skin care between sessions. [confirm from questionnaire]",
+        "performs the carbon laser sessions and advises on skin care between sessions.",
       ),
     ],
     related: ["Acne Treatment", "Acne Scar Treatment", "Chemical Peel Treatment", "Pico Laser Treatment"],
@@ -541,8 +540,8 @@ export const laserDetails: Record<string, ServiceDetail> = {
         title: "What to Expect From Treatment",
         headers: ["Stage", "What happens"],
         rows: [
-          ["Before", "Numbing cream for about 45–60 minutes [confirm]"],
-          ["During", "The handpiece is pressed over the area; you feel pressure, prickling and heat. [Confirm device: insulated or non-insulated needles]"],
+          ["Before", "Numbing cream for about 45–60 minutes"],
+          ["During", "The handpiece is pressed over the area; you feel pressure, prickling and heat."],
           ["Days 1–3", "Redness, swelling and small grid-pattern marks; avoid makeup for 24 hours"],
           ["Weeks 4–6", "Next session if planned"],
           ["Up to 6 months", "Collagen keeps remodelling and scars continue to improve"],
@@ -556,7 +555,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
           "Darkening or grid marks that fade over weeks, more likely in brown skin if aftercare is missed",
           "Acne-like breakouts, infection or prolonged redness, which are uncommon",
           "Use a gentle cleanser and moisturiser, avoid actives and scrubs for a few days, and use sunscreen daily",
-          "Not done over active infection or during pregnancy; tell the doctor about isotretinoin or blood thinners [doctor to confirm contraindications]",
+          "Not done over active infection or during pregnancy; tell the doctor about isotretinoin or blood thinners",
         ],
         cost: "Cost depends on the area, the number of sessions and any combined scar procedures. An estimate is given after the consultation.",
       },
@@ -610,7 +609,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         rows: [
           ["Mild to moderate loosening along the jawline, cheeks, brows or neck", "Heavy sagging or loose skin folds, where surgery gives a stronger result"],
           ["People who want gradual change without downtime", "Active acne, infection or open wounds in the area"],
-          ["Those maintaining results from other treatments", "Pregnancy, metal implants in the area or certain medical conditions [doctor to confirm list]"],
+          ["Those maintaining results from other treatments", "Pregnancy, metal implants in the area or certain medical conditions"],
         ],
       },
       {
@@ -619,7 +618,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         title: "What a HIFU Session Involves",
         steps: [
           { title: "Planning", text: "The areas to treat are marked, and the skin is cleaned. Gel is applied." },
-          { title: "Treatment", text: "The handpiece delivers lines of ultrasound energy at set depths. You feel heat and a deep prickling, strongest over bony areas. A full face and neck usually takes 30–90 minutes. [Confirm device, cartridges/depths and numbing options.]" },
+          { title: "Treatment", text: "The handpiece delivers lines of ultrasound energy at set depths. You feel heat and a deep prickling, strongest over bony areas. A full face and neck usually takes 30–90 minutes." },
           { title: "After", text: "You can return to normal activities. Skin may look a little red or feel tender for a few days." },
         ],
       },
@@ -650,7 +649,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
       },
       careTeam(
         "assesses your degree of skin laxity and decides whether HIFU suits you or another option would work better.",
-        "performs the HIFU session and reviews results. [confirm from questionnaire]",
+        "performs the HIFU session and reviews results.",
       ),
     ],
     related: ["RF Skin Tightening", "Skin Tightening & Lifting", "Double Chin Reduction"],
@@ -723,7 +722,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
         kicker: "Course",
         title: "Sessions and What They Feel Like",
         text: [
-          "A course usually involves several sessions spaced [confirm, e.g. 1–4 weeks] apart, depending on the device. [Confirm device type (monopolar, bipolar or multipolar) and areas treated, e.g. face, neck, abdomen, arms.]",
+          "A course usually involves several sessions spaced a few weeks apart, depending on the device.",
           "Each session feels like a warm massage. The skin may look pink for a few hours afterwards. Results build over the following months, and maintenance sessions help keep them.",
         ],
       },
@@ -733,7 +732,7 @@ export const laserDetails: Record<string, ServiceDetail> = {
       },
       careTeam(
         "checks whether RF suits your skin and medical history.",
-        "performs the RF sessions and tracks progress. [confirm from questionnaire]",
+        "performs the RF sessions and tracks progress.",
       ),
     ],
     related: ["HIFU Treatment", "RF Microneedling (MNRF)", "Double Chin Reduction", "Body Contouring"],

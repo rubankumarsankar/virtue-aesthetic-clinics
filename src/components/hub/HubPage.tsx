@@ -4,14 +4,15 @@ import { serviceHref } from "@/data/hubs/types";
 import { absoluteUrl, breadcrumbSchema, faqSchema, graph, liveUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import HubHero from "./HubHero";
-import HubIntro from "./HubIntro";
-import HubServices from "./HubServices";
-import HubAssessment from "./HubAssessment";
-import HubConsult from "./HubConsult";
-import HubCards from "./HubCards";
-import HubApproach from "./HubApproach";
 import HubFaq from "./HubFaq";
-import HubCta from "./HubCta";
+import CategoryNav from "./category/CategoryNav";
+import CategoryIntro from "./category/CategoryIntro";
+import CategoryServices from "./category/CategoryServices";
+import CategoryAssessment from "./category/CategoryAssessment";
+import CategoryConsult from "./category/CategoryConsult";
+import CategoryGuide from "./category/CategoryGuide";
+import CategoryLead from "./category/CategoryLead";
+import CategoryCta from "./category/CategoryCta";
 
 /** Strip "[… verify]" notes from text that goes into structured data. */
 const clean = (s: string) => s.replace(/\s*\[[^\]]+\]/g, "").trim();
@@ -67,21 +68,33 @@ export default function HubPage({ hub: h }: { hub: HubContent }) {
         specs={h.hero.specs}
         mosaic={h.hero.mosaic}
         orbit={h.hero.orbit}
-        stats={{ count: h.services.items.length, groups: h.services.groups }}
+        stats={{ groups: h.services.groups }}
       />
-      <HubIntro kicker={h.intro.kicker} title={h.intro.title} paragraphs={h.intro.paragraphs} />
-      <HubServices hubPath={h.path} {...h.services} />
-      <HubAssessment {...h.assess} />
-      <HubConsult steps={h.consult} bookLabel={h.hero.bookLabel} />
-      <HubCards kicker={h.expect.kicker} title={h.expect.title} cards={h.expect.cards} bookLabel={h.hero.bookLabel} />
-      <HubApproach title={h.approach.title} text={h.approach.text} />
+      <CategoryNav
+        name={h.name}
+        bookLabel="Book"
+        links={[
+          { id: "overview", label: "Overview" },
+          { id: h.services.anchor, label: "Services" },
+          { id: "assessment", label: "Assessment" },
+          { id: "consultation", label: "Your Visit" },
+          { id: "guidance", label: "Guidance" },
+          { id: "faqs", label: "FAQs" },
+        ]}
+      />
+      <CategoryIntro kicker={h.intro.kicker} title={h.intro.title} paragraphs={h.intro.paragraphs} servicesAnchor={h.services.anchor} />
+      <CategoryServices hubPath={h.path} anchor={h.services.anchor} title={h.services.title} text={h.services.text} groups={h.services.groups} items={h.services.items} />
+      <CategoryAssessment {...h.assess} />
+      <CategoryConsult steps={h.consult} bookLabel={h.hero.bookLabel} />
+      <CategoryGuide kicker={h.expect.kicker} title={h.expect.title} cards={h.expect.cards} />
+      <CategoryLead title={h.approach.title} text={h.approach.text} />
       <HubFaq
         kicker="Common questions"
         title={h.faqTitle}
         faqs={h.faqs}
         note="Still unsure? Ask during your consultation. The doctor can explain what applies to you."
       />
-      <HubCta title={h.cta.title} text={h.cta.text} bookLabel={h.hero.bookLabel} />
+      <CategoryCta title={h.cta.title} text={h.cta.text} bookLabel={h.hero.bookLabel} />
     </>
   );
 }

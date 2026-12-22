@@ -1,6 +1,6 @@
 /**
  * Long-form content for an individual service page (design: service-page template, 07 Dec).
- * Text in [square brackets] is a clinic fact still to confirm; it renders highlighted.
+ * Text in [square brackets] is a clinic fact still to confirm; Tbc strips it before rendering.
  */
 
 /** A section heading block shared by most section types. */

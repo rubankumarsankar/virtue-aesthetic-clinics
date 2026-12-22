@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import BookButton from "@/components/booking/BookButton";
 import { ArrowRight, ChevronDown, CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { bodyContouringGroup, mainNav, megaCategories, treatmentsHub } from "@/data/navigation";
@@ -22,6 +22,20 @@ export default function Header() {
   // The mobile menu remembers the page it was opened on, so it closes itself on navigation.
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null);
   const menuOpen = menuOpenedOn === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [megaHover, setMegaHover] = useState(false);
+  const [megaFocus, setMegaFocus] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMenuOpenedOn(null);
+      toggle.current?.focus();
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [menuOpen]);
+
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
   // After a mega-menu click the pointer is still over the panel; keep it shut until the pointer leaves.
   const [megaSuppressed, setMegaSuppressed] = useState(false);
@@ -37,7 +51,7 @@ export default function Header() {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   };
 
-  const onMegaKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+  const onMegaKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") closeMega();
   };
 
@@ -62,20 +76,26 @@ export default function Header() {
               <div
                 key={item.label}
                 className={`mm-wrap${megaSuppressed ? " mm-off" : ""}`}
-                onMouseLeave={() => setMegaSuppressed(false)}
+                onMouseEnter={() => setMegaHover(true)}
+                onMouseLeave={() => { setMegaHover(false); setMegaSuppressed(false); }}
+                onFocus={() => setMegaFocus(true)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setMegaFocus(false);
+                }}
                 onKeyDown={onMegaKeyDown}
               >
                 <Link
                   href={item.href}
                   className={`nl mm-trigger${current ? " on" : ""}`}
-                  aria-haspopup="true"
+                  aria-expanded={!megaSuppressed && (megaHover || megaFocus)}
+                  aria-controls="treatment-categories"
                   aria-current={current ? "page" : undefined}
                   onFocus={() => setMegaSuppressed(false)}
                 >
                   Treatments <ChevronDown />
                 </Link>
 
-                <div className="mm" role="region" aria-label="Treatment categories">
+                <div id="treatment-categories" className="mm" role="region" aria-label="Treatment categories">
                   <div className="mm-inner">
                     <div className="mm-intro">
                       <p className="mm-title">Explore Treatments</p>
@@ -99,7 +119,7 @@ export default function Header() {
                             </span>
                             <span className="mm-cat-desc">{c.description}</span>
                             <span className="mm-cat-count">
-                              {c.serviceCount} services <span aria-hidden="true">→</span>
+                              View services <span aria-hidden="true">→</span>
                             </span>
                           </Link>
                         </li>
@@ -151,6 +171,7 @@ export default function Header() {
           <button
             type="button"
             className="burger"
+            ref={toggle}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -206,7 +227,6 @@ export default function Header() {
                               }}
                             >
                               {c.title}
-                              <small>{c.serviceCount} services</small>
                             </Link>
                           </li>
                         ))}

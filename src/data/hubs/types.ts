@@ -4,7 +4,7 @@ export type HubService = {
   group: string;
   title: string;
   text: string;
-  /** Clinic fact still to confirm, shown highlighted, e.g. "[Name the laser type, e.g. diode.]" */
+  /** Clinic fact still to confirm, omitted from public copy, e.g. "[Name the laser type, e.g. diode.]" */
   tbc?: string;
   cta: string;
   /** URL slug when it differs from the slugified title (per the internal-linking spec). */

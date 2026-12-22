@@ -12,7 +12,8 @@ import { track } from "@/lib/track";
 export default function ClickTracker() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a");
+      if (!(e.target instanceof Element)) return;
+      const a = e.target.closest("a");
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
       const label = a.dataset.trackLabel ?? a.textContent?.trim().slice(0, 80);

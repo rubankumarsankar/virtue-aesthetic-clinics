@@ -34,9 +34,8 @@ export default function HubAssessment({ kicker, title, image, imageAlt, tint, ba
             </h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {rows.map((r, i) => (
+            {rows.map((r) => (
               <div key={r.title} className="hb-arow rv">
-                <span className="hb-an">{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <h3>{r.title}</h3>
                   <p>

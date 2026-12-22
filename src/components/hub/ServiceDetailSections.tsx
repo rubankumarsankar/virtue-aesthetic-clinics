@@ -2,13 +2,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Photo from "@/components/ui/Photo";
 import { CheckIcon } from "@/components/ui/Icons";
-import { contouringPaths, serviceCatalog, serviceIndex } from "@/data/hubs";
+import { bodyContouring } from "@/data/body-contouring";
+import { doubleChin } from "@/data/double-chin";
+import { lipolysis } from "@/data/lipolysis";
+import { BODY_CONTOURING_PATH, DOUBLE_CHIN_PATH, LIPOLYSIS_PATH, serviceCatalog, serviceIndex } from "@/data/hubs";
 import type { DetailBlock, ServiceDetail } from "@/data/service-details/types";
 import { Tbc } from "./Tbc";
 import FaqList from "@/components/ui/FaqList";
 import HubCta from "./HubCta";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 const tagLabel = { rx: "Prescription", ic: "In-clinic" } as const;
 
 function Ticks({ items }: { items: string[] }) {
@@ -75,7 +77,7 @@ function Table({ b }: { b: Extract<DetailBlock, { type: "table" }> }) {
         <tr>
           {b.headers.map((h, i) => (
             <th key={`${h}-${i}`} scope="col">
-              <Linked text={h} links={b.links} />
+              <Linked text={h.trim() || "Feature"} links={b.links} />
             </th>
           ))}
         </tr>
@@ -142,9 +144,8 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
         <div className="sd-stack">
           <Head kicker={b.kicker} title={b.title} />
           <div className={`sd-grid c${b.cols ?? 3}`}>
-            {b.items.map((t, i) => (
+            {b.items.map((t) => (
               <div key={t} className="sd-cause rv">
-                <span className="sd-cn">{pad2(i + 1)}</span>
                 <p>
                   <Linked text={t} links={b.links} />
                 </p>
@@ -208,7 +209,9 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
             <div className={`sd-tl${b.steps.length === 2 ? " c2" : ""}`}>
               {b.steps.map((s, i) => (
                 <div key={s.title} className="sd-step rv">
-                  <span className={`sd-num${i === 0 ? " first" : ""}`}>{pad2(i + 1)}</span>
+                  <span className={`sd-num${i === 0 ? " first" : ""}`} aria-hidden="true">
+                    <i />
+                  </span>
                   <h3>{s.title}</h3>
                   {s.text && (
                     <p>
@@ -266,22 +269,21 @@ function CostCard({ text, title = "What Affects the Cost" }: { text: string; tit
   );
 }
 
+const contouringImages = new Map([
+  [BODY_CONTOURING_PATH, bodyContouring.image],
+  [DOUBLE_CHIN_PATH, doubleChin.image],
+  [LIPOLYSIS_PATH, lipolysis.image],
+]);
+
 /** Quick answer card, the page's content sections (alternating white / mist), related links, FAQ rows and the CTA. */
 export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
   const related = d.related.flatMap((title) => {
     const href = serviceIndex[title];
     if (!href) return [];
 
-    if (contouringPaths.has(href)) {
-      return [{
-        title,
-        href,
-        group: "Body & Face Contouring",
-        image: {
-          src: "/images/features/categories/body-contouring-800x450.webp",
-          alt: "Clinician showing a non-surgical body contouring device to a patient",
-        },
-      }];
+    const image = contouringImages.get(href);
+    if (image) {
+      return [{ title, href, group: "Body & Face Contouring", image }];
     }
 
     const service = serviceCatalog[title];

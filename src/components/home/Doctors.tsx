@@ -16,11 +16,11 @@ export default function Doctors() {
           {/* Name as hidden text rather than aria-label, so the link name never conflicts with the visible initials. */}
           <span className="sr">{`${lead.name}, ${lead.role}`}</span>
           <div className="cv-glow" aria-hidden="true" style={{ width: 420, height: 420, left: "10%", top: "10%" }} />
-          <div className="img arch doc-arch" style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
+          <div className={lead.image ? "img arch doc-arch" : "img doc-monogram"} style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
             {lead.image ? (
               <Photo src={lead.image.src} alt={lead.image.alt} sizes="(max-width: 960px) 100vw, 520px" objectPosition="center top" />
             ) : (
-              <span aria-hidden="true" className="h2" style={{ fontSize: "clamp(64px, 10vw, 140px)", color: "#24504B" }}>
+              <span aria-hidden="true" className="h2">
                 {lead.initials}
               </span>
             )}
@@ -32,8 +32,7 @@ export default function Doctors() {
             Meet Our {plural ? "Doctors" : "Doctor"} at <em>Virtue</em> Aesthetic Clinic
           </h2>
           <p style={{ fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.62, color: "#4A5F5C" }}>
-            The right consultation starts with understanding who is involved in your care. Get to know the clinical team at Virtue
-            Aesthetic Clinic, including their verified qualifications, professional experience and areas of practice.
+            Learn who you will meet and how your concerns, preferences and treatment options are discussed.
           </p>
           {doctors.map((d) => (
             <div key={d.name} className="doc-card">

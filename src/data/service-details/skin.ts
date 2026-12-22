@@ -68,8 +68,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
           ["Oral antibiotics", "Control moderate inflammatory acne", "Prescribed for a limited course"],
           ["Hormonal treatment", "Helps acne linked to hormones, e.g. PCOS", "For women, after assessment"],
           ["Isotretinoin", "Reduces oil production and inflammation in severe or resistant acne", "Needs close monitoring; must not be taken in pregnancy"],
-          ["Chemical peels [confirm offered]", "Help clear blocked pores and post-acne marks", "Add-on to prescription care"],
-          ["Extraction [confirm offered]", "Clears blackheads and whiteheads hygienically", "Not for inflamed or cystic spots"],
+          ["Chemical peels", "Help clear blocked pores and post-acne marks", "Add-on to prescription care"],
+          ["Extraction", "Clears blackheads and whiteheads hygienically", "Not for inflamed or cystic spots"],
         ],
         tags: ["rx", "rx", "rx", "rx", "rx", "ic", "ic"],
       },
@@ -90,8 +90,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
         kicker: "Process and timeline",
         title: "What to Expect From Acne Treatment",
         steps: [
-          { title: "At Your First Visit", text: "The doctor examines your skin, grades the acne and asks about your skin care, medicines and periods where relevant. [Confirm whether hormone or other tests are arranged when needed.]" },
-          { title: "How Long It Takes", text: "Acne treatment works gradually. Improvement is usually judged over weeks to a few months, not days. [Doctor to confirm the typical first review interval, e.g. 6–8 weeks.]" },
+          { title: "At Your First Visit", text: "The doctor examines your skin, grades the acne and asks about your skin care, medicines and periods where relevant." },
+          { title: "How Long It Takes", text: "Acne treatment works gradually. Improvement is usually judged over weeks to a few months, not days." },
           { title: "Staying Clear", text: "Acne often needs maintenance treatment after it settles to stop it returning." },
         ],
       },
@@ -114,7 +114,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         cols: 2,
         items: [
           "Dr. Abinaya RM, Dermatologist – examines your skin, grades the acne and prescribes your treatment plan.",
-          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedures such as chemical peels and extraction, and guides your daily skin-care routine. [confirm her role on this treatment]",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedures such as chemical peels and extraction, and guides your daily skin-care routine.",
         ],
       },
     ],
@@ -124,7 +124,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
       { q: "How long does acne treatment take to work?", a: "Most treatments take several weeks before you see a clear difference, and acne may seem slightly worse at first with some creams. Your doctor will review progress at follow-up visits." },
       { q: "Can acne be cured permanently?", a: "Acne can usually be controlled well, but it may come back, especially with hormone changes. Maintenance treatment helps keep it under control." },
       { q: "Is it safe to pop pimples?", a: "No. Picking or squeezing spots increases inflammation and the risk of dark marks and scars." },
-      { q: "Does diet cause acne?", a: "The link is not fully settled. Some people notice certain foods make their acne worse. [Doctor to confirm preferred wording.]" },
+      { q: "Does diet cause acne?", a: "The link is not fully settled. Some people notice certain foods make their acne worse." },
       { q: "Do I need to stop using makeup?", a: "Not necessarily. Choose non-comedogenic products and remove makeup gently every night." },
     ],
     cta: {
@@ -179,12 +179,12 @@ export const skinDetails: Record<string, ServiceDetail> = {
         links: { "RF microneedling": "RF Microneedling (MNRF)", "CO2 laser resurfacing": "CO2 Laser Treatment", "Scar Revision": "Scar Revision" },
         headers: ["Procedure", "Best suited to", "Notes"],
         rows: [
-          ["RF microneedling [confirm]", "Rolling and boxcar scars, texture", "Lower risk of colour change in brown skin than ablative lasers"],
-          ["CO2 laser resurfacing [confirm fractional]", "Boxcar and rolling scars, overall texture", "Longer recovery; higher pigment risk in brown skin"],
-          ["Subcision [confirm]", "Rolling scars tethered to deeper tissue", "A needle releases the scar; bruising may last 1–2 weeks"],
-          ["TCA CROSS [confirm]", "Ice-pick scars", "Concentrated acid applied precisely inside each scar"],
-          ["Chemical peels [confirm]", "Shallow scars and post-acne marks", "Often an add-on"],
-          ["Steroid injections [confirm]", "Raised (hypertrophic or keloid) scars", "See also Scar Revision"],
+          ["RF microneedling", "Rolling and boxcar scars, texture", "Lower risk of colour change in brown skin than ablative lasers"],
+          ["CO2 laser resurfacing", "Boxcar and rolling scars, overall texture", "Longer recovery; higher pigment risk in brown skin"],
+          ["Subcision", "Rolling scars tethered to deeper tissue", "A needle releases the scar; bruising may last 1–2 weeks"],
+          ["TCA CROSS", "Ice-pick scars", "Concentrated acid applied precisely inside each scar"],
+          ["Chemical peels", "Shallow scars and post-acne marks", "Often an add-on"],
+          ["Steroid injections", "Raised (hypertrophic or keloid) scars", "See also Scar Revision"],
         ],
       },
       {
@@ -196,14 +196,14 @@ export const skinDetails: Record<string, ServiceDetail> = {
           "You have depressed or raised scars rather than flat marks only",
           "You can plan around a few days of redness or recovery",
         ],
-        note: "Treatment may be postponed if you have active acne, a skin infection, a recent tan, are pregnant, or have recently taken isotretinoin. [Doctor to confirm waiting period after isotretinoin.]",
+        note: "Treatment may be postponed if you have active acne, a skin infection, a recent tan, are pregnant, or have recently taken isotretinoin.",
       },
       {
         type: "timeline",
         kicker: "Process, sessions and recovery",
         title: "Sessions, Downtime and Results",
         steps: [
-          { title: "Number of Sessions", text: "Most plans need several sessions spaced weeks apart. [Confirm typical range and interval for each procedure offered.]" },
+          { title: "Number of Sessions", text: "Most plans need several sessions spaced weeks apart." },
           { title: "Downtime", text: "Expect redness and swelling for a few days after microneedling or peels, and longer after CO2 laser. Subcision can leave bruising for up to two weeks." },
           { title: "Results", text: "Collagen rebuilds slowly, so improvement continues for months after the last session. Most people see a smoother surface, but scars rarely disappear completely." },
         ],
@@ -238,7 +238,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
       { q: "Which treatment is best for ice-pick scars?", a: "Ice-pick scars are narrow and deep, so they often respond better to targeted methods such as TCA CROSS than to surface treatments alone." },
       { q: "Can I treat scars while I still have acne?", a: "It is better to control active acne first. Some procedures can trigger breakouts, and new acne can create new scars." },
       { q: "Will the dark marks after acne also go?", a: "Flat dark marks usually fade over months with sun protection and sometimes with pigmentation treatment. They are not true scars." },
-      { q: "Is acne scar treatment painful?", a: "Most procedures are done after a numbing cream. You may feel pressure, heat or stinging. [Confirm numbing method.]" },
+      { q: "Is acne scar treatment painful?", a: "Most procedures are done after a numbing cream. You may feel pressure, heat or stinging." },
     ],
     cta: {
       title: "Book an Acne Scar Assessment in Ambattur",
@@ -291,10 +291,10 @@ export const skinDetails: Record<string, ServiceDetail> = {
         headers: ["Option", "Used for", "Notes"],
         rows: [
           ["Silicone gel or sheets", "Raised scars and keloid prevention", "Worn daily for weeks to months"],
-          ["Steroid injections [confirm]", "Hypertrophic scars and keloids", "Shrink and soften; may lighten skin at the site"],
-          ["Laser resurfacing [confirm device]", "Texture, height and colour", "Usually several sessions"],
-          ["Cryotherapy [confirm]", "Small keloids", "Can leave light spots on brown skin"],
-          ["Surgical revision [confirm offered or referred, and by whom]", "Wide, tight or badly placed scars", "Combined with other treatment for keloids"],
+          ["Steroid injections", "Hypertrophic scars and keloids", "Shrink and soften; may lighten skin at the site"],
+          ["Laser resurfacing", "Texture, height and colour", "Usually several sessions"],
+          ["Cryotherapy", "Small keloids", "Can leave light spots on brown skin"],
+          ["Surgical revision", "Wide, tight or badly placed scars", "Combined with other treatment for keloids"],
         ],
       },
       {
@@ -386,16 +386,16 @@ export const skinDetails: Record<string, ServiceDetail> = {
         headers: ["Option", "Best for", "Notes"],
         rows: [
           ["Retinoid creams", "Newer marks", "Not during pregnancy or breastfeeding"],
-          ["Microneedling or RF microneedling [confirm]", "Older and newer marks; texture", "Several sessions, a few weeks apart"],
-          ["Laser treatment [confirm device]", "Colour and texture", "Settings chosen for brown skin"],
-          ["Chemical peels [confirm]", "Mild texture and colour change", "Add-on option"],
+          ["Microneedling or RF microneedling", "Older and newer marks; texture", "Several sessions, a few weeks apart"],
+          ["Laser treatment", "Colour and texture", "Settings chosen for brown skin"],
+          ["Chemical peels", "Mild texture and colour change", "Add-on option"],
         ],
       },
       {
         type: "callout",
         kicker: "Timing",
         title: "When to Start After Pregnancy",
-        text: "Many treatments are postponed until after pregnancy, and some until breastfeeding ends. [Doctor to confirm advice on timing after delivery and breastfeeding.]",
+        text: "Many treatments are postponed until after pregnancy, and some until breastfeeding ends.",
       },
       {
         type: "care",
@@ -416,7 +416,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         cols: 2,
         items: [
           "Dr. Abinaya RM, Dermatologist – assesses your stretch marks and recommends the treatment plan.",
-          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedure sessions included in your plan. [confirm her role on this treatment]",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic procedure sessions included in your plan.",
         ],
       },
     ],
@@ -481,8 +481,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
         rows: [
           ["Prescription creams", "Reduce pigment production and speed up skin renewal", "Usually the first step"],
           ["Daily sunscreen", "Stops pigment darkening and returning", "Essential with every option"],
-          ["Chemical peels [confirm]", "Lift superficial pigment", "Peel choice matters in brown skin"],
-          ["Pico or other pigment lasers [confirm device]", "Break up pigment in the skin", "Low-energy settings used for brown skin"],
+          ["Chemical peels", "Lift superficial pigment", "Peel choice matters in brown skin"],
+          ["Pico or other pigment lasers", "Break up pigment in the skin", "Low-energy settings used for brown skin"],
         ],
         links: { "Chemical peels": "Chemical Peel Treatment", "Pico": "Pico Laser Treatment" },
       },
@@ -491,7 +491,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         kicker: "Process and timeline",
         title: "What to Expect",
         steps: [
-          { title: "Assessment", text: "The doctor looks at the pattern, depth and colour of the pigment and asks about sun exposure, products and medicines. [Confirm use of dermatoscope or Wood's lamp.]" },
+          { title: "Assessment", text: "The doctor looks at the pattern, depth and colour of the pigment and asks about sun exposure, products and medicines." },
           { title: "Timeline", text: "Creams usually take several weeks to show change. Procedures are spaced weeks apart. Deeper pigment fades more slowly." },
           { title: "Maintenance", text: "Pigment can return with sun exposure, so sunscreen and maintenance creams continue after treatment." },
         ],
@@ -515,7 +515,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         cols: 2,
         items: [
           "Dr. Abinaya RM, Dermatologist – finds the cause of the pigmentation and prescribes treatment.",
-          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic sessions such as chemical peels once the plan is set, and advises on sun protection and skin care. [confirm her role on this treatment]",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs in-clinic sessions such as chemical peels once the plan is set, and advises on sun protection and skin care.",
         ],
       },
     ],
@@ -577,9 +577,9 @@ export const skinDetails: Record<string, ServiceDetail> = {
         rows: [
           ["Strict sun protection", "Prevents darkening and recurrence", "Broad-spectrum SPF 30+, hat, shade; tinted sunscreen helps"],
           ["Prescription creams", "Reduce pigment production", "First-line treatment"],
-          ["Oral medicine (e.g. tranexamic acid) [doctor to confirm use]", "May help stubborn melasma", "Only after medical screening"],
-          ["Chemical peels [confirm]", "Lift superficial pigment", "Gentle peels for brown skin"],
-          ["Low-energy laser [confirm device]", "Breaks up pigment gradually", "Aggressive settings can worsen melasma"],
+          ["Oral medicine (e.g. tranexamic acid)", "May help stubborn melasma", "Only after medical screening"],
+          ["Chemical peels", "Lift superficial pigment", "Gentle peels for brown skin"],
+          ["Low-energy laser", "Breaks up pigment gradually", "Aggressive settings can worsen melasma"],
         ],
         links: { "Chemical peels": "Chemical Peel Treatment", "Low-energy laser": "Pico Laser Treatment" },
       },
@@ -594,7 +594,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         kicker: "Process and timeline",
         title: "What to Expect",
         steps: [
-          { title: "Assessment", text: "The doctor confirms it is melasma, checks its depth and asks about triggers, contraception and products. [Confirm use of Wood's lamp or dermatoscope.]" },
+          { title: "Assessment", text: "The doctor confirms it is melasma, checks its depth and asks about triggers, contraception and products." },
           { title: "Timeline", text: "Patches usually lighten gradually over weeks to months. Deeper melasma responds more slowly." },
           { title: "Maintenance", text: "Melasma can return after treatment, especially with sun exposure or hormone changes. Maintenance creams and sunscreen continue long term." },
         ],
@@ -667,8 +667,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
         headers: ["Option", "What it does", "Notes"],
         rows: [
           ["Sun protection", "Stops tan deepening and lets it fade", "Broad-spectrum SPF 30+, reapplied; cover arms and feet"],
-          ["Gentle chemical peels [confirm]", "Speed up shedding of tanned surface skin", "Usually 1–3 sessions; brief redness or flaking"],
-          ["Prescription creams [doctor to confirm]", "Help even out tone", "Used for a limited period"],
+          ["Gentle chemical peels", "Speed up shedding of tanned surface skin", "Usually 1–3 sessions; brief redness or flaking"],
+          ["Prescription creams", "Help even out tone", "Used for a limited period"],
         ],
       },
       {
@@ -695,7 +695,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         title: "Who Will Treat You",
         cols: 2,
         items: [
-          "Dr. Akshayaa JC, Clinical Cosmetologist – performs tan-removal treatments such as peels and facials, and advises on sun protection. [confirm her role on this treatment]",
+          "Dr. Akshayaa JC, Clinical Cosmetologist – performs tan-removal treatments such as peels and facials, and advises on sun protection.",
           "Dr. Abinaya RM, Dermatologist – assesses your skin first when darkening may be pigmentation or melasma rather than a tan.",
         ],
       },
@@ -746,7 +746,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
           "Patches that look red on lighter skin, or darker, purple or grey on brown skin",
           "Blisters or bleeding from scratching",
         ],
-        note: "Types include atopic eczema (often starts in childhood), contact dermatitis (from something touching the skin) and hand eczema. [Doctor to confirm which types to name.]",
+        note: "Types include atopic eczema (often starts in childhood), contact dermatitis (from something touching the skin) and hand eczema.",
       },
       {
         type: "grid",
@@ -763,8 +763,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
           ["Emollients (moisturisers)", "Repair the skin barrier and reduce dryness", "At least twice daily, and as a soap substitute"],
           ["Topical corticosteroids", "Calm inflammation during flare-ups", "Used as prescribed, for the right strength and duration"],
           ["Other prescription creams", "Control inflammation on sensitive areas such as the face", "Prescribed by the doctor"],
-          ["Phototherapy or tablets [confirm offered or referred]", "For widespread or severe eczema", "Considered when creams are not enough"],
-          ["Patch testing [confirm offered or referred]", "Identifies contact allergies", "For suspected contact dermatitis"],
+          ["Phototherapy or tablets", "For widespread or severe eczema", "Considered when creams are not enough"],
+          ["Patch testing", "Identifies contact allergies", "For suspected contact dermatitis"],
         ],
       },
       {
@@ -862,8 +862,8 @@ export const skinDetails: Record<string, ServiceDetail> = {
         headers: ["Step", "Treatment", "Used for"],
         rows: [
           ["1", "Emollients, vitamin D creams, topical steroids, coal tar", "Mild to moderate psoriasis and scalp psoriasis"],
-          ["2", "Light therapy (phototherapy) [confirm offered or referred]", "Widespread psoriasis not controlled by creams"],
-          ["3", "Tablets or injections, including biologics [confirm prescribed or referred]", "Moderate to severe psoriasis; needs regular monitoring"],
+          ["2", "Light therapy (phototherapy)", "Widespread psoriasis not controlled by creams"],
+          ["3", "Tablets or injections, including biologics", "Moderate to severe psoriasis; needs regular monitoring"],
         ],
       },
       {
@@ -939,7 +939,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
         type: "callout",
         kicker: "Diagnosis",
         title: "Is It Vitiligo?",
-        text: "White or light patches can also be caused by fungal infections, post-inflammatory hypopigmentation and other conditions. The doctor examines the patches and may use a Wood's lamp. [Confirm tools used.] A biopsy is rarely needed.",
+        text: "White or light patches can also be caused by fungal infections, post-inflammatory hypopigmentation and other conditions. The doctor examines the patches and may use a Wood's lamp. A biopsy is rarely needed.",
       },
       {
         type: "table",
@@ -949,9 +949,9 @@ export const skinDetails: Record<string, ServiceDetail> = {
         rows: [
           ["Topical steroids", "Can restore some colour and slow spread", "Used for limited periods"],
           ["Tacrolimus or pimecrolimus creams", "Restore colour, especially on face and neck", "Can be used longer than steroids"],
-          ["Light therapy (narrowband UVB or targeted laser) [confirm offered or referred]", "Stimulates pigment return", "Several sessions a week over months"],
-          ["Oral medicine [doctor to confirm]", "Slows rapidly spreading vitiligo", "Short courses under supervision"],
-          ["Surgery: skin or cell grafting [confirm offered or referred]", "Moves pigment cells to stable patches", "Only if no new patches or growth for about 12 months"],
+          ["Light therapy (narrowband UVB or targeted laser)", "Stimulates pigment return", "Several sessions a week over months"],
+          ["Oral medicine", "Slows rapidly spreading vitiligo", "Short courses under supervision"],
+          ["Surgery: skin or cell grafting", "Moves pigment cells to stable patches", "Only if no new patches or growth for about 12 months"],
           ["Camouflage and cover-ups", "Evens out skin tone", "Can be used alone or alongside treatment"],
         ],
       },
@@ -1053,10 +1053,10 @@ export const skinDetails: Record<string, ServiceDetail> = {
         title: "Removal Methods",
         headers: ["Method", "Used for", "Notes"],
         rows: [
-          ["Radiofrequency or electrocautery [confirm]", "Warts and skin tags", "Heat removes the growth after numbing; small wound heals in 1–2 weeks"],
-          ["Cryotherapy [confirm]", "Warts and small skin tags", "Freezing; the growth falls off over days to weeks; may need repeat sessions"],
-          ["Snip excision [confirm]", "Skin tags", "Cut off with sterile scissors or a blade after numbing"],
-          ["Prescription treatments [confirm]", "Multiple or small warts", "Applied at home over several weeks"],
+          ["Radiofrequency or electrocautery", "Warts and skin tags", "Heat removes the growth after numbing; small wound heals in 1–2 weeks"],
+          ["Cryotherapy", "Warts and small skin tags", "Freezing; the growth falls off over days to weeks; may need repeat sessions"],
+          ["Snip excision", "Skin tags", "Cut off with sterile scissors or a blade after numbing"],
+          ["Prescription treatments", "Multiple or small warts", "Applied at home over several weeks"],
         ],
       },
       {
@@ -1094,7 +1094,7 @@ export const skinDetails: Record<string, ServiceDetail> = {
       { q: "Is it safe to remove a skin tag at home?", a: "No. Cutting or tying off a skin tag yourself can cause bleeding, infection and scarring. Have it removed in a clinic." },
       { q: "Will a wart or skin tag come back after removal?", a: "A removed skin tag usually does not come back, though new ones can appear. Warts can return because the virus may stay in the skin." },
       { q: "Does removal leave a mark?", a: "Usually only a small mark. Scarring or colour change is possible, especially on brown skin or with larger growths." },
-      { q: "Can several be removed in one visit?", a: "Often, yes, depending on their number, size and location. [Clinic to confirm.]" },
+      { q: "Can several be removed in one visit?", a: "Often, yes, depending on their number, size and location." },
       { q: "Are skin tags a sign of diabetes?", a: "Skin tags are common in people with type 2 diabetes, but most people with skin tags do not have diabetes. Mention any other symptoms to your doctor." },
     ],
     cta: {

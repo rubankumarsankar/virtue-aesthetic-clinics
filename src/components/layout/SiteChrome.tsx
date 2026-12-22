@@ -14,9 +14,10 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
     <BookingProvider>
       {/* clip (not hidden) so entrance slides and decorative glows can't make the page drag sideways, while the sticky header keeps working */}
       <div style={{ position: "relative", overflowX: "clip" }}>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <TopStrip />
         <Header />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {/* every page gets the home page's scroll reveals (styles/home-motion.css) */}
           <ScrollReveal>{children}</ScrollReveal>
         </main>

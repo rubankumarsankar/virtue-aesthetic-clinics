@@ -12,7 +12,7 @@ export default function TopStrip() {
   // only profiles with a URL in src/data/site.ts are shown
   const social = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).filter((k) => clinic.social[k]);
   return (
-    <div className="top">
+    <div className="top" role="region" aria-label="Clinic contact information">
       <div className="wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, minHeight: 44 }}>
         <span>Consultations by appointment · Ambattur, Chennai</span>
         <span className="topr">

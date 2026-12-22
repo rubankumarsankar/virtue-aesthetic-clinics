@@ -52,7 +52,7 @@ export const doubleChin: ServiceDetail & { name: string; image: { src: string; a
       title: "Which Treatment for Which Cause",
       headers: ["Main cause", "Options usually considered", "Read more"],
       rows: [
-        ["Small to moderate fat, firm skin", "Fat-dissolving injections (deoxycholic acid) [confirm] or cryolipolysis with a chin applicator [confirm]", "Lipolysis Treatment · Body Contouring"],
+        ["Small to moderate fat, firm skin", "Fat-dissolving injections (deoxycholic acid) or cryolipolysis with a chin applicator", "Lipolysis Treatment · Body Contouring"],
         ["Loose skin, little fat", "HIFU or radiofrequency skin tightening", "HIFU Treatment · RF Skin Tightening"],
         ["Both fat and loose skin", "Fat reduction first, then skin tightening", "Planned at consultation"],
         ["Large amount of fat or very loose skin", "Surgical opinion (chin liposuction or neck lift)", "Referral discussed at consultation"],

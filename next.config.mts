@@ -1,5 +1,4 @@
-// Plain JavaScript (not next.config.ts) on purpose: the production host's glibc is too old for Next's
-// native SWC binary, and the WASM fallback cannot compile a TypeScript config file.
+import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -33,11 +32,19 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
-/** @type {import("next").NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    qualities: [75, 85],
+    // The widest photo in /public is under 2000px, so 2048/3840 variants would only re-encode the original.
+    // Fewer widths = fewer first-visit resizes on the server.
+    deviceSizes: [640, 750, 828, 960, 1080, 1200, 1440, 1600, 1920],
+    // Keep resized images cached (server + browser) for 7 days instead of 4 hours. Replacing a photo under the
+    // same file name can take up to 7 days to reach returning visitors: give a changed photo a new file name.
+    minimumCacheTTL: 60 * 60 * 24 * 7,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

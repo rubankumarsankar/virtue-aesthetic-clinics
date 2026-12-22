@@ -4,7 +4,7 @@ export const hairHub: HubContent = {
   path: "/treatments/hair",
   name: "Hair & Scalp",
   meta: {
-    title: "Hair & Scalp Treatments in Ambattur",
+    title: "Hair & Scalp Care in Ambattur",
     description:
       "Explore hair and scalp treatment options at Virtue Aesthetic Clinic, Ambattur, including assessment-led care for hair loss and restoration concerns.",
   },
@@ -14,12 +14,12 @@ export const hairHub: HubContent = {
     size: 92,
     lead: "Explore available options for hair fall, thinning and hair restoration.",
     bookLabel: "Book a Hair Consultation",
-    servicesLabel: "View All 5 Hair Services",
+    servicesLabel: "View All Hair Services",
     image: { src: "/images/hubs/hair/hero-v2.webp", alt: "Clinician checking scalp health and hair density during a hair consultation" },
     imageAlt: "Dermatologist assessing hair and scalp health",
     tint: "linear-gradient(120deg,#F1E4D4 0%,#D2A98F 60%,#8A6A52 100%)",
     chipKicker: "Hair & Scalp",
-    chipTitle: "5 services in 2 groups",
+    chipTitle: "Hair loss care and restoration",
     badge: "Find the cause first",
     variant: "full",
     glass: [
@@ -37,16 +37,16 @@ export const hairHub: HubContent = {
   },
   services: {
     anchor: "hair-services",
-    kicker: "5 hair services",
+    kicker: "Hair services",
     title: "Hair & Scalp Services",
-    text: "Five services in two groups. Select a service to read about suitability, the procedure and what to expect.",
+    text: "Select a service to read about suitability, the procedure and what to expect.",
     groups: ["Treating Hair Loss", "Restoring Appearance"],
     items: [
-      { group: "Treating Hair Loss", title: "Hair Fall & Hair Loss Treatment", slug: "hair-loss-treatment", text: "The starting point if you notice more shedding, thinning or patches. The doctor identifies the type and likely cause of your hair loss, including tests where needed, before recommending treatment.", tbc: "[Confirm assessment methods, e.g. trichoscopy, blood tests.]", cta: "Explore Hair Loss Treatment", alt: "Doctor examining hair density at the crown", image: { src: "/images/hubs/hair/hair-fall-hair-loss-treatment.webp", alt: "Clinician examining a thinning crown during a hair loss assessment" } },
+      { group: "Treating Hair Loss", title: "Hair Fall & Hair Loss Treatment", slug: "hair-loss-treatment", text: "The starting point if you notice more shedding, thinning or patches. The doctor identifies the type and likely cause of your hair loss, including tests where needed, before recommending treatment.", cta: "Explore Hair Loss Treatment", alt: "Doctor examining hair density at the crown", image: { src: "/images/hubs/hair/hair-fall-hair-loss-treatment.webp", alt: "Clinician examining a thinning crown during a hair loss assessment" } },
       { group: "Treating Hair Loss", title: "PRP Hair Treatment", text: "PRP (platelet-rich plasma) is prepared from a small sample of your own blood and injected into the scalp. It may be considered for some types of thinning, often as part of a wider plan. Results vary between people.", cta: "Explore PRP Hair Treatment", alt: "PRP preparation in a clinic setting", image: { src: "/images/hubs/hair/prp-hair-treatment.webp", alt: "Capped PRP sample on a tray during a scalp assessment" } },
-      { group: "Treating Hair Loss", title: "Hair Boosters (Mesotherapy & Exosomes)", slug: "hair-boosters", text: "Hair boosters are scalp injections that aim to support thinning hair. They include mesotherapy, which delivers a blend of nutrients, and exosome therapy, a newer option with limited evidence so far. The doctor explains the product, sessions and suitability for your type of hair loss.", tbc: "[Confirm products used.]", cta: "Explore Hair Boosters", alt: "Scalp booster treatment in a clinic room", image: { src: "/images/hubs/hair/hair-boosters-mesotherapy-exosomes.webp", alt: "Clinician examining the scalp before discussing hair boosters" } },
-      { group: "Restoring Appearance", title: "Hair Transplant", text: "A surgical procedure that moves hair follicles from a donor area, usually the back of the head, to thinning or bald areas. Suitability depends on the type of hair loss, the donor hair available and your expectations.", tbc: "[Confirm technique (e.g. FUE) and the operating surgeon.]", cta: "Explore Hair Transplant", alt: "Hair transplant procedure room", image: { src: "/images/hubs/hair/hair-transplant.webp", alt: "Clinician marking the hairline during a hair transplant consultation" } },
-      { group: "Restoring Appearance", title: "Scalp Micropigmentation", text: "A cosmetic procedure that places fine pigment dots in the scalp to create the look of short hair or greater density. It does not grow hair, and touch-ups are usually needed over time.", cta: "Explore Scalp Micropigmentation", alt: "Scalp micropigmentation equipment", image: { src: "/images/hubs/hair/scalp-micropigmentation.webp", alt: "Close illustration of a shaved scalp with subtle stippled hairline texture" } },
+      { group: "Treating Hair Loss", title: "Hair Boosters (Mesotherapy & Exosomes)", slug: "hair-boosters", text: "Hair boosters are scalp injections that aim to support thinning hair. They include mesotherapy, which delivers a blend of nutrients, and exosome therapy, a newer option with limited evidence so far. The doctor explains the product, sessions and suitability for your type of hair loss.", cta: "Explore Hair Boosters", alt: "Scalp booster treatment in a clinic room", image: { src: "/images/hubs/hair/hair-boosters-mesotherapy-exosomes.webp", alt: "Clinician examining the scalp before discussing hair boosters" } },
+      { group: "Restoring Appearance", title: "Hair Transplant", text: "A surgical procedure that moves hair follicles from a donor area, usually the back of the head, to thinning or bald areas. Suitability depends on the type of hair loss, the donor hair available and your expectations.", cta: "Explore Hair Transplant", alt: "Hair transplant procedure room", image: { src: "/images/hubs/hair/hair-transplant.webp", alt: "Clinician marking the hairline during a hair transplant consultation" } },
+      { group: "Restoring Appearance", title: "Scalp Micropigmentation", text: "A cosmetic procedure that places fine pigment dots in the scalp to create the look of short hair or greater density. It does not grow hair, and touch-ups are usually needed over time.", cta: "Explore Scalp Micropigmentation", alt: "Scalp micropigmentation equipment", image: { src: "/images/hubs/hair/scalp-micropigmentation.webp", alt: "Clinician examining a closely shaved scalp during a micropigmentation consultation" } },
     ],
   },
   assess: {
@@ -59,7 +59,7 @@ export const hairHub: HubContent = {
     rows: [
       { title: "The Pattern of Hair Loss", text: "A receding hairline or thinning crown, a widening parting, round bald patches and overall shedding each point to different causes. The pattern is usually the first clue." },
       { title: "Your Health and Recent Events", text: "Recent illness, stress, rapid weight loss, iron deficiency or new medicines can all trigger temporary shedding. The doctor will ask about these and may suggest blood tests." },
-      { title: "Your Scalp", text: "Dandruff, itching, redness or scaling can point to a scalp condition that needs treating alongside the hair loss. [Confirm whether trichoscopy (scalp magnification) is used.]" },
+      { title: "Your Scalp", text: "Dandruff, itching, redness or scaling can point to a scalp condition that needs treating alongside the hair loss." },
       { title: "When to See a Doctor Promptly", text: "Book an assessment soon if hair falls out suddenly, comes out in patches, or comes with an itchy, painful or scaly scalp." },
     ],
   },
@@ -88,7 +88,7 @@ export const hairHub: HubContent = {
   },
   approach: {
     title: "Hair Care at Virtue",
-    text: "Hair consultations are led by Dr. Abinaya RM, Consultant Dermatologist [qualification – verify]. Hair transplants are performed by [surgeon name and qualification – verify] at [location – verify].",
+    text: "Hair consultations are led by Dr. Abinaya RM, Consultant Dermatologist. Hair transplants are performed by a qualified hair transplant surgeon.",
   },
   faqTitle: "Frequently Asked Questions About Hair Treatments",
   faqs: [

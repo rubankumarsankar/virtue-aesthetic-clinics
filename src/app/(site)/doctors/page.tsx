@@ -36,24 +36,19 @@ export default function DoctorsPage() {
           <span className="kick f1">The clinical team</span>
           <h1 className="h1">Meet the people involved in your care</h1>
           <p>
-            Learn who assesses your concern, how treatment decisions are made and which qualifications still need clinic confirmation
-            before a detailed profile is published.
+            Learn who assesses your concern and how treatment decisions are made at Virtue Aesthetic Clinic, Ambattur.
           </p>
         </div>
         <div className="wrap ad-doctor-feature">
           {doctors.map((doctor) => (
             <article key={doctor.name} className="ad-doctor-card">
-              <div className="ad-doctor-portrait" style={{ background: doctor.bg }} role="img" aria-label={`Professional portrait placeholder for ${doctor.name}`}>
-                <span aria-hidden="true">{doctor.initials}</span>
-                <small>Approved headshot pending</small>
+              <div className="ad-doctor-portrait" style={{ background: doctor.bg }} aria-hidden="true">
+                <span>{doctor.initials}</span>
               </div>
               <div className="ad-doctor-copy">
                 <span className="kick">{doctor.role}</span>
                 <h2 className="h2">{doctor.name}</h2>
                 <p>{doctor.text}</p>
-                <div className="ad-doctor-note">
-                  A detailed profile will be published after the clinic confirms qualifications, registration and professional details.
-                </div>
                 <div className="ad-actions">
                   <BookButton trackLocation="doctors_page" />
                   <Link href="/contact" className="btn b2 plain">Contact the Clinic</Link>

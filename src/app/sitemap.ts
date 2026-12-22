@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
-      images: [absoluteUrl("/images/home/01-hero/consultation.webp"), absoluteUrl("/images/home/01-hero/clinic-interior.webp")],
+      images: [absoluteUrl("/images/home/editorial/aesthetic-services.webp"), absoluteUrl("/images/home/editorial/why-virtue.webp")],
     },
     {
       url: absoluteUrl("/doctors"),
