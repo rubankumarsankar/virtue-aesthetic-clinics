@@ -238,4 +238,7 @@
   .hx-orbit-photo{inset:0 24px}
 
 }
+/* concern table: treatment not yet built (shown as text, not a link) */
+.hb-inc .hb-inc-off,.hb-rel .hb-inc-off{font-size:13.5px;font-weight:500;color:#5F7471;padding:6px 12px;border-radius:999px;border:1px dashed #C4D8D4}
+.hb-start.off{background:var(--mint);color:var(--ink);cursor:default}
 }

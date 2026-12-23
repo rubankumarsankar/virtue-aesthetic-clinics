@@ -5,7 +5,6 @@ import { clinic } from "@/data/site";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
 import "@/styles/header.css";
-import "@/styles/treatments.css";
 import "@/styles/hub.css";
 import "@/styles/home-motion.css";
 import "@/styles/admin.css";
