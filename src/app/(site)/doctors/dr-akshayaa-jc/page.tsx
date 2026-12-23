@@ -11,6 +11,13 @@ import { serviceIndex } from "@/data/hubs";
 import { clinic } from "@/data/site";
 import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import Words from "@/components/ui/Words";
+import { cx, sd, table } from "@/components/hub/sd";
+
+const portrait = "grid aspect-[4/5] place-items-center rounded-[220px_220px_32px_32px] bg-[linear-gradient(160deg,var(--mint)_0%,#B9D3CD_55%,var(--teal)_100%)] shadow-[0_40px_80px_-40px_rgba(23,53,50,.5)]";
+const listLink = "[&_a]:underline [&_a]:decoration-[1.5px] [&_a]:underline-offset-4";
+/** Ticked treatment cards: light ones link in ink with a gold underline, the dark one in sand. */
+const yesList = cx("p-7", listLink, "[&_a]:text-inherit [&_a]:decoration-gold [&_a:hover]:text-teal");
+const noList = cx(listLink, "[&_a]:text-[#E9D3A8] [&_a]:decoration-[rgba(233,211,168,.5)] [&_li_span]:text-white");
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: d.meta.title, description: d.meta.description, path: DR_AKSHAYAA_PATH, absoluteTitle: true }),
@@ -19,10 +26,10 @@ export const metadata: Metadata = {
 };
 
 const head = (kicker: string, title: string, text?: string) => (
-  <div className="sd-head rv">
+  <div className={cx(sd.head, "rv")}>
     <span className="kick">{kicker}</span>
     <h2 className="h2"><Words text={title} /></h2>
-    {text && <p className="sd-sub">{text}</p>}
+    {text && <p className={sd.sub}>{text}</p>}
   </div>
 );
 
@@ -79,7 +86,7 @@ export default function DrAkshayaaPage() {
             <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/doctors">Our Doctors</Link> <span aria-hidden="true">/</span>{" "}
             <span aria-current="page">{d.name}</span>
           </nav>
-          <div className="dp-hero">
+          <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] items-center gap-14 max-[960px]:grid-cols-[minmax(0,1fr)]">
             <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
               <span className="kick f1">Doctor profile · Virtue Aesthetic Clinic, Ambattur</span>
               <h1 className="h1" style={{ fontSize: "clamp(48px, 6.4vw, 92px)", lineHeight: 0.98 }}>
@@ -101,7 +108,7 @@ export default function DrAkshayaaPage() {
               </p>
               <div className="f2" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 {d.badges.map((b) => (
-                  <span key={b} className="dp-badge">
+                  <span key={b} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[14px] text-ink">
                     <CheckIcon size={16} />
                     {b}
                   </span>
@@ -119,16 +126,16 @@ export default function DrAkshayaaPage() {
             </div>
             <div className="f2" style={{ position: "relative" }}>
               {d.portrait ? (
-                <div className="dp-portrait">
+                <div className={portrait}>
                   <Image src={d.portrait} alt={`Dr. Akshayaa JC, aesthetic doctor at Virtue Aesthetic Clinic`} fill sizes="(max-width: 960px) 100vw, 480px" style={{ objectFit: "cover", objectPosition: "center top" }} />
                 </div>
               ) : (
-                <div role="img" aria-label={`Portrait of ${d.name}`} className="dp-portrait">
-                  <span aria-hidden="true">AJ</span>
+                <div role="img" aria-label={`Portrait of ${d.name}`} className={portrait}>
+                  <span aria-hidden="true" className="font-display text-[120px] leading-none font-semibold text-white/85">AJ</span>
                 </div>
               )}
-              <div className="dp-langs">
-                <span className="dp-langs-k">Consults in</span>
+              <div className="absolute bottom-8 -left-6 flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4 text-ink shadow-[0_20px_40px_-20px_rgba(23,53,50,.4)] max-[960px]:left-3">
+                <span className="font-body text-[12px] leading-none font-bold tracking-[.12em] text-[#8A6A48] uppercase">Consults in</span>
                 <span style={{ fontSize: 16, fontWeight: 600 }}>{d.languages.join(" · ")}</span>
                 <span style={{ fontSize: 14, color: "#4A5F5C" }}>
                   <Tbc text={d.hours} />
@@ -140,16 +147,16 @@ export default function DrAkshayaaPage() {
       </section>
 
       {/* APPROACH */}
-      <section className="sec sd-mist" style={{ paddingBlock: 100 }}>
-        <div className="wrap sd-side">
-          <div className="sd-sticky sd-head rv">
+      <section className={cx("sec", sd.mist)} style={{ paddingBlock: 100 }}>
+        <div className={cx("wrap", sd.side)}>
+          <div className={cx(sd.sticky, sd.head, "rv")}>
             <span className="kick">In her words</span>
             <h2 className="h2"><Words text="How Dr. Akshayaa Plans Your Treatment" /></h2>
-            <p className="sd-sub">{d.quote}</p>
+            <p className={sd.sub}>{d.quote}</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {d.approach.map((a) => (
-              <div key={a.title} className="sd-cause rv">
+              <div key={a.title} className={cx(sd.cause, "rv")}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingTop: 6 }}>
                   <h3 style={{ fontSize: 19, fontWeight: 600 }}>{a.title}</h3>
                   <p style={{ fontSize: 16, lineHeight: 1.6, color: "#4A5F5C", paddingTop: 0 }}>{a.text}</p>
@@ -162,21 +169,21 @@ export default function DrAkshayaaPage() {
 
       {/* TREATMENTS */}
       <section className="sec" style={{ paddingBlock: 100 }}>
-        <div className="wrap sd-stack">
+        <div className={cx("wrap", sd.stack)}>
           {head(
             "At Virtue",
             "Treatments Dr. Akshayaa Provides",
             "She assesses, plans and performs the treatments below. Skin infections and skin diseases are treated under the dermatologist's supervision.",
           )}
-          <div className="sd-grid c2">
+          <div className={sd.grid(2)}>
             {d.performs.map((g) => (
-              <div key={g.group} className="hb-ccan yes dp-list rv">
+              <div key={g.group} className={cx("hb-ccan yes rv", yesList)}>
                 <span className="kick">{g.group}</span>
                 <TreatmentList items={g.items} />
               </div>
             ))}
           </div>
-          <div className="hb-ccan no dp-list dp-plans rv">
+          <div className={cx("hb-ccan no rv grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-center gap-8 p-9 max-[960px]:grid-cols-[minmax(0,1fr)]", noList)}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span className="kick" style={{ color: "#D9B98A" }}>
                 Assessment and planning
@@ -189,21 +196,21 @@ export default function DrAkshayaaPage() {
       </section>
 
       {/* CREDENTIALS */}
-      <section className="sec sd-mist" style={{ paddingBlock: 100 }}>
-        <div className="wrap sd-side">
-          <div className="sd-sticky sd-head rv">
+      <section className={cx("sec", sd.mist)} style={{ paddingBlock: 100 }}>
+        <div className={cx("wrap", sd.side)}>
+          <div className={cx(sd.sticky, sd.head, "rv")}>
             <span className="kick">Qualifications</span>
             <h2 className="h2"><Words text="Education, Training and Experience" /></h2>
           </div>
           <div className="rv">
-            <table className="sd-tbl">
-              <tbody>
+            <table className={table.table}>
+              <tbody className={table.body}>
                 {d.credentials.map(([k, v]) => (
-                  <tr key={k}>
-                    <td data-label={k} style={{ width: "34%" }}>
+                  <tr key={k} className={table.row}>
+                    <td data-label={k} className={cx(table.td, k !== "" && table.label)} style={{ width: "34%" }}>
                       {k}
                     </td>
-                    <td>
+                    <td className={table.td}>
                       <Tbc text={v} />
                     </td>
                   </tr>
