@@ -18,6 +18,7 @@ import { findServiceDetail } from "@/data/service-details";
 import type { ServiceDetail } from "@/data/service-details/types";
 import { whatsappLinkFor } from "@/data/site";
 import Words from "@/components/ui/Words";
+import { hb } from "./hb";
 
 /** Strip "[… verify]" notes from text that goes into metadata and structured data. */
 const clean = (s: string) => s.replace(/\s*\[[^\]]+\]/g, "").trim();
@@ -99,17 +100,17 @@ function RelatedServices({ hub, current }: { hub: HubContent; current: HubServic
             <Words text="Related Services" />
           </h2>
         </div>
-        <div className="hb-grid3">
+        <div className={hb.grid3}>
           {related.map(({ slug, service: s }, i) => (
-            <Link key={slug} href={`${hub.path}/${slug}`} className="hb-svc" data-track="related_service_click" style={{ animationDelay: `${i * 0.05}s` }}>
-              <div className="hb-svc-media img" style={{ background: tints[i % tints.length] }} role={s.image ? undefined : "img"} aria-label={s.image ? undefined : s.alt}>
+            <Link key={slug} href={`${hub.path}/${slug}`} className={hb.svc.card} data-track="related_service_click" style={{ animationDelay: `${i * 0.05}s` }}>
+              <div className={hb.svc.media} style={{ background: tints[i % tints.length] }} role={s.image ? undefined : "img"} aria-label={s.image ? undefined : s.alt}>
                 {s.image && <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" objectPosition="center 28%" />}
-                <span className="hb-stag">{s.group}</span>
+                <span className={hb.svc.tag}>{s.group}</span>
               </div>
-              <div className="hb-svc-body">
+              <div className={hb.svc.body}>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <span className="hb-slink">
+                <span className={hb.svc.link}>
                   {s.cta} <ArrowRight size={16} />
                 </span>
               </div>

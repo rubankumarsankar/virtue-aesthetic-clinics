@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { doctors } from "@/data/home";
 import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import Words from "@/components/ui/Words";
+import { cx, hb } from "@/components/hub/hb";
 
 const path = "/doctors";
 
@@ -31,7 +32,7 @@ export default function DoctorsPage() {
 
       <section className="bg-[linear-gradient(180deg,#fff,var(--mint))] pt-11 pb-28 max-[640px]:pt-7 max-[640px]:pb-[72px]">
         <div className="wrap flex flex-col items-start gap-[22px] [&_.h1]:text-[clamp(52px,7vw,96px)] [&_.h1]:leading-[.98] [&>.h1]:max-w-[960px] [&>p]:max-w-[700px] [&>p]:text-[19px] [&>p]:leading-[1.65] [&>p]:text-muted">
-          <nav aria-label="Breadcrumb" className="hb-crumbs f1">
+          <nav aria-label="Breadcrumb" className={cx("f1", hb.crumbs)}>
             <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Our Doctors</span>
           </nav>
           <span className="kick f1">The clinical team</span>

@@ -33,6 +33,10 @@
 @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ct-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* hub: service cards and concern rows rise in; the laser hero's scan line */
+@keyframes hbCardIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes hxScan{0%{top:-5%}100%{top:105%}}
+
 @layer legacy {
 :root {
   --ink: #173532;

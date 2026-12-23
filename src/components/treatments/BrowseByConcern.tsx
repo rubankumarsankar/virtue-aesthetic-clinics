@@ -6,6 +6,9 @@ import BookTrigger from "@/components/booking/BookTrigger";
 import { ArrowRight, SearchIcon } from "@/components/ui/Icons";
 import { concernRows } from "@/data/treatments-hub";
 import Words from "@/components/ui/Words";
+import { cx, hb } from "@/components/hub/hb";
+
+const k = hb.concern;
 
 /**
  * Searchable concern → treatment guide, built as a real table (cards on mobile).
@@ -32,11 +35,11 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
           </p>
         </div>
 
-        <div className="hb-ctools rv">
-          <label className="hb-csearch">
+        <div className={cx("rv", k.tools)}>
+          <label className={k.search}>
             <SearchIcon size={18} />
             <span className="sr-only">Search concerns</span>
-            <input type="search" placeholder="Type a concern, e.g. scars, hair fall, tan" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className={k.input} type="search" placeholder="Type a concern, e.g. scars, hair fall, tan" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
           <span style={{ fontSize: 14, color: "#5F7471" }} aria-live="polite">
             Showing <b style={{ color: "#173532" }}>{rows.length}</b> of {concernRows.length} concerns
@@ -45,46 +48,46 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
 
         <div className="rv rv-tall">
           {rows.length > 0 && (
-            <table className="hb-ctable">
-              <thead>
+            <table className={k.table}>
+              <thead className={k.head}>
                 <tr>
-                  <th scope="col">If your concern is…</th>
-                  <th scope="col">Start here</th>
-                  <th scope="col">Related treatments</th>
+                  <th scope="col" className={k.th}>If your concern is…</th>
+                  <th scope="col" className={k.th}>Start here</th>
+                  <th scope="col" className={k.th}>Related treatments</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className={k.body}>
                 {rows.map((r, i) => (
-                  <tr key={`${query}-${r.concern}`} style={{ animationDelay: `${i * 0.03}s` }}>
-                    <td className="cq" data-label="If your concern is…">
+                  <tr key={`${query}-${r.concern}`} className={k.row} style={{ animationDelay: `${i * 0.03}s` }}>
+                    <td className={k.td(true)} data-label="If your concern is…">
                       {r.concern}
                     </td>
-                    <td data-label="Start here">
+                    <td className={k.td()} data-label="Start here">
                       {hrefs[r.start] ? (
-                        <Link className="hb-start" href={hrefs[r.start]} data-track="concern_table_click" data-track-label={`${r.concern} → ${r.start}`}>
+                        <Link className={k.start(true)} href={hrefs[r.start]} data-track="concern_table_click" data-track-label={`${r.concern} → ${r.start}`}>
                           {r.start} <ArrowRight size={14} />
                         </Link>
                       ) : (
-                        <span className="hb-start off">{r.start}</span>
+                        <span className={k.start(false)}>{r.start}</span>
                       )}
                     </td>
-                    <td data-label="Related treatments">
+                    <td className={k.td()} data-label="Related treatments">
                       {r.related.length ? (
-                        <div className="hb-rel">
+                        <div className={k.related}>
                           {r.related.map((n) =>
                             hrefs[n] ? (
                               <Link key={n} href={hrefs[n]} data-track="concern_table_click" data-track-label={`${r.concern} → ${n}`}>
                                 {n}
                               </Link>
                             ) : (
-                              <span key={n} className="hb-inc-off">
+                              <span key={n} className={k.off}>
                                 {n}
                               </span>
                             ),
                           )}
                         </div>
                       ) : (
-                        <span className="hb-none">–</span>
+                        <span className={k.none}>–</span>
                       )}
                     </td>
                   </tr>
@@ -93,7 +96,7 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
             </table>
           )}
           {rows.length === 0 && (
-            <div className="hb-cempty">
+            <div className={k.empty}>
               No match. Try another word, or{" "}
               <BookTrigger trackLocation="concern_search_empty" style={{ border: 0, background: "none", padding: 0, font: "inherit", color: "#173532", textDecoration: "underline", cursor: "pointer" }}>
                 book a consultation

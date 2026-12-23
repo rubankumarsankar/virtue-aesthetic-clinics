@@ -2,6 +2,7 @@
  * Tailwind class sets for the service detail sections (and the clinician profile that reuses them).
  * `sd-mist` stays on mint sections as a marker: cards inside read it through the `in-[.sd-mist]:` variant.
  * Global `.h2`, `.kick`, `.sec` and `.rv` still supply heading type, kicker style, section rhythm and scroll reveal.
+ * Hover lifts and photo zooms (sd-cause, sd-step, sd-related-*) live in styles/motion.css: see the note there.
  */
 
 type ClassValue = string | false | null | undefined;
@@ -39,7 +40,7 @@ export const sd = {
 
   grid: (cols: 2 | 3) => cx("grid gap-3.5", cols === 2 ? "grid-cols-2" : "grid-cols-3", "max-[960px]:grid-cols-1"),
   cause:
-    "flex items-start gap-3.5 rounded-[22px] border-[1.5px] border-line bg-white p-[22px] transition-[border-color,translate] duration-[350ms] hover:-translate-y-[3px] hover:border-teal",
+    "sd-cause flex items-start gap-3.5 rounded-[22px] border-[1.5px] border-line bg-white p-[22px] hover:border-teal",
   causeP: cx("pt-2 text-[16px] leading-[1.55] text-ink", inkLink("[&_a]:decoration-[1.5px]", "[&_a]:underline-offset-4", false)),
 
   panel: cx(
@@ -61,7 +62,7 @@ export const sd = {
   timeline: (two: boolean) => cx("relative grid gap-5 max-[960px]:grid-cols-1", two ? "grid-cols-2" : "grid-cols-3"),
   line: "absolute top-[58px] right-[60px] left-[60px] h-0.5 bg-line max-[960px]:hidden",
   lineFill: "block h-full origin-left bg-[linear-gradient(90deg,var(--teal),var(--gold))]",
-  step: "group/step relative flex flex-col gap-3 rounded-[28px] bg-mint p-[30px] transition-[translate] duration-[400ms] hover:-translate-y-[5px] in-[.sd-mist]:bg-white",
+  step: "sd-step group/step relative flex flex-col gap-3 rounded-[28px] bg-mint p-[30px] in-[.sd-mist]:bg-white",
   stepTitle: "text-[25px] leading-[1.15]",
   stepP: "text-[15px] leading-[1.65] text-muted",
   stepNum: (first: boolean) =>
@@ -85,9 +86,9 @@ export const sd = {
     wrap: "flex flex-col gap-[34px]",
     head: "flex flex-col gap-3.5 [&_.h2]:text-[clamp(38px,4.2vw,56px)] [&_.h2]:leading-[1.02]",
     grid: "grid grid-cols-3 gap-[18px] max-[960px]:grid-cols-2 max-[640px]:grid-cols-1",
-    card: "group/card flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white text-ink no-underline shadow-[0_24px_55px_-44px_rgba(23,53,50,.55)] transition-[translate,box-shadow] duration-[350ms] hover:-translate-y-[5px] hover:shadow-[0_34px_65px_-40px_rgba(23,53,50,.48)]",
+    card: "sd-related-card flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white text-ink no-underline shadow-[0_24px_55px_-44px_rgba(23,53,50,.55)] hover:shadow-[0_34px_65px_-40px_rgba(23,53,50,.48)]",
     media:
-      "img block aspect-[16/10] bg-[linear-gradient(150deg,var(--mint-2),#B9D3CD)] [&_img]:transition-[scale] [&_img]:duration-[600ms] [&_img]:ease-[cubic-bezier(.2,.7,.2,1)] group-hover/card:[&_img]:scale-[1.035]",
+      "img sd-related-media block aspect-[16/10] bg-[linear-gradient(150deg,var(--mint-2),#B9D3CD)]",
     copy: "flex flex-col gap-[9px] p-[22px]",
     group: "font-body text-[12px] leading-[normal] font-semibold tracking-[.1em] text-[#5F7471] uppercase",
     title: "font-display text-[clamp(22px,2vw,28px)] leading-[1.12] font-normal",

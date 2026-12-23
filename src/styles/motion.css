@@ -1,0 +1,40 @@
+@layer legacy {
+/* =====================================================================
+   Hover micro-interactions that must stay in CSS (the hybrid Tailwind rule).
+   These cards also scroll-reveal (.rv) or hold an .img photo, and the reveal
+   owns `translate` and `scale` (home-motion.css). So:
+   - lifts and zooms move with `transform`, which the reveal never touches;
+   - transitions live here, in the legacy layer, so that the reveal fallback
+     (.hfx.hx-js .hx-t, browsers without scroll timelines) still wins.
+   Layout and colours for these cards are Tailwind classes in the components.
+   ===================================================================== */
+
+/* treatments overview: service tiles */
+.tc-svc{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+a.tc-svc:hover{transform:translateY(-5px)}
+
+/* service detail sections */
+.sd-cause{transition:border-color .35s,transform .35s}
+.sd-cause:hover{transform:translateY(-3px)}
+.sd-step{transition:transform .4s}
+.sd-step:hover{transform:translateY(-5px)}
+.sd-related-card{transition:transform .35s,box-shadow .35s}
+.sd-related-card:hover{transform:translateY(-5px)}
+.sd-related-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sd-related-card:hover .sd-related-media img{transform:scale(1.035)}
+
+/* hub blocks */
+.hb-chs{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.hb-chs:hover{transform:translateY(-5px)}
+.hb-arow{transition:all .4s}
+.hb-svc{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.hb-svc:hover{transform:translateY(-6px)}
+.hb-svc-media img{transform:scale(1.07);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hb-svc:hover .hb-svc-media img{transform:scale(1.13)}
+.hb-slink svg{transition:transform .35s}
+.hb-svc:hover .hb-slink svg{transform:translateX(5px)}
+@media (prefers-reduced-motion:no-preference){
+  .hb-cta-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+  .hb-cta:hover .hb-cta-card{transform:translateY(-5px)}
+}
+}

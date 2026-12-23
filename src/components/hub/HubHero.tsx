@@ -6,6 +6,7 @@ import Photo from "@/components/ui/Photo";
 import { ArrowDown, CheckIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import type { HeroVariant, Img } from "@/data/hubs/types";
 import { Tbc } from "./Tbc";
+import { cx, hb, hx } from "./hb";
 
 export type HubHeroProps = {
   crumbs: { label: string; href?: string }[];
@@ -41,7 +42,7 @@ export type HubHeroProps = {
 
 function Crumbs({ crumbs }: { crumbs: HubHeroProps["crumbs"] }) {
   return (
-    <nav aria-label="Breadcrumb" className="hb-crumbs f1" style={{ animationDelay: "0s" }}>
+    <nav aria-label="Breadcrumb" className={cx("f1", hb.crumbs)} style={{ animationDelay: "0s" }}>
       {crumbs.map((c, i) => (
         <span key={c.label} style={{ display: "inline-flex", gap: 6 }}>
           {i > 0 && <span aria-hidden="true">/</span>}
@@ -73,7 +74,7 @@ function Actions({ p, onDark }: { p: HubHeroProps; onDark?: boolean }) {
       <BookButton variant={onDark ? "b3" : "b1"} trackLocation="hub_hero">
         {p.bookLabel}
       </BookButton>
-      <a className={`btn ${onDark ? "hx-bw" : "b2"}`} href={p.secondary.href}>
+      <a className={cx("btn", onDark ? hx.onDarkButton : "b2")} href={p.secondary.href}>
         {p.secondary.label}{" "}
         <span className="bi">{p.secondary.whatsapp ? <WhatsAppIcon size={16} /> : <ArrowDown />}</span>
       </a>
@@ -84,8 +85,8 @@ function Actions({ p, onDark }: { p: HubHeroProps; onDark?: boolean }) {
 function Revline({ text, onDark }: { text?: string; onDark?: boolean }) {
   if (!text) return null;
   return (
-    <p className={`hb-revline f2${onDark ? " light" : ""}`}>
-      <span className="hb-rvdot" aria-hidden="true" />
+    <p className={cx("f2", hx.revline(onDark))}>
+      <span className={hx.revDot} aria-hidden="true" />
       <Tbc text={text} />
     </p>
   );
@@ -103,11 +104,11 @@ function Media({ image, alt, tint, className, sizes, eager, objectPosition }: { 
 function FullHero(p: HubHeroProps) {
   return (
     <div style={{ position: "relative" }}>
-      <div className="hx-full f1" style={{ animationDelay: "0s" }}>
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-full-bg" sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
-        <div className="hx-shade" aria-hidden="true" />
+      <div className={cx("f1", hx.full)} style={{ animationDelay: "0s" }}>
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className={hx.fullBg} sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
+        <div className={hx.shade} aria-hidden="true" />
         <div className="cv-glow" aria-hidden="true" style={{ width: 700, height: 700, left: -200, bottom: -360, opacity: 0.35, zIndex: -1 }} />
-        <div className="hx-full-inner cv-dark">
+        <div className={cx("cv-dark", hx.fullInner)}>
           <div style={{ display: "flex", flexDirection: "column", gap: 20, flex: "1 1 560px", minWidth: 0 }}>
             <span className="kick" style={{ color: "#D9B98A" }}>
               {p.kicker}
@@ -121,9 +122,9 @@ function FullHero(p: HubHeroProps) {
           {p.glass && p.glass.length > 0 && (
             <div className="f2" style={{ display: "flex", flexDirection: "column", gap: 12, flex: "0 1 320px" }}>
               {p.glass.map((g) => (
-                <div key={g.kicker} className="hx-glass">
-                  <small>{g.kicker}</small>
-                  <p>{g.text}</p>
+                <div key={g.kicker} className={hx.glass}>
+                  <small className={hx.glassKicker}>{g.kicker}</small>
+                  <p className={hx.glassText}>{g.text}</p>
                 </div>
               ))}
             </div>
@@ -138,10 +139,10 @@ function FullHero(p: HubHeroProps) {
 /** Dark panel on a faint grid: headline left; scanning photo + spec chips right. */
 function DarkHero(p: HubHeroProps) {
   return (
-    <div className="hx-dk f1" style={{ animationDelay: "0s" }}>
-      <div className="hx-grid" aria-hidden="true" />
+    <div className={cx("f1", hx.dark)} style={{ animationDelay: "0s" }}>
+      <div className={hx.darkGrid} aria-hidden="true" />
       <div className="cv-glow" aria-hidden="true" style={{ width: 760, height: 760, right: -240, top: -280, opacity: 0.4, zIndex: -1 }} />
-      <div className="hx-split hx-dk-inner cv-dark">
+      <div className={cx("cv-dark", hx.split, hx.darkInner)}>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <span className="kick" style={{ color: "#D9B98A" }}>
             {p.kicker}
@@ -153,16 +154,16 @@ function DarkHero(p: HubHeroProps) {
           {p.children}
         </div>
         <div className="f2" style={{ display: "flex", flexDirection: "column", gap: 14, position: "relative" }}>
-          <div className="hx-scanp">
-            <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-fill" sizes="(max-width: 960px) 100vw, 560px" eager objectPosition={p.imagePosition} />
-            <div className="hx-scan" aria-hidden="true" />
+          <div className={hx.scanPhoto}>
+            <Media image={p.image} alt={p.imageAlt} tint={p.tint} className={hx.fill} sizes="(max-width: 960px) 100vw, 560px" eager objectPosition={p.imagePosition} />
+            <div className={hx.scan} aria-hidden="true" />
           </div>
           {p.specs && p.specs.length > 0 && (
-            <div className="hx-specs">
+            <div className={hx.specs}>
               {p.specs.map((s) => (
-                <div key={s.label} className="hx-spec">
-                  <span>{s.label}</span>
-                  <b>{s.value}</b>
+                <div key={s.label} className={hx.spec}>
+                  <span className={hx.specLabel}>{s.label}</span>
+                  <b className={hx.specValue}>{s.value}</b>
                 </div>
               ))}
             </div>
@@ -180,7 +181,7 @@ function MosaicHero(p: HubHeroProps) {
   const groups = p.stats?.groups ?? [];
   return (
     <>
-      <div className="hx-split" style={{ gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, .85fr)" }}>
+      <div className={hx.split} style={{ gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, .85fr)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <span className="kick f1" style={{ animationDelay: ".05s" }}>
             {p.kicker}
@@ -193,18 +194,18 @@ function MosaicHero(p: HubHeroProps) {
           <Revline text={p.revline} />
           {p.children}
         </div>
-        <div className="hx-mosaic f2">
-          <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-m hx-m1" sizes="(max-width: 960px) 50vw, 280px" eager objectPosition={p.imagePosition} />
-          <Media image={second} alt={p.imageAlt} tint="linear-gradient(160deg,#F1E4D4,#D2A98F)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
-          <Media image={third} alt={p.imageAlt} tint="linear-gradient(160deg,#DCE9E6,#8DB8B0)" className="hx-m" sizes="(max-width: 960px) 50vw, 280px" />
+        <div className={cx("f2", hx.mosaic)}>
+          <Media image={p.image} alt={p.imageAlt} tint={p.tint} className={hx.tile(true)} sizes="(max-width: 960px) 50vw, 280px" eager objectPosition={p.imagePosition} />
+          <Media image={second} alt={p.imageAlt} tint="linear-gradient(160deg,#F1E4D4,#D2A98F)" className={hx.tile()} sizes="(max-width: 960px) 50vw, 280px" />
+          <Media image={third} alt={p.imageAlt} tint="linear-gradient(160deg,#DCE9E6,#8DB8B0)" className={hx.tile()} sizes="(max-width: 960px) 50vw, 280px" />
           <RotatingBadge id="ring-hub" trackLocation="hub_badge" style={{ left: -64, top: 150 }} />
         </div>
       </div>
       {groups.length > 0 && (
-        <div className="hx-marq" aria-hidden="true">
-          <div className="hx-trk">
+        <div className={hx.marquee} aria-hidden="true">
+          <div className={hx.track}>
             {groups.map((g) => (
-              <span key={g}>{g}</span>
+              <span key={g} className={hx.group}>{g}</span>
             ))}
           </div>
         </div>
@@ -217,7 +218,7 @@ function MosaicHero(p: HubHeroProps) {
 function OrbitHero(p: HubHeroProps) {
   const labels = p.orbit ?? [];
   return (
-    <div className="hx-split">
+    <div className={hx.split}>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <span className="kick f1" style={{ animationDelay: ".05s" }}>
           {p.kicker}
@@ -230,22 +231,22 @@ function OrbitHero(p: HubHeroProps) {
         <Revline text={p.revline} />
         {p.children}
       </div>
-      <div className="hx-orbitw f2">
+      <div className={cx("f2", hx.orbitWrap)}>
         {labels.length > 0 && (
-          <div className="hx-orbit" aria-hidden="true">
+          <div className={hx.orbit} aria-hidden="true">
             {labels.map((l, i) => {
               const a = ((i + 0.5) / labels.length) * 2 * Math.PI;
               const left = (50 + 50 * Math.sin(a)).toFixed(1);
               const top = (50 - 50 * Math.cos(a)).toFixed(1);
               return (
-                <span key={l} className="hx-oc" style={{ left: `calc(${left}% - 60px)`, top: `calc(${top}% - 18px)` }}>
+                <span key={l} className={hx.orbitLabel} style={{ left: `calc(${left}% - 60px)`, top: `calc(${top}% - 18px)` }}>
                   {l}
                 </span>
               );
             })}
           </div>
         )}
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hx-orbit-photo" sizes="(max-width: 960px) 100vw, 480px" eager objectPosition={p.imagePosition} />
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className={hx.orbitPhoto} sizes="(max-width: 960px) 100vw, 480px" eager objectPosition={p.imagePosition} />
         <RotatingBadge id="ring-hub" trackLocation="hub_badge" style={{ right: 10, top: 20 }} />
       </div>
     </div>
@@ -280,7 +281,7 @@ function CenterHero(p: HubHeroProps) {
 function SplitHero(p: HubHeroProps) {
   return (
     <>
-      <div className="hb-hero">
+      <div className={hx.hero}>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <span className="kick f1" style={{ animationDelay: ".05s" }}>
             {p.kicker}
@@ -295,17 +296,17 @@ function SplitHero(p: HubHeroProps) {
         </div>
       </div>
 
-      <div className="hb-visual f2">
-        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className="hb-visual-media" sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
-        <div className="hb-float hb-float-top">
-          <span className="hb-float-k">{p.chipKicker}</span>
-          <span className="hb-float-t">{p.chipTitle}</span>
+      <div className={cx("f2", hx.visual)}>
+        <Media image={p.image} alt={p.imageAlt} tint={p.tint} className={hx.visualMedia} sizes="(max-width: 960px) 100vw, 1216px" eager objectPosition={p.imagePosition} />
+        <div className={hx.float(false)}>
+          <span className={hx.floatKicker}>{p.chipKicker}</span>
+          <span className={hx.floatTitle}>{p.chipTitle}</span>
         </div>
-        <div className="hb-float hb-float-bottom">
-          <span className="hb-float-dot">
+        <div className={hx.float(true)}>
+          <span className={hx.floatDot}>
             <CheckIcon size={16} />
           </span>
-          <span className="hb-float-t" style={{ fontSize: 16 }}>
+          <span className={hx.floatTitle} style={{ fontSize: 16 }}>
             {p.badge}
           </span>
         </div>

@@ -35,8 +35,8 @@ const introClass = (tone: Tone) =>
 
 const tileClass = (tone: Tone, isLink: boolean) =>
   cx(
-    "rv group/svc relative flex flex-col gap-2.5 rounded-3xl px-6 pt-[22px] pb-6 no-underline transition-[translate,box-shadow,background-color] duration-500 ease-out-soft",
-    isLink && "hover:-translate-y-[5px]",
+    /* tc-svc: hover lift and its transition live in styles/motion.css (the card also scroll-reveals) */
+    "rv tc-svc group/svc relative flex flex-col gap-2.5 rounded-3xl px-6 pt-[22px] pb-6 no-underline",
     tone === "dark"
       ? cx("text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]", isLink ? "bg-white/6 hover:bg-white/10 hover:text-white" : "bg-transparent")
       : isLink

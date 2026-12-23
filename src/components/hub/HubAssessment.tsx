@@ -2,6 +2,9 @@ import Photo from "@/components/ui/Photo";
 import type { Img } from "@/data/hubs/types";
 import { Tbc } from "./Tbc";
 import Words from "@/components/ui/Words";
+import { cx, hb } from "./hb";
+
+const a = hb.assess;
 
 type Props = {
   kicker: string;
@@ -17,14 +20,14 @@ type Props = {
 export default function HubAssessment({ kicker, title, image, imageAlt, tint, badge, rows }: Props) {
   return (
     <section className="sec" style={{ paddingBlock: 110 }}>
-      <div className="wrap hb-assess">
-        <div className="hb-assess-visual rv">
-          <div className="hb-assess-media img" style={{ background: tint }} role={image ? undefined : "img"} aria-label={image ? undefined : imageAlt}>
+      <div className={cx("wrap", a.grid)}>
+        <div className={cx("rv", a.visual)}>
+          <div className={a.media} style={{ background: tint }} role={image ? undefined : "img"} aria-label={image ? undefined : imageAlt}>
             {image && <Photo src={image.src} alt={image.alt} sizes="(max-width: 960px) 100vw, 480px" />}
           </div>
-          <div className="hb-lensbadge">
-            <div className="hb-lens" aria-hidden="true" />
-            <span>{badge}</span>
+          <div className={a.badge}>
+            <div className={a.lens} aria-hidden="true" />
+            <span className={a.badgeText}>{badge}</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -36,10 +39,10 @@ export default function HubAssessment({ kicker, title, image, imageAlt, tint, ba
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {rows.map((r) => (
-              <div key={r.title} className="hb-arow rv">
+              <div key={r.title} className={cx("rv", a.row)}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <h3>{r.title}</h3>
-                  <p>
+                  <h3 className={a.rowTitle}>{r.title}</h3>
+                  <p className={a.rowText}>
                     <Tbc text={r.text} />
                   </p>
                 </div>

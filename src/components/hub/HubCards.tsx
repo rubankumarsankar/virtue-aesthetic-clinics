@@ -2,6 +2,7 @@ import BookButton from "@/components/booking/BookButton";
 import type { HubCard } from "@/data/hubs/types";
 import { LabelledLine, Tbc } from "./Tbc";
 import Words from "@/components/ui/Words";
+import { cx, hb } from "./hb";
 
 type Props = {
   kicker: string;
@@ -25,19 +26,19 @@ export default function HubCards({ kicker, title, cards, bookLabel, columns = 2,
             <Words text={title} />
           </h2>
         </div>
-        <div className={columns === 3 ? "hb-grid3" : "hb-grid2"}>
+        <div className={columns === 3 ? hb.grid3 : hb.grid2}>
           {cards.map((c) => (
-            <div key={c.title} className={`hb-chs rv${ring ? " ring" : ""}`}>
-              <h3>{c.title}</h3>
+            <div key={c.title} className={cx("rv", hb.card(ring))}>
+              <h3 className={hb.cardTitle}>{c.title}</h3>
               {c.text && (
-                <p>
+                <p className={hb.cardText}>
                   <Tbc text={c.text} />
                 </p>
               )}
               {c.list && (
-                <ul className="hb-clist">
+                <ul className={hb.cardList}>
                   {c.list.map((li) => (
-                    <li key={li}>
+                    <li key={li} className={hb.cardListItem}>
                       <LabelledLine text={li} />
                     </li>
                   ))}

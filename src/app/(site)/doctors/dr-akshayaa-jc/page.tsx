@@ -12,6 +12,7 @@ import { clinic } from "@/data/site";
 import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import Words from "@/components/ui/Words";
 import { cx, sd, table } from "@/components/hub/sd";
+import { hb } from "@/components/hub/hb";
 
 const portrait = "grid aspect-[4/5] place-items-center rounded-[220px_220px_32px_32px] bg-[linear-gradient(160deg,var(--mint)_0%,#B9D3CD_55%,var(--teal)_100%)] shadow-[0_40px_80px_-40px_rgba(23,53,50,.5)]";
 const listLink = "[&_a]:underline [&_a]:decoration-[1.5px] [&_a]:underline-offset-4";
@@ -34,14 +35,14 @@ const head = (kicker: string, title: string, text?: string) => (
 );
 
 /** Ticked list of treatments, each linked to its page when one exists. */
-function TreatmentList({ items }: { items: [string, string?][] }) {
+function TreatmentList({ items, dark = false }: { items: [string, string?][]; dark?: boolean }) {
   return (
-    <ul>
+    <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
       {items.map(([title, note]) => {
         const href = serviceIndex[title];
         return (
-          <li key={title}>
-            <span className="hb-ib">
+          <li key={title} className={cx("flex items-start gap-3.5 text-[16px] leading-[1.55]", dark && "text-[#E6EFED]")}>
+            <span className={cx("-mt-0.5 grid size-[30px] flex-none place-items-center rounded-full", dark ? "bg-gold text-ink" : "bg-teal text-white")}>
               <CheckIcon size={16} />
             </span>
             <span>
@@ -82,7 +83,7 @@ export default function DrAkshayaaPage() {
       {/* HERO */}
       <section className="sec" style={{ paddingBlock: "40px 80px" }}>
         <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <nav aria-label="Breadcrumb" className="hb-crumbs f1">
+          <nav aria-label="Breadcrumb" className={cx("f1", hb.crumbs)}>
             <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/doctors">Our Doctors</Link> <span aria-hidden="true">/</span>{" "}
             <span aria-current="page">{d.name}</span>
           </nav>
@@ -177,20 +178,20 @@ export default function DrAkshayaaPage() {
           )}
           <div className={sd.grid(2)}>
             {d.performs.map((g) => (
-              <div key={g.group} className={cx("hb-ccan yes rv", yesList)}>
+              <div key={g.group} className={cx("rv flex flex-col gap-4 rounded-[28px] bg-white shadow-[inset_0_0_0_1.5px_var(--mint-2)]", yesList)}>
                 <span className="kick">{g.group}</span>
                 <TreatmentList items={g.items} />
               </div>
             ))}
           </div>
-          <div className={cx("hb-ccan no rv grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-center gap-8 p-9 max-[960px]:grid-cols-[minmax(0,1fr)]", noList)}>
+          <div className={cx("rv grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-center gap-8 rounded-[28px] bg-ink p-9 text-white max-[960px]:grid-cols-[minmax(0,1fr)]", noList)}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span className="kick" style={{ color: "#D9B98A" }}>
                 Assessment and planning
               </span>
               <h3 style={{ fontSize: 30, lineHeight: 1.1, fontWeight: 600 }}>Treatments she plans, performed by another clinician</h3>
             </div>
-            <TreatmentList items={d.plans} />
+            <TreatmentList items={d.plans} dark />
           </div>
         </div>
       </section>

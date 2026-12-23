@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Tbc } from "./Tbc";
 import Words from "@/components/ui/Words";
+import { hb } from "./hb";
 
 /** Two-column intro: kicker + heading on the left, lead paragraphs (first one emphasised) on the right. */
 export default function HubIntro({
@@ -26,7 +27,7 @@ export default function HubIntro({
           </h2>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div className="hb-lead">
+          <div className={hb.lead}>
             {paragraphs.map((t) => (
               <p key={t}>
                 <Tbc text={t} />

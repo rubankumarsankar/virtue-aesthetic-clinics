@@ -4,11 +4,11 @@ import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { clinic } from "@/data/site";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
-import "@/styles/hub.css";
 import "@/styles/home-motion.css";
 import "@/styles/admin.css";
 import "@/styles/canvas.css";
 import "@/styles/editorial.css";
+import "@/styles/motion.css";
 
 /** Headings: Instrument Serif (one weight, with a true italic for accent words). */
 const display = Instrument_Serif({
