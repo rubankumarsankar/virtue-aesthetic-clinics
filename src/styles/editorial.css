@@ -1,0 +1,160 @@
+@layer legacy {
+/* =====================================================================
+   Editorial pages (About, Contact, clinician profiles): TYPOGRAPHY + MOTION only.
+   Layout, spacing, colour blocks and cards live as Tailwind classes in the
+   components; the vc-* class names remain as hooks for the rules below.
+   ===================================================================== */
+
+/* ---------- type scale and rhythm ---------- */
+.vc{--display:var(--body);--gutter:clamp(24px,5vw,80px);font:400 18px/1.7 var(--body);color:var(--muted)}
+.vc-editorial{--body:var(--editorial-body),system-ui,sans-serif;--display:var(--editorial-display),sans-serif;--gutter:56px}
+.vc :is(h1,h2,h3){color:var(--ink);font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.055em;text-wrap:initial}
+.vc-editorial :is(h1,h2,h3){font-weight:600;letter-spacing:-.035em}
+.vc h1{margin:22px 0 28px}
+.vc-editorial h1{font-size:clamp(46px,7.5vw,96px);line-height:.98;margin-bottom:22px}
+.vc h1 em{color:var(--teal)}
+.vc h2{font-size:clamp(36px,3.6vw,52px);margin:16px 0 24px}
+.vc h3{font-size:25px;letter-spacing:-.04em}
+/* order matters: the .vc rule comes last and wins, as it did in the original sheet */
+.vc-editorial p+p{margin-top:18px}
+.vc p+p{margin-top:20px}
+.vc a:not(.btn){color:var(--teal);font-weight:600;text-underline-offset:3px}
+.vc .vc-label,.vc small{display:block;text-transform:uppercase;color:var(--teal);font:600 13px/1.4 var(--body);letter-spacing:.12em}
+.vc small{font-size:12px;color:#865d36}
+.vc .vc-lead{font-size:clamp(20px,2vw,28px);line-height:1.5;color:var(--ink)}
+.vc-about .vc-intro .vc-lead{font-size:26px;line-height:1.4}
+.vc .btn{line-height:1.3}
+.vc-editorial .btn{font-family:var(--body)}
+.vc dd{margin:0}
+
+/* prose sections */
+.vc-prose{font-size:19px;line-height:1.78}
+.vc-prose h2{font-size:clamp(34px,3.5vw,48px)}
+.vc-doctor .vc-prose{font-size:18px}
+.vc-editorial .vc-prose,.vc-summary p{color:#2e4441;line-height:1.8}
+.vc-editorial .vc-prose p:first-of-type{margin-top:22px}
+.vc-editorial .vc-section h2{font-size:50px;line-height:1.04;margin-bottom:22px}
+.vc-about .vc-prose h2{font-size:52px;line-height:1.05;margin-top:22px}
+
+/* FAQs and info lists */
+.vc-faq dt{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.vc-faq dd{font-size:16px}
+.vc-editorial .vc-questions h2{font-size:54px;line-height:1.02}
+.vc-editorial .vc-questions dt{font:600 21px/1.3 var(--display)}
+.vc-info dt{font-size:17px}
+.vc-doctor .vc-info dt,.vc-table tbody th{font:600 17px/1.3 var(--display);color:var(--ink)}
+.vc-doctor .vc-info dd{font-size:15px;line-height:1.55}
+
+/* closing panel */
+.vc-close :is(h2,.vc-label){color:white}
+.vc-close h2{max-width:800px;margin-inline:auto;font-size:clamp(38px,4.1vw,56px);text-wrap:balance}
+.vc-close p{max-width:820px;margin:auto;color:#edf6f4}
+.vc-editorial .vc-close h2{font-size:58px;line-height:1;max-width:840px;margin:22px auto;text-wrap:initial}
+.vc-editorial .vc-close .vc-label{color:#f1e4d4}
+.vc-editorial .vc-close p{max-width:840px;color:#e6efed}
+
+/* doctor profile */
+.vc-profile h1 span{display:block;font-size:min(40px,.54em);line-height:1.15;padding-top:10px;letter-spacing:-.035em}
+.vc-doctor .vc-profile h1{font-size:clamp(48px,6.55vw,84px);line-height:1}
+.vc-doctor .vc-profile p{max-width:640px;font-size:17px}
+.vc-doctor .vc-grid:not(.vc-summary) p{font-size:17px}
+.vc-arch>span{font-size:clamp(74px,8vw,112px);letter-spacing:-.06em;font-weight:700;color:#ffffffdc}
+.vc-editorial .vc-arch>span{font:600 120px/1 var(--display);color:#ffffffd9}
+.vc-arch strong,.vc-list strong{display:block;color:var(--ink);font-size:17px}
+.vc-editorial .vc-arch strong{font-size:16px}
+.vc-summary dd{margin-top:5px;color:var(--ink)}
+.vc-doctor .vc-list strong{font:600 19px/1.3 var(--display);letter-spacing:-.035em;margin-bottom:6px}
+.vc-doctor .vc-list li{line-height:1.6}
+.vc-doctor .vc-section>.vc-list li{font-size:17px;color:#2e4441}
+.vc-doctor .vc-list li::before{font:600 15px/1 var(--display)}
+.vc-doctor .vc-care h3{font-size:24px}
+.vc-doctor .vc-care article>div{line-height:1.55}
+
+/* contact */
+.vc-contact h1{font-size:clamp(46px,6.55vw,84px);margin:20px 0}
+.vc-contact .vc-lead{font-size:22px;line-height:1.45}
+.vc-reach .vc-section h2{font-size:54px;line-height:1.02;margin:14px 0}
+.vc-details strong{font:600 22px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%}
+.vc-details span{color:var(--muted);line-height:1.6}
+.vc-details a:first-child :is(small,i){color:var(--gold)}
+.vc-details a:first-child span{color:var(--mint-2)}
+.vc-details u{color:var(--teal);font-size:16px;font-weight:600}
+.vc-details :is(.vc-address,a:last-child) strong{font-size:19px}
+
+@media(max-width:960px){
+  .vc-editorial .vc-section h2,.vc-editorial .vc-close h2{font-size:34px}
+  .vc-editorial h1,.vc-doctor .vc-profile h1{font-size:46px}
+  .vc-editorial .vc-arch>span{font-size:84px}
+}
+@media(max-width:760px){.vc-reach .vc-details a:last-child strong{font-size:clamp(14px,4.3vw,19px)}}
+@media(max-width:640px){
+  .vc{font-size:16px}
+  .vc-prose{font-size:17px}
+  .vc h1{font-size:clamp(36px,10.3vw,56px);margin:16px 0 20px}
+  .vc h2{font-size:34px}
+  .vc-contact .vc-lead{font-size:18px}
+  .vc-editorial h1,.vc-doctor .vc-profile h1{font-size:clamp(36px,11vw,46px)}
+  .vc-editorial .vc-close h2{font-size:32px}
+  .vc-about .vc-intro .vc-lead{font-size:22px}
+  .vc-editorial .vc-arch>span{font-size:72px}
+  .vc-editorial .vc-profile h1 span{font-size:clamp(22px,6vw,26px)}
+}
+
+/* ---------- motion: staggered rise on load, scroll-driven reveals below ----------
+   Content is never hidden where scroll timelines are unsupported; everything is off under reduced motion. */
+@keyframes vcRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes vcUnveil{from{opacity:0;clip-path:inset(14% 6% 0 6% round 28px);transform:scale(1.04)}to{opacity:1;clip-path:inset(0 round 0);transform:none}}
+@keyframes vcOpen{from{clip-path:inset(10% 10% round 28px);transform:scale(1.06)}to{clip-path:inset(0 round 0);transform:none}}
+@keyframes vcLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .vc-list li{transition:transform .35s,border-color .35s}
+  .vc-list li:hover{transform:translateY(-3px);border-color:var(--teal)}
+  .vc-details a{transition:transform .35s,box-shadow .35s}
+  .vc-details a:hover{transform:translateY(-4px);box-shadow:0 18px 36px -28px #17353275}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .vc-editorial .vc-intro > *{animation:vcRise .9s cubic-bezier(.2,.8,.2,1) both}
+  .vc-editorial .vc-intro > :nth-child(2){animation-delay:.08s}
+  .vc-editorial .vc-intro > :nth-child(3){animation-delay:.16s}
+  .vc-editorial .vc-intro > :nth-child(4){animation-delay:.24s}
+  .vc-editorial .vc-intro > :nth-child(5){animation-delay:.32s}
+  .vc-editorial .vc-intro > :nth-child(6){animation-delay:.4s}
+  .vc-editorial .vc-intro > :nth-child(n+7){animation-delay:.48s}
+  .vc-editorial .vc-intro .vc-interior,.vc-editorial .vc-intro .vc-arch{animation:vcUnveil 1.3s cubic-bezier(.65,0,.2,1) .35s backwards}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile){animation:none}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile) > :first-child > *{animation:vcRise .9s cubic-bezier(.2,.8,.2,1) both}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile) > :first-child > :nth-child(2){animation-delay:.08s}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile) > :first-child > :nth-child(3){animation-delay:.16s}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile) > :first-child > :nth-child(4){animation-delay:.24s}
+  .vc-editorial .vc-intro > :is(.vc-grid,.vc-profile) > :first-child > :nth-child(n+5){animation-delay:.32s}
+  .vc-editorial .vc-intro > .vc-grid > .vc-stack{animation:vcRise 1s cubic-bezier(.2,.8,.2,1) .4s both}
+  .vc-editorial .vc-actions .btn{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+  .vc-editorial .vc-actions .btn:hover{transform:translateY(-2px)}
+  .vc-editorial .vc-faq > div{transition:background .35s}
+  .vc-editorial .vc-faq > div:hover{background:color-mix(in oklab,var(--mint) 55%,transparent)}
+}
+
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .vc-editorial .vc-section > :not(.vc-prose):not(.vc-grid),
+    .vc-editorial .vc-section .vc-prose > *,
+    .vc-editorial .vc-section .vc-grid > *,
+    .vc-editorial .vc-list li,
+    .vc-editorial .vc-faq > div,
+    .vc-editorial .vc-table tr,
+    .vc-editorial .vc-details > *,
+    .vc-editorial .vc-close > *{animation:vcRise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    .vc-editorial :is(.vc-list li,.vc-faq > div,.vc-details > *):nth-child(2){animation-range:entry 5% entry 45%}
+    .vc-editorial :is(.vc-list li,.vc-faq > div,.vc-details > *):nth-child(3){animation-range:entry 10% entry 50%}
+    .vc-editorial :is(.vc-list li,.vc-faq > div,.vc-details > *):nth-child(n+4){animation-range:entry 15% entry 55%}
+    .vc-editorial .wrap > .vc-interior,
+    .vc-editorial .vc-section .vc-interior,
+    .vc-editorial .vc-map,
+    .vc-editorial .vc-section .vc-arch{animation:vcOpen linear backwards;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .vc-editorial .vc-section .vc-label{position:relative}
+    .vc-editorial .vc-section .vc-label::after{content:"";position:absolute;left:0;bottom:-6px;width:28px;height:1.5px;background:var(--gold);transform-origin:left;animation:vcLine linear both;animation-timeline:view();animation-range:entry 20% entry 60%}
+  }
+}
+}

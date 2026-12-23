@@ -9,7 +9,7 @@ import "@/styles/home-motion.css";
 import "@/styles/admin.css";
 import "@/styles/canvas.css";
 import "@/styles/service-detail.css";
-import "@/styles/clinic-pages.css";
+import "@/styles/editorial.css";
 
 /** Headings: Instrument Serif (one weight, with a true italic for accent words). */
 const display = Instrument_Serif({

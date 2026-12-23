@@ -2,7 +2,12 @@ import { publicClinic } from "@/lib/settings";
 ﻿
 import Button from "@/components/ui/Button";
 import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { Crumbs, Title } from "@/components/ui/ClinicPage";
+import { Crumbs, Title, cx, vcGrid, vcMint, vcSection } from "@/components/ui/ClinicPage";
+
+const card = "flex flex-col items-start gap-3 rounded-[28px] border border-line p-7 text-[15px] no-underline max-[640px]:gap-2 max-[640px]:p-[21px]";
+const linkCard = cx(card, "bg-white hover:border-teal");
+const iconBox = "grid size-[52px] place-items-center rounded-2xl";
+const icon = cx(iconBox, "bg-mint text-teal");
 
 export default async function ContactHero() {
   const clinic = await publicClinic();
@@ -14,43 +19,43 @@ export default async function ContactHero() {
   };
   const schedule = `${time(hours.opens)} – ${time(hours.closes)}`;
   return <>
-    <section className="wrap vc-intro vc-contact">
-      <Crumbs current="Contact" />
-      <div className="vc-grid">
+    <section className="wrap vc-intro vc-contact pt-10 pb-14 max-[640px]:pb-10 max-[640px]:[&_.btn]:min-h-12">
+      <Crumbs current="Contact" spacing="contact" />
+      <div className={vcGrid("grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] items-end", "gap-12 max-[960px]:gap-8 max-[640px]:gap-[22px]")}>
         <div>
           <span className="vc-label">Contact us · Ambattur, Chennai</span>
           <h1>Contact <em>Virtue</em><br />Aesthetic Clinic,<br />Ambattur</h1>
           <p className="vc-lead">Call, message or visit us. We’re open every day, {schedule}.</p>
         </div>
-        <div className="vc-stack">
+        <div className="vc-stack m-0 flex flex-col gap-2.5 max-[960px]:max-w-[480px]">
           <Button href={phone.href ?? "#enquiry"}>Call {phone.display}</Button>
           <Button variant="b2" href={whatsapp.href ?? "#enquiry"}>WhatsApp Us</Button>
           <Button variant="b2" href={map.directionsUrl}>Get Directions</Button>
         </div>
       </div>
     </section>
-    <section className="vc-mint vc-section">
+    <section className={cx(vcMint, vcSection("pt-20 pb-[100px] max-[960px]:py-16"))}>
       <div className="wrap">
         <Title label="Contact details">How to Reach Us</Title>
-        <div className="vc-details">
-          <a href={phone.href}>
-            <i><PhoneIcon size={20}/></i><small>Call</small>
+        <div className="vc-details mt-9 grid grid-cols-3 gap-x-4 gap-y-9 max-[960px]:grid-cols-1 max-[960px]:gap-4">
+          <a href={phone.href} className={cx(card, "bg-ink text-white hover:border-teal")}>
+            <i className={cx(iconBox, "bg-[#ffffff1c] text-gold")}><PhoneIcon size={20}/></i><small>Call</small>
             <strong>{phone.display}</strong><span>Tap to call</span>
           </a>
-          <a href={whatsapp.href}>
-            <i><WhatsAppIcon size={20}/></i><small>WhatsApp</small>
+          <a href={whatsapp.href} className={linkCard}>
+            <i className={icon}><WhatsAppIcon size={20}/></i><small>WhatsApp</small>
             <strong>{whatsapp.display}</strong><span>Message us your question or preferred appointment time</span>
           </a>
-          <div>
-            <i><ClockIcon size={20}/></i><small>Opening hours</small>
+          <div className={cx(card, "bg-white text-ink")}>
+            <i className={icon}><ClockIcon size={20}/></i><small>Opening hours</small>
             <strong>Monday to Sunday</strong><span>{schedule}</span>
           </div>
-          <a href={map.directionsUrl} className="vc-address">
-            <i><PinIcon size={20}/></i><small>Visit</small>
+          <a href={map.directionsUrl} className={cx("vc-address col-span-2 max-[960px]:col-auto", linkCard)}>
+            <i className={icon}><PinIcon size={20}/></i><small>Visit</small>
             <strong>{address}</strong><u>Get Directions →</u>
           </a>
-          <a href={emailContact.href}>
-            <i><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></i>
+          <a href={emailContact.href} className={linkCard}>
+            <i className={icon}><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></i>
             <small>Email</small><strong>{emailContact.display}</strong>
           </a>
         </div>
