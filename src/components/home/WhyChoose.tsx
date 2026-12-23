@@ -39,7 +39,7 @@ export default function WhyChoose() {
 
         <div className={why.grid}>
           <article className={cx("wphoto-card rv", why.card(true))}>
-            <div className="img still wlead-media">
+            <div className={why.leadMedia}>
               <Photo src={homeImages.why.src} alt={homeImages.why.alt} sizes="(max-width: 960px) 100vw, 600px" objectPosition="center 25%" />
             </div>
             <div className={why.body}>
@@ -51,7 +51,7 @@ export default function WhyChoose() {
             {rest.map((w) => (
               <article key={w.n} className={cx("rv", why.card(false))}>
                 {w.image && (
-                  <span className="img still wside" aria-hidden="true">
+                  <span className={why.sidePhoto} aria-hidden="true">
                     <Photo src={w.image.src} alt="" sizes="200px" />
                   </span>
                 )}

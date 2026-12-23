@@ -9,7 +9,7 @@ export default async function Location() {
   return (
     <section id="contact" className="sec" style={{ paddingBlock: 120 }}>
       <div className="wrap">
-        <div className="loc-g rv" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 28 }}>
+        <div className="loc-g rv grid grid-cols-2 gap-7 max-[960px]:grid-cols-1">
           <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "16px 0" }}>
             <span className="kick">Find us</span>
             <h2 className="h2" style={{ fontSize: 52, lineHeight: 1.02, fontWeight: 600 }}>
@@ -81,11 +81,10 @@ function ClinicMap() {
     >
       <LazyMap title="Map showing Virtue Aesthetic Clinic in Ambattur, Chennai" src={clinicMap.embedUrl} />
       <a
-        className="lbl"
+        className="lbl text-white no-underline"
         href={clinicMap.directionsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ textDecoration: "none", color: "#fff" }}
       >
         Open in Google Maps
       </a>

@@ -28,7 +28,7 @@ export default function Pillars() {
           </div>
           {pillars.map((p) => (
             <div key={p.n} className={cx("rv", how.card)}>
-              <div className="img still hc-pic">
+              <div className="img still hc-pic relative mb-1.5 aspect-[212/120] max-h-[150px] w-full overflow-hidden rounded-[18px]">
                 <Photo src={p.image.src} alt={p.image.alt} sizes="(max-width: 960px) 100vw, 260px" />
               </div>
               <h3 className={how.title}>{p.title}</h3>

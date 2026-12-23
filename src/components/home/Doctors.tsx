@@ -11,16 +11,17 @@ export default function Doctors() {
 
   return (
     <section id="doctors" className="sec" style={{ paddingBlock: 120 }}>
-      <div className="wrap doc-g2">
-        <Link href={lead.link} className="rv" style={{ display: "block", position: "relative", textDecoration: "none" }}>
+      <div className="wrap grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] items-center gap-[clamp(32px,5vw,64px)] max-[960px]:grid-cols-[minmax(0,1fr)]">
+        {/* Only the monogram (no photo) hides below 960px, where it would sit alone above the intro. */}
+        <Link href={lead.link} className={`rv relative block no-underline${lead.image ? "" : " max-[960px]:hidden"}`}>
           {/* Name as hidden text rather than aria-label, so the link name never conflicts with the visible initials. */}
           <span className="sr-only">{`${lead.name}, ${lead.role}`}</span>
           <div className="cv-glow" aria-hidden="true" style={{ width: 420, height: 420, left: "10%", top: "10%" }} />
-          <div className={lead.image ? "img arch doc-arch" : "img doc-monogram"} style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
+          <div className={lead.image ? "img arch h-[560px] max-[960px]:h-[440px] max-[640px]:h-[380px]" : "img m-auto aspect-square w-[min(100%,240px)] rounded-full text-ink"} style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
             {lead.image ? (
               <Photo src={lead.image.src} alt={lead.image.alt} sizes="(max-width: 960px) 100vw, 520px" objectPosition="center top" />
             ) : (
-              <span aria-hidden="true" className="h2">
+              <span aria-hidden="true" className="h2 text-[clamp(44px,6vw,84px)]">
                 {lead.initials}
               </span>
             )}
@@ -35,7 +36,7 @@ export default function Doctors() {
             Learn who you will meet and how your concerns, preferences and treatment options are discussed.
           </p>
           {doctors.map((d) => (
-            <div key={d.name} className="doc-card">
+            <div key={d.name} className="flex flex-col gap-2.5 rounded-[28px] bg-mint p-8 max-[640px]:p-6">
               <span className="kick">{d.role}</span>
               <h3 style={{ fontSize: 40, lineHeight: 1.08 }}>{d.name}</h3>
               <p style={{ fontSize: 15, lineHeight: 1.65, color: "#4A5F5C" }}>{d.text}</p>

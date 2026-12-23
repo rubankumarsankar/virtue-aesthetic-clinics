@@ -1,4 +1,21 @@
 @layer legacy {
+/* Home rules moved from globals.css. They stay CSS, ahead of everything below, because the
+   rules below re-tune the same properties (journey bars, tab arrows, marquee, photo opacity). */
+.tab .ta{transition:transform .35s;opacity:.5}
+.tab.on .ta{transform:rotate(-45deg);opacity:1}
+.panel{animation:panel .6s cubic-bezier(.2,.8,.2,1) both}
+.sbtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px;padding:0 0 18px;border:0;background:transparent;text-align:left;cursor:pointer;font-family:var(--body);color:var(--muted)}
+.sbtn .bar{height:3px;border-radius:3px;background:var(--mint-2);overflow:hidden}
+.sbtn .bar i{display:block;height:100%;background:var(--teal);transform-origin:left;transform:scaleX(0)}
+.sbtn.on{color:var(--ink)}
+.sbtn.on .bar i{animation:fill .8s cubic-bezier(.2,.8,.2,1) forwards}
+.sbtn.done .bar i{transform:none}
+.sbtn span.st{font:400 22px var(--display)}
+@media (max-width:960px){.steps{flex-direction:column}}
+.bigm{display:flex;width:max-content;animation:marq 30s linear infinite}
+.fc-banner{opacity:.55}
+.wside{opacity:.55}
+
 /* =====================================================================
    Site-wide scroll animations ("small to big"), scoped to .hfx (the <ScrollReveal> wrapper around every
    public page's content, mounted in SiteChrome).

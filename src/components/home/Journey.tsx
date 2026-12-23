@@ -126,7 +126,7 @@ export default function Journey() {
                     <i />
                   </span>
                   <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, fontWeight: 600, letterSpacing: ".1em" }}>
-                    <span className="img still jn-icon" aria-hidden="true">
+                    <span className="img still relative h-[30px] w-11 flex-none overflow-hidden rounded-lg bg-mint" aria-hidden="true">
                       <Photo src={s.icon} alt="" sizes="48px" objectPosition="center top" />
                     </span>
                   </span>
@@ -145,8 +145,8 @@ export default function Journey() {
                     className={`jn-card${i === step ? " on" : ""}`}
                     aria-label={`Step ${i + 1} of ${STEPS}: ${s.title}`}
                   >
-                    <div className="jn-side">
-                      <div className="img still jn-bigicon" aria-hidden="true">
+                    <div className="flex flex-col gap-[22px]">
+                      <div className="img still jn-bigicon relative h-[72px] w-[110px] overflow-hidden rounded-[22px] bg-mint" aria-hidden="true">
                         <Photo src={s.icon} alt="" sizes="120px" objectPosition="center top" />
                       </div>
                     </div>

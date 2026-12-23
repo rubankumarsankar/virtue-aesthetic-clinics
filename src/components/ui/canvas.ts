@@ -88,21 +88,25 @@ export const how = {
   text: "text-[15px] leading-[1.6] text-muted",
 };
 
-/** Home: "why choose" — photo lead card and a stacked list. Global !important rules (.wphoto-card) still apply. */
+/** Home: "why choose" — a photo lead card and a stacked list whose cards show a faded photo on the right. */
 export const why = {
   grid: "cv-whyg relative z-1 grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-4 max-[960px]:grid-cols-[minmax(0,1fr)]",
   card: (lead: boolean) =>
     cx(
-      "cv-wcard @container relative flex overflow-hidden rounded-[28px] px-8 py-[30px] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)] hover:shadow-[inset_0_0_0_1px_rgba(217,185,138,.45),0_30px_60px_-40px_rgba(0,0,0,.6)]",
+      "cv-wcard @container relative flex overflow-hidden rounded-[28px] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)] hover:shadow-[inset_0_0_0_1px_rgba(217,185,138,.45),0_30px_60px_-40px_rgba(0,0,0,.6)]",
       lead
-        ? "wlead flex-col justify-between gap-7 [&_.wbody]:gap-3 [&_h3]:text-[clamp(28px,6.6cqi,38px)]"
-        : "flex-1 items-start gap-[22px] bg-[color-mix(in_oklab,#fff_6%,transparent)] hover:bg-[color-mix(in_oklab,#fff_10%,transparent)] max-[960px]:flex-col max-[960px]:gap-4",
+        ? "wlead min-h-[520px] flex-col justify-end gap-7 bg-[#0F2624] p-0 [&_.wbody]:relative [&_.wbody]:z-1 [&_.wbody]:gap-3 [&_.wbody]:p-8 [&_h3]:text-[clamp(28px,6.6cqi,38px)] max-[960px]:min-h-[440px]"
+        : "flex-1 items-start gap-[22px] bg-[color-mix(in_oklab,#fff_6%,transparent)] px-8 py-[30px] hover:bg-[color-mix(in_oklab,#fff_10%,transparent)] [&_.wbody]:relative [&_.wbody]:z-1 [&_.wbody]:max-w-[72%] max-[960px]:flex-col max-[960px]:gap-4 max-[960px]:[&_.wbody]:max-w-none",
     ),
   body: "wbody flex min-w-0 flex-col gap-2.5",
   title: "text-[clamp(25px,6.4cqi,32px)] leading-[1.1]",
   text: "text-[15.5px] leading-[1.65] text-mist",
   bar: "wbar absolute right-8 bottom-0 left-8 h-0.5 origin-left rounded-[2px] bg-[linear-gradient(90deg,var(--gold),rgba(217,185,138,.15))]",
   list: "wlist flex flex-col gap-4",
+  /** Lead card photo, under a dark fade. */
+  leadMedia: "img still wlead-media absolute inset-0 z-0 after:bg-[linear-gradient(180deg,rgba(15,38,36,0)_20%,rgba(15,38,36,.55)_50%,#0F2624_92%)]",
+  /** List card photo on the right; its opacity lives in home-motion.css, which brightens it on hover. */
+  sidePhoto: "img still wside absolute top-0 right-0 bottom-0 z-0 w-[38%] [mask:linear-gradient(90deg,transparent,#000_70%)] max-[960px]:w-[45%]",
 };
 
 /** Home: featured treatment cards. */

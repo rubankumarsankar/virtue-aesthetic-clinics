@@ -14,7 +14,8 @@ export default function FinalCta() {
   return (
     <section id="book" className="hx-band hx-spot cv-dark" style={{ background: "#173532", color: "#fff", overflow: "clip", paddingTop: 110 }}>
       <div className="cv-glow" aria-hidden="true" style={{ width: 900, height: 900, left: "50%", top: -300, marginLeft: -450, opacity: 0.35 }} />
-      <div className="img still fc-banner" aria-hidden="true">
+      {/* fc-banner: its opacity lives in home-motion.css, which brightens it inside .hfx */}
+      <div className="img still fc-banner absolute top-0 right-0 z-0 h-[340px] w-[min(42vw,560px)] [mask:linear-gradient(90deg,transparent,#000_55%)] max-[960px]:hidden" aria-hidden="true">
         <Photo src={homeImages.cta.src} alt="" sizes="420px" objectPosition="right center" />
       </div>
       <div
@@ -39,10 +40,15 @@ export default function FinalCta() {
           Book a Consultation
         </BookButton>
       </div>
-      <div aria-hidden="true" style={{ overflow: "hidden", paddingBottom: 40 }}>
+      <div aria-hidden="true" className="relative z-1 overflow-hidden pb-10">
         <div className="bigm">
           {marquee.map((m, i) => (
-            <span key={i} className={m.accent ? "s" : undefined}>
+            <span
+              key={i}
+              className={`pr-[60px] font-display text-[150px] leading-none font-semibold tracking-[-.02em] whitespace-nowrap max-[960px]:text-[80px] max-[640px]:text-[64px] ${
+                m.accent ? "text-gold italic" : "text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.35)]"
+              }`}
+            >
               {m.text}
             </span>
           ))}

@@ -31,18 +31,7 @@ export default function StoriesAndBlogs() {
 function PatientStoriesCard() {
   return (
     <div
-      className="rv card-pad"
-      style={{
-        background: "#173532",
-        color: "#fff",
-        borderRadius: 32,
-        padding: 48,
-        display: "flex",
-        flexDirection: "column",
-        gap: 20,
-        justifyContent: "space-between",
-        minHeight: 440,
-      }}
+      className="rv card-pad flex min-h-[440px] flex-col justify-between gap-5 rounded-[32px] bg-ink p-12 text-white max-[640px]:px-6 max-[640px]:py-8"
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <span className="kick" style={{ color: "#D9B98A" }}>
@@ -56,7 +45,7 @@ function PatientStoriesCard() {
           Virtue Aesthetic Clinic.
         </p>
       </div>
-      <div className="img still story-pic">
+      <div className="img still relative aspect-[182/119] w-full max-w-[360px] overflow-hidden rounded-[20px]">
         <Photo src={homeImages.testimonial.src} alt={homeImages.testimonial.alt} sizes="360px" />
       </div>
       {/* Add approved, permissioned patient feedback here — faithful to what the patient said, no implied typical outcomes. */}
@@ -86,17 +75,21 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
 
   // Phase 2: suggested topics only — every card points to the /blogs/ placeholder until articles are published.
   const list = (
-    <div className="blog-g">
+    <div className="blog-g grid grid-cols-2 gap-3.5 max-[640px]:grid-cols-1">
       {blogs.map((b) => (
-        <Link key={b.title} href={b.link} className="blog-card rv">
-          <span className="img still blog-media" aria-hidden="true">
+        <Link
+          key={b.title}
+          href={b.link}
+          className="blog-card rv group/blog relative isolate flex min-h-[230px] flex-col justify-end gap-2 overflow-hidden rounded-3xl bg-ink p-[22px] text-white no-underline hover:text-white hover:shadow-[0_30px_56px_-34px_rgba(15,38,36,.6)] max-[640px]:min-h-[200px]"
+        >
+          <span className="img still blog-media absolute inset-0 z-[-1] after:bg-[linear-gradient(180deg,rgba(15,38,36,.05)_15%,rgba(15,38,36,.55)_55%,#0F2624_100%)]" aria-hidden="true">
             <Photo src={b.image.src} alt={b.image.alt} sizes="(max-width: 960px) 100vw, 340px" objectPosition="center 30%" />
           </span>
-          <span className="blog-tag">
+          <span className="text-[12px] font-semibold tracking-[.1em] text-gold uppercase">
             {b.tag}
           </span>
-          <span className="blog-t">{b.title}</span>
-          <span className="blog-go" aria-hidden="true">
+          <span className="max-w-[92%] font-display text-[21px] leading-[1.15] font-normal">{b.title}</span>
+          <span className="blog-go absolute top-4 right-4 grid size-[38px] place-items-center rounded-full bg-[rgba(255,255,255,.16)] backdrop-blur-[8px] group-hover/blog:bg-gold group-hover/blog:text-ink" aria-hidden="true">
             <ArrowUpRight size={18} />
           </span>
         </Link>
@@ -107,13 +100,9 @@ function BlogsCard({ wide = false }: { wide?: boolean }) {
   return (
     <div
       id="blogs"
-      className={`rv card-pad${wide ? " learn-wide" : ""}`}
-      style={{
-        background: "#EEF4F2",
-        borderRadius: 32,
-        padding: 48,
-        ...(!wide && { display: "flex", flexDirection: "column", gap: 20 }),
-      }}
+      className={`rv card-pad rounded-[32px] bg-mint p-12 max-[640px]:px-6 max-[640px]:py-8 ${
+        wide ? "grid grid-cols-2 items-center gap-x-14 gap-y-5 max-[960px]:grid-cols-1" : "flex flex-col gap-5"
+      }`}
     >
       {intro}
       {list}

@@ -21,7 +21,7 @@ export default function Faq() {
             Have questions before visiting Virtue Aesthetic Clinic? Here are a few general points to help you understand consultations,
             treatments and appointments.
           </p>
-          <div className="img faq-visual" aria-hidden="true">
+          <div className="img faq-visual relative aspect-[298/121] w-full max-w-[300px] overflow-hidden rounded-[20px]" aria-hidden="true">
             <Photo src={homeImages.faq.src} alt="" sizes="300px" />
           </div>
         </div>

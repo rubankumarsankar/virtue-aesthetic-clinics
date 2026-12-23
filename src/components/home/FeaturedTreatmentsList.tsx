@@ -75,11 +75,11 @@ export default function FeaturedTreatmentsList({ services, options }: { services
           ))}
         </div>
 
-        <nav className="opt-strip rv" aria-label="More treatment options">
+        <nav className="rv flex flex-wrap items-center gap-3 [&>.kick]:mr-1.5" aria-label="More treatment options">
           <span className="kick">More options</span>
           {options.map((o) => (
-              <Link key={o.title} href={o.href} className="opt-card">
-                <span className="img still opt-pic">
+              <Link key={o.title} href={o.href} className="opt-card inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-[18px] pl-1.5 text-[14.5px] font-semibold text-ink no-underline hover:bg-ink hover:text-white">
+                <span className="img still opt-pic relative h-[42px] w-[58px] flex-none overflow-hidden rounded-full">
                   <Photo src={o.image.src} alt={o.image.alt} sizes="58px" />
                 </span>
                 {o.label}
