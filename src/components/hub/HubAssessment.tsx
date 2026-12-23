@@ -1,6 +1,7 @@
 import Photo from "@/components/ui/Photo";
 import type { Img } from "@/data/hubs/types";
 import { Tbc } from "./Tbc";
+import Words from "@/components/ui/Words";
 
 type Props = {
   kicker: string;
@@ -30,7 +31,7 @@ export default function HubAssessment({ kicker, title, image, imageAlt, tint, ba
           <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <span className="kick">{kicker}</span>
             <h2 className="h2" style={{ fontSize: 50, lineHeight: 1.02, fontWeight: 600 }}>
-              {title}
+              <Words text={title} />
             </h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

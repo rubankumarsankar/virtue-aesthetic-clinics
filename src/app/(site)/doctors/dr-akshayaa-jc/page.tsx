@@ -10,6 +10,7 @@ import { DR_AKSHAYAA_APPROVED, DR_AKSHAYAA_PATH, drAkshayaa as d } from "@/data/
 import { serviceIndex } from "@/data/hubs";
 import { clinic } from "@/data/site";
 import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
+import Words from "@/components/ui/Words";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: d.meta.title, description: d.meta.description, path: DR_AKSHAYAA_PATH, absoluteTitle: true }),
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 const head = (kicker: string, title: string, text?: string) => (
   <div className="sd-head rv">
     <span className="kick">{kicker}</span>
-    <h2 className="h2">{title}</h2>
+    <h2 className="h2"><Words text={title} /></h2>
     {text && <p className="sd-sub">{text}</p>}
   </div>
 );
@@ -143,7 +144,7 @@ export default function DrAkshayaaPage() {
         <div className="wrap sd-side">
           <div className="sd-sticky sd-head rv">
             <span className="kick">In her words</span>
-            <h2 className="h2">How Dr. Akshayaa Plans Your Treatment</h2>
+            <h2 className="h2"><Words text="How Dr. Akshayaa Plans Your Treatment" /></h2>
             <p className="sd-sub">{d.quote}</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -192,7 +193,7 @@ export default function DrAkshayaaPage() {
         <div className="wrap sd-side">
           <div className="sd-sticky sd-head rv">
             <span className="kick">Qualifications</span>
-            <h2 className="h2">Education, Training and Experience</h2>
+            <h2 className="h2"><Words text="Education, Training and Experience" /></h2>
           </div>
           <div className="rv">
             <table className="sd-tbl">

@@ -2,6 +2,7 @@ import Photo from "@/components/ui/Photo";
 import type { Img } from "@/data/hubs/types";
 import { Tbc } from "../Tbc";
 import { cx, h2, head, section } from "./ui";
+import Words from "@/components/ui/Words";
 
 type Props = {
   kicker: string;
@@ -34,7 +35,7 @@ export default function CategoryAssessment({ kicker, title, image, imageAlt, tin
         <div>
           <div className={cx(head, "rv")}>
             <span className="kick">{kicker}</span>
-            <h2 className={h2}>{title}</h2>
+            <h2 className={h2}><Words text={title} /></h2>
           </div>
           <dl className="m-0 mt-12">
             {rows.map((r) => (

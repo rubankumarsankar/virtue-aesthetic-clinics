@@ -10,6 +10,7 @@ import type { DetailBlock, ServiceDetail } from "@/data/service-details/types";
 import { Tbc } from "./Tbc";
 import FaqList from "@/components/ui/FaqList";
 import HubCta from "./HubCta";
+import Words from "@/components/ui/Words";
 
 const tagLabel = { rx: "Prescription", ic: "In-clinic" } as const;
 
@@ -36,7 +37,7 @@ function Head({ kicker, title, text, light, links }: { kicker: string; title: st
       <span className="kick" style={light ? { color: "#D9B98A" } : undefined}>
         {kicker}
       </span>
-      <h2 className="h2">{title}</h2>
+      <h2 className="h2"><Words text={title} /></h2>
       {text && (
         <p className="sd-sub">
           <Linked text={text} links={links} />
@@ -166,7 +167,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
             <span className="kick" style={{ color: "#D9B98A" }}>
               {b.kicker}
             </span>
-            <h2 className="h2">{b.title}</h2>
+            <h2 className="h2"><Words text={b.title} /></h2>
             {b.intro && <p className="sd-panel-p">{b.intro}</p>}
           </div>
           <div>
@@ -184,7 +185,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
         <div className="sd-callout rv">
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <span className="kick">{b.kicker}</span>
-            <h2 className="h2">{b.title}</h2>
+            <h2 className="h2"><Words text={b.title} /></h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {(Array.isArray(b.text) ? b.text : [b.text]).map((t) => (
@@ -234,7 +235,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
         <div className="sd-care">
           <div className="sd-yes rv">
             <span className="kick">{b.kicker}</span>
-            <h2 className="h2">{b.title}</h2>
+            <h2 className="h2"><Words text={b.title} /></h2>
             <Ticks items={b.items} />
           </div>
           <CostCard text={b.cost} title={b.costTitle} />
@@ -247,7 +248,7 @@ function Block({ b }: { b: DetailBlock }): ReactNode {
             <span className="kick" style={{ color: "#D9B98A" }}>
               Pricing
             </span>
-            <h2 className="h2">{b.costTitle ?? "What Affects the Cost"}</h2>
+            <h2 className="h2"><Words text={b.costTitle ?? "What Affects the Cost"} /></h2>
           </div>
           <p className="sd-panel-p" style={{ fontSize: 17 }}>
             {b.text}
@@ -263,7 +264,7 @@ function CostCard({ text, title = "What Affects the Cost" }: { text: string; tit
       <span className="kick" style={{ color: "#D9B98A" }}>
         Pricing
       </span>
-      <h2 className="h2">{title}</h2>
+      <h2 className="h2"><Words text={title} /></h2>
       <p>{text}</p>
     </div>
   );
@@ -297,7 +298,7 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <span className="kick">Quick answer</span>
               <h2 className="h2" style={{ fontSize: 44, lineHeight: 1.05 }}>
-                {d.quick.title}
+                <Words text={d.quick.title} />
               </h2>
               <p className="sd-qa-p">{d.quick.text}</p>
             </div>
@@ -333,7 +334,7 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
           <div className="wrap sd-related-wrap">
             <div className="rv sd-related-head">
               <span className="kick">Continue exploring</span>
-              <h2 className="h2">Related Treatments</h2>
+              <h2 className="h2"><Words text="Related Treatments" /></h2>
             </div>
             <nav className="sd-related" aria-label="Related treatments">
               {related.map((item) => (
@@ -358,7 +359,7 @@ export default function ServiceDetailSections({ d }: { d: ServiceDetail }) {
           <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 860 }}>
             <span className="kick">FAQs</span>
             <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02 }}>
-              {d.faqTitle}
+              <Words text={d.faqTitle} />
             </h2>
           </div>
           <FaqList

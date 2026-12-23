@@ -1,4 +1,5 @@
 import BookButton from "@/components/booking/BookButton";
+import Words from "@/components/ui/Words";
 import { cx, h2, head, section, splitHead, sub } from "./ui";
 
 type Props = {
@@ -22,7 +23,9 @@ export default function CategoryConsult({ steps, bookLabel }: Props) {
           <div className={head}>
             <span className="kick text-gold">Your first visit</span>
             <h2 className={h2}>
-              How a consultation <em>works</em>
+              <Words text="How a consultation" /> <em>
+                <Words text="works" start={3} />
+              </em>
             </h2>
           </div>
           <div className="flex flex-col items-start gap-6">

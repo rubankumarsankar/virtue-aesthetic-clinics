@@ -1,5 +1,6 @@
 import FaqList from "@/components/ui/FaqList";
 import { Tbc } from "./Tbc";
+import Words from "@/components/ui/Words";
 
 type Props = {
   title: string;
@@ -17,7 +18,7 @@ export default function HubFaq({ title, faqs, kicker = "FAQs", note }: Props) {
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <span className="kick">{kicker}</span>
           <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02 }}>
-            {title}
+            <Words text={title} />
           </h2>
           {note && <p style={{ fontSize: 16, lineHeight: 1.7, color: "#4A5F5C" }}>{note}</p>}
         </div>

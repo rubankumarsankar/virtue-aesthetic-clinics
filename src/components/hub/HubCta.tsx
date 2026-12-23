@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BookButton from "@/components/booking/BookButton";
 import { CheckIcon } from "@/components/ui/Icons";
+import Words from "@/components/ui/Words";
 
 type Props = {
   title: string;
@@ -27,7 +28,7 @@ export default function HubCta({ title, text, bookLabel, extraLink, trackLocatio
             <div className="hb-cta-kicker">
               <b>Next step</b>
             </div>
-            <h2 className="h2">{title}</h2>
+            <h2 className="h2"><Words text={title} /></h2>
             <p>{text}</p>
             {extraLink && (
               <Link className="hb-cta-extra" href={extraLink.href}>

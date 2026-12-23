@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
 import { ArrowDown, ArrowRight } from "@/components/ui/Icons";
 import { bodyContouringCard, hubCategories } from "@/data/treatments-hub";
+import Words from "@/components/ui/Words";
 
 type ServiceCard = { title: string; group: string; text?: string };
 /** Section background: categories alternate plain/mint; Body & Face Contouring is the dark band. */
@@ -119,7 +120,7 @@ export default function TreatmentCategories({ hrefs }: { hrefs: Record<string, s
       <div className="wrap pt-[72px]">
         <div className="rv flex flex-col gap-3.5">
           <span className="kick">Our treatment categories</span>
-          <h2 className="h2 text-[54px] leading-[1.02] font-semibold">Treatment Offered</h2>
+          <h2 className="h2 text-[54px] leading-[1.02] font-semibold"><Words text="Treatment Offered" /></h2>
         </div>
       </div>
 

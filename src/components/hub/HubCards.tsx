@@ -1,6 +1,7 @@
 import BookButton from "@/components/booking/BookButton";
 import type { HubCard } from "@/data/hubs/types";
 import { LabelledLine, Tbc } from "./Tbc";
+import Words from "@/components/ui/Words";
 
 type Props = {
   kicker: string;
@@ -21,7 +22,7 @@ export default function HubCards({ kicker, title, cards, bookLabel, columns = 2,
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 820 }}>
           <span className="kick">{kicker}</span>
           <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02, fontWeight: 600 }}>
-            {title}
+            <Words text={title} />
           </h2>
         </div>
         <div className={columns === 3 ? "hb-grid3" : "hb-grid2"}>

@@ -4,6 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { HubCard } from "@/data/hubs/types";
 import { LabelledLine, Tbc } from "../Tbc";
 import { cx, h2, head, section } from "./ui";
+import Words from "@/components/ui/Words";
 
 type Props = {
   kicker: string;
@@ -40,7 +41,7 @@ export default function CategoryGuide({ kicker, title, cards }: Props) {
         <div className="flex flex-col gap-11">
           <div className={cx(head, "rv")}>
             <span className="kick">{kicker}</span>
-            <h2 className={h2}>{title}</h2>
+            <h2 className={h2}><Words text={title} /></h2>
           </div>
           <div className="rv flex flex-col border-l border-line" role="tablist" aria-orientation="vertical" aria-label={title}>
             {cards.map((c, i) => {

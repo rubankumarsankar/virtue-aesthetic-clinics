@@ -17,6 +17,7 @@ import ServiceDetailSections from "./ServiceDetailSections";
 import { findServiceDetail } from "@/data/service-details";
 import type { ServiceDetail } from "@/data/service-details/types";
 import { whatsappLinkFor } from "@/data/site";
+import Words from "@/components/ui/Words";
 
 /** Strip "[… verify]" notes from text that goes into metadata and structured data. */
 const clean = (s: string) => s.replace(/\s*\[[^\]]+\]/g, "").trim();
@@ -95,7 +96,7 @@ function RelatedServices({ hub, current }: { hub: HubContent; current: HubServic
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <span className="kick">{sameGroup.length > 0 ? current.group : hub.name}</span>
           <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02, fontWeight: 600 }}>
-            Related Services
+            <Words text="Related Services" />
           </h2>
         </div>
         <div className="hb-grid3">

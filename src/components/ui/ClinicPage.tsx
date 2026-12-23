@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import type { ReactNode } from "react";
 import BookButton from "@/components/booking/BookButton";
+import Words from "./Words";
 
 export function Crumbs({ current, doctor = false }: { current: string; doctor?: boolean }) {
   return <nav aria-label="Breadcrumb" className="vc-crumbs">
@@ -10,7 +11,7 @@ export function Crumbs({ current, doctor = false }: { current: string; doctor?: 
 }
 
 export function Title({ label, children }: { label: string; children: ReactNode }) {
-  return <><span className="vc-label">{label}</span><h2>{children}</h2></>;
+  return <><span className="vc-label">{label}</span><h2>{typeof children === "string" ? <Words text={children} /> : children}</h2></>;
 }
 
 export function Questions({ title, items }: { title: string; items: { q: string; a: string }[] }) {

@@ -5,6 +5,7 @@ import Photo from "@/components/ui/Photo";
 import JsonLd from "@/components/seo/JsonLd";
 import { doctors } from "@/data/home";
 import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
+import Words from "@/components/ui/Words";
 
 const path = "/doctors";
 
@@ -47,7 +48,7 @@ export default function DoctorsPage() {
               </div>
               <div className="flex flex-col items-start justify-center gap-5 p-16 max-[960px]:p-6 [&_.h2]:text-[clamp(44px,5vw,68px)] [&>p]:text-[18px] [&>p]:leading-[1.7] [&>p]:text-muted">
                 <span className="kick">{doctor.role}</span>
-                <h2 className="h2">{doctor.name}</h2>
+                <h2 className="h2"><Words text={doctor.name} /></h2>
                 <p>{doctor.text}</p>
                 <div className="flex flex-wrap gap-3 pt-1.5 max-[640px]:w-full max-[640px]:[&_.btn]:w-full">
                   <BookButton trackLocation="doctors_page" />
@@ -70,7 +71,7 @@ export default function DoctorsPage() {
           </div>
           <div className="rv flex flex-col items-start gap-5 [&_.h2]:text-[clamp(42px,5vw,64px)] [&_p]:text-[18px] [&_p]:leading-[1.7] [&_p]:text-muted [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col [&_ul]:gap-3 [&_ul]:p-0 [&_li]:relative [&_li]:pl-6 [&_li]:leading-[1.55] [&_li]:before:absolute [&_li]:before:top-[.55em] [&_li]:before:left-0 [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-gold [&_li]:before:content-['']">
             <span className="kick">At your consultation</span>
-            <h2 className="h2">The right professional for the concern</h2>
+            <h2 className="h2"><Words text="The right professional for the concern" /></h2>
             <p>
               Dermatology concerns, aesthetic goals and device-based treatments do not all require the same assessment. The team reviews
               the concern and directs care to the appropriate professional.

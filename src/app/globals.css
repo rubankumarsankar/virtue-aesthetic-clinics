@@ -223,6 +223,8 @@ html{scroll-padding-top:100px}
 .skip-link{position:fixed;top:8px;left:8px;z-index:10000;transform:translateY(-150%);padding:14px 20px;background:var(--ink);color:white;border-radius:10px}
 .skip-link:focus{transform:none;color:white}
 #main-content{scroll-margin-top:120px}
+/* word-by-word heading reveal: transforms need each word to be an inline block */
+@media (prefers-reduced-motion:no-preference){.hfx h2 .hx-w{display:inline-block}}
 html:has(dialog[data-booking][open]){overflow:hidden}
 .btn:disabled{cursor:not-allowed;background:#C9DDD8;color:var(--ink)}
 .btn:disabled .bi{background:#fff;color:var(--ink);transform:none}

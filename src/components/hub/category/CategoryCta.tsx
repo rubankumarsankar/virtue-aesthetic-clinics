@@ -2,6 +2,7 @@ import Link from "next/link";
 import BookButton from "@/components/booking/BookButton";
 import { CheckIcon } from "@/components/ui/Icons";
 import { cx } from "./ui";
+import Words from "@/components/ui/Words";
 
 const assurances = ["Individual assessment", "Options explained clearly", "No obligation to proceed"] as const;
 
@@ -21,7 +22,7 @@ export default function CategoryCta({ title, text, bookLabel }: Props) {
           )}
         >
           <span className="kick">Next step</span>
-          <h2 className="h2 max-w-[900px] text-[clamp(42px,5.4vw,76px)] leading-none tracking-[-.025em]">{title}</h2>
+          <h2 className="h2 max-w-[900px] text-[clamp(42px,5.4vw,76px)] leading-none tracking-[-.025em]"><Words text={title} /></h2>
           <p className="max-w-[620px] text-[clamp(17px,1.3vw,19px)] leading-[1.7] text-pretty text-muted">{text}</p>
           <div className="flex flex-wrap justify-center gap-3 pt-2 max-[640px]:w-full max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:[&_.btn]:justify-between">
             <BookButton trackLocation="hub_cta">{bookLabel}</BookButton>

@@ -1,4 +1,5 @@
 import BookButton from "@/components/booking/BookButton";
+import Words from "@/components/ui/Words";
 
 export default function BookingCta() {
   return (
@@ -9,7 +10,7 @@ export default function BookingCta() {
             Prefer to book online?
           </span>
           <h2 className="h2" style={{ fontSize: 48, lineHeight: 1.04, fontWeight: 600, maxWidth: 640, color: "#fff" }}>
-            Request a consultation in under a minute
+            <Words text="Request a consultation in under a minute" />
           </h2>
         </div>
         <BookButton variant="b3" style={{ position: "relative", zIndex: 1 }} />

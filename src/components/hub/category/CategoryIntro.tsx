@@ -1,6 +1,7 @@
 import { ArrowDown } from "@/components/ui/Icons";
 import { Tbc } from "../Tbc";
 import { cx, h2, head, section, statement, textLink } from "./ui";
+import Words from "@/components/ui/Words";
 
 type Props = {
   kicker: string;
@@ -17,7 +18,7 @@ export default function CategoryIntro({ kicker, title, paragraphs, servicesAncho
       <div className="wrap">
         <div className={cx(head, "rv")}>
           <span className="kick">{kicker}</span>
-          <h2 className={cx(h2, "max-w-[900px]")}>{title}</h2>
+          <h2 className={cx(h2, "max-w-[900px]")}><Words text={title} /></h2>
         </div>
         <div className="rv mt-14 grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-[clamp(40px,7vw,112px)] border-t border-line pt-11 max-[960px]:mt-10 max-[960px]:grid-cols-[minmax(0,1fr)] max-[960px]:pt-8">
           {lead && (

@@ -6,6 +6,7 @@ import Photo from "@/components/ui/Photo";
 import { ArrowRight } from "@/components/ui/Icons";
 import { serviceHref, type HubService } from "@/data/hubs/types";
 import { cx, focusRing, h2, head, section, splitHead, sub } from "./ui";
+import Words from "@/components/ui/Words";
 
 const tints = [
   "linear-gradient(160deg,#B9D3CD,#5A8F87)",
@@ -53,7 +54,7 @@ export default function CategoryServices({ hubPath, anchor, title, text, groups,
         <div className={cx(splitHead, "rv")}>
           <div className={head}>
             <span className="kick">What we offer</span>
-            <h2 className={h2}>{title}</h2>
+            <h2 className={h2}><Words text={title} /></h2>
           </div>
           <p className={cx(sub, "text-muted")}>{text}</p>
         </div>

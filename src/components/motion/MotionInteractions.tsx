@@ -6,7 +6,7 @@ import { useEffect } from "react";
 /** Dark sections with a soft light that follows the pointer. */
 const SPOT = ".hx-spot";
 /** Headings revealed word by word. */
-const HEADINGS = ".hfx h2.h2";
+const HEADINGS = ".hfx h2";
 
 /**
  * Site-wide "feel" layer (mounted once in SiteChrome, re-run on every navigation), all progressive

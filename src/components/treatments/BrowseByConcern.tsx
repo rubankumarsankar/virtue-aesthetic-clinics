@@ -5,6 +5,7 @@ import { useDeferredValue, useState } from "react";
 import BookTrigger from "@/components/booking/BookTrigger";
 import { ArrowRight, SearchIcon } from "@/components/ui/Icons";
 import { concernRows } from "@/data/treatments-hub";
+import Words from "@/components/ui/Words";
 
 /**
  * Searchable concern → treatment guide, built as a real table (cards on mobile).
@@ -22,7 +23,7 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <span className="kick">Concern → treatment guide</span>
             <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02, fontWeight: 600 }}>
-              Browse by Concern
+              <Words text="Browse by Concern" />
             </h2>
           </div>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C" }}>
