@@ -4,12 +4,10 @@ import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { clinic } from "@/data/site";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
-import "@/styles/header.css";
 import "@/styles/hub.css";
 import "@/styles/home-motion.css";
 import "@/styles/admin.css";
 import "@/styles/canvas.css";
-import "@/styles/chrome-motion.css";
 import "@/styles/service-detail.css";
 import "@/styles/clinic-pages.css";
 
