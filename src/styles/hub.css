@@ -8,7 +8,7 @@
 .hb-rvdot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(49,104,99,.15);margin-right:4px}
 .hb-visual{position:relative;aspect-ratio:16/9}
 .hb-visual-media{position:absolute;inset:0;border-radius:40px}
-.hb-float{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 48px -20px rgba(23,53,50,.45);animation:none}
+.hb-float{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 48px -20px rgba(23,53,50,.45);animation:bob 6s ease-in-out infinite}
 .hb-float-top{right:40px;top:-28px}
 .hb-float-bottom{left:40px;bottom:-28px;animation-delay:-3s;background:var(--ink);color:#fff;flex-direction:row;align-items:center;gap:12px}
 .hb-float-k{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
@@ -39,7 +39,7 @@
 .hb-assess-visual{position:relative;height:560px}
 .hb-assess-media{position:absolute;inset:0 70px 70px 0;border-radius:32px}
 .hb-lensbadge{position:absolute;right:0;bottom:0;width:250px;height:250px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:10px solid #fff;z-index:3}
-.hb-lens{position:absolute;inset:18px;border-radius:50%;border:1.5px dashed rgba(217,185,138,.6);animation:none}
+.hb-lens{position:absolute;inset:18px;border-radius:50%;border:1.5px dashed rgba(217,185,138,.6);animation:spin 24s linear infinite}
 .hb-lensbadge span{position:relative;font:400 22px/1.25 var(--display);color:#fff;text-align:center;padding:0 40px}
 .hb-arow{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:var(--mint);transition:all .4s}
 .hb-arow:hover{background:var(--ink);color:#fff}.hb-arow:hover p{color:#C9DBD7}
@@ -178,7 +178,7 @@
 .hx-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(color-mix(in oklab,var(--gold) 8%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--gold) 8%,transparent) 1px,transparent 1px);background-size:48px 48px}
 .hx-dk-inner{position:relative;padding:clamp(28px,5vw,64px)}
 .hx-scanp{position:relative;border-radius:28px;overflow:hidden;min-height:420px}
-.hx-scan{position:absolute;left:0;right:0;height:3px;z-index:2;background:linear-gradient(90deg,transparent,var(--gold) 30%,#fff 50%,var(--gold) 70%,transparent);box-shadow:0 0 24px 6px rgba(217,185,138,.5);animation:none}
+.hx-scan{position:absolute;left:0;right:0;height:3px;z-index:2;background:linear-gradient(90deg,transparent,var(--gold) 30%,#fff 50%,var(--gold) 70%,transparent);box-shadow:0 0 24px 6px rgba(217,185,138,.5);animation:hxScan 3.6s cubic-bezier(.45,0,.55,1) infinite}
 .hx-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hx-spec{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
 .hx-spec span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
@@ -225,8 +225,8 @@
 
 /* orbit (skin hub): arch photo inside a turning ring of concern labels */
 .hx-orbitw{position:relative;height:560px;margin:40px}
-.hx-orbit{position:absolute;inset:-36px;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--teal) 32%,transparent);animation:none;z-index:2}
-.hx-oc{position:absolute;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -14px rgba(23,53,50,.45);font:600 13px var(--body);color:var(--ink);white-space:nowrap;animation:none}
+.hx-orbit{position:absolute;inset:-36px;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--teal) 32%,transparent);animation:spin 60s linear infinite;z-index:2}
+.hx-oc{position:absolute;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -14px rgba(23,53,50,.45);font:600 13px var(--body);color:var(--ink);white-space:nowrap;animation:spin 60s linear infinite reverse}
 .hx-orbit-photo{position:absolute;inset:30px 60px;border-radius:999px 999px 36px 36px}
 
 @media (max-width:960px){
@@ -241,4 +241,5 @@
 /* concern table: treatment not yet built (shown as text, not a link) */
 .hb-inc .hb-inc-off,.hb-rel .hb-inc-off{font-size:13.5px;font-weight:500;color:#5F7471;padding:6px 12px;border-radius:999px;border:1px dashed #C4D8D4}
 .hb-start.off{background:var(--mint);color:var(--ink);cursor:default}
+@keyframes hxScan{0%{top:-5%}100%{top:105%}}
 }

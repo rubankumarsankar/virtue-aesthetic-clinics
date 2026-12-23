@@ -365,8 +365,8 @@ function BookingSidebar({ step }: { step: number }) {
           WhatsApp {clinic.whatsapp.display}
         </a>
       </div>
-      <span data-deco="" aria-hidden="true" className="absolute -right-[120px] -bottom-[110px] size-[340px] rounded-full bg-[#24504B]" />
-      <span data-deco="" aria-hidden="true" className="absolute right-[30px] bottom-[110px] size-40 rounded-full border border-dashed border-[rgba(217,185,138,.4)]" />
+      <span data-deco="" aria-hidden="true" className="absolute -right-[120px] -bottom-[110px] size-[340px] animate-[bob_9s_ease-in-out_infinite] rounded-full bg-[#24504B]" />
+      <span data-deco="" aria-hidden="true" className="absolute right-[30px] bottom-[110px] size-40 animate-[spin_40s_linear_infinite] rounded-full border border-dashed border-[rgba(217,185,138,.4)]" />
     </aside>
   );
 }

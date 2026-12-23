@@ -363,8 +363,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* hero orbs drift slowly */
-  .hx-hero::before { animation:none; }
-  .hx-hero::after { animation:none; }
+  .hx-hero::before { animation:hxOrb 16s ease-in-out infinite alternate; }
+  .hx-hero::after { animation:hxOrb 20s ease-in-out infinite alternate-reverse; }
   .hfx h2.h2 .hx-w { display: inline-block; }
 }
 
@@ -429,10 +429,10 @@
   .conc-body > :nth-child(3) { animation-delay: 0.16s; }
 
   /* journey: the active step's icon floats */
-  .jn-card.on .jn-bigicon { animation:none; }
+  .jn-card.on .jn-bigicon { animation:hxFloat 3.2s ease-in-out infinite; }
 
   /* FAQ illustration floats slowly. */
-  .faq-visual { animation:none; }
+  .faq-visual { animation:hxFloat 6s ease-in-out infinite; }
 }
 
 .hfx .fc-banner { opacity: .85; }
@@ -492,4 +492,8 @@
 }
 
 .jn-viewport:focus-visible{outline:2px solid var(--teal);outline-offset:6px;border-radius:12px}
+@keyframes hxOrb {
+  to { translate: 140px 90px; scale: 1.25; }
+}
+@keyframes hxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 }

@@ -38,7 +38,7 @@ export default function NotFound() {
               <span style={{ animationDelay: ".1s" }}>4</span>
             </span>
             <span className="relative h-[clamp(150px,22vw,290px)] w-[clamp(110px,16vw,210px)] flex-none animate-[fade_1s_cubic-bezier(.2,.8,.2,1)_.35s_both] overflow-hidden rounded-[999px_999px_28px_28px] shadow-[0_30px_60px_-30px_rgba(23,53,50,.55)]">
-              <span className="absolute inset-0">
+              <span className="absolute inset-0 animate-[bob_7s_ease-in-out_infinite]">
                 <span className="img block h-full">
                   <Photo src="/images/home/01-hero/skin-profile.webp" alt="" sizes="210px" eager />
                 </span>
