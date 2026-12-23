@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 type Destination = { href: string; title: string; text: string; icon: ComponentType<{ size?: number }> };
 
 const destinations: readonly Destination[] = [
-  { href: "/#treatments", title: "Treatments", text: "Skin, hair, laser & aesthetics", icon: SparkleIcon },
-  { href: "/#doctors", title: "Our Doctors", text: "Meet the clinical team", icon: UsersIcon },
+  { href: "/treatments", title: "Treatments", text: "Skin, hair, laser & aesthetics", icon: SparkleIcon },
+  { href: "/doctors", title: "Our Doctors", text: "Meet the clinical team", icon: UsersIcon },
   { href: "/#faqs", title: "FAQs", text: "Answers before you visit", icon: QuestionIcon },
   { href: "/contact", title: "Contact", text: "Call, WhatsApp or enquire", icon: PhoneIcon },
 ];
