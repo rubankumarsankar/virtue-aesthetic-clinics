@@ -34,6 +34,7 @@
   --mint-2: #dce9e6;
   --gold: #d9b98a;
   --muted: #4a5f5c;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23173532' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --display: var(--font-display), sans-serif;
   --body: var(--font-body), system-ui, sans-serif;
 }
@@ -160,6 +161,8 @@ p{margin:0;text-wrap:pretty}
 .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
 /* keep the footer clear of the floating booking bar */
 .foot{padding-bottom:110px !important}
+/* contact page: room for its own quick-contact bar instead of the booking bar */
+@media(max-width:760px){main:has(.vc-reach)~.foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}}
 }
 
 /* ---------- Phone (≤640px) ---------- */
@@ -218,7 +221,9 @@ html{scroll-padding-top:100px}
 .doc-monogram .h2{font-size:clamp(44px,6vw,84px)}
 .skip-link{position:fixed;top:8px;left:8px;z-index:10000;transform:translateY(-150%);padding:14px 20px;background:var(--ink);color:white;border-radius:10px}
 .skip-link:focus{transform:none;color:white}
-#main-content,.enq-card [aria-invalid=true]{scroll-margin-top:120px}
+#main-content{scroll-margin-top:120px}
+.btn:disabled{cursor:not-allowed;background:#C9DDD8;color:var(--ink)}
+.btn:disabled .bi{background:#fff;color:var(--ink);transform:none}
 @media(max-width:960px){
   .doc-g2:has(.doc-monogram)>a{display:none!important}
   .foot a{display:inline-flex;align-items:center;min-height:44px}

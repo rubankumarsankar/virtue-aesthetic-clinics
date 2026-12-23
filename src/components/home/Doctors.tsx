@@ -14,7 +14,7 @@ export default function Doctors() {
       <div className="wrap doc-g2">
         <Link href={lead.link} className="rv" style={{ display: "block", position: "relative", textDecoration: "none" }}>
           {/* Name as hidden text rather than aria-label, so the link name never conflicts with the visible initials. */}
-          <span className="sr">{`${lead.name}, ${lead.role}`}</span>
+          <span className="sr-only">{`${lead.name}, ${lead.role}`}</span>
           <div className="cv-glow" aria-hidden="true" style={{ width: 420, height: 420, left: "10%", top: "10%" }} />
           <div className={lead.image ? "img arch doc-arch" : "img doc-monogram"} style={{ background: lead.bg, display: "grid", placeItems: "center" }}>
             {lead.image ? (

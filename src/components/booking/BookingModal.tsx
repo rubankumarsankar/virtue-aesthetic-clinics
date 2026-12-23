@@ -6,7 +6,7 @@ import { useActionState, useEffect, useRef, useState, type ComponentType } from 
 import { submitEnquirySafely } from "@/lib/submit-enquiry";
 import { bookingConcerns, initialEnquiryState, preferredTimes, type PreferredTime } from "@/lib/enquiry";
 import { clinic } from "@/data/site";
-import Field from "@/components/ui/Field";
+import { Consent, Field, FieldError, FormAlert, PhoneInput, TextArea, TextInput, formGrid } from "@/components/ui/form";
 import {
   ArrowLeft,
   ArrowRight,
@@ -166,7 +166,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                       return (
                         <label key={label} className="bk-opt">
                           <input
-                            className="sr"
+                            className="sr-only"
                             type="radio"
                             name="ui-concern"
                             value={label}
@@ -194,14 +194,14 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                   <div className="bk-days" role="radiogroup" aria-label="Preferred day">
                     {days.map((d) => (
                       <label key={d.value} className="bk-day">
-                        <input className="sr" type="radio" name="ui-date" checked={date === d.value} onChange={() => setDate(d.value)} />
+                        <input className="sr-only" type="radio" name="ui-date" checked={date === d.value} onChange={() => setDate(d.value)} />
                         <small>{d.weekday}</small>
                         <b>{d.day}</b>
                         <small>{d.month}</small>
                       </label>
                     ))}
                     <label className="bk-day bk-flex">
-                      <input className="sr" type="radio" name="ui-date" checked={date === "flexible"} onChange={() => setDate("flexible")} />
+                      <input className="sr-only" type="radio" name="ui-date" checked={date === "flexible"} onChange={() => setDate("flexible")} />
                       <b>Flexible</b>
                       <small>Any day</small>
                     </label>
@@ -212,7 +212,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                       const { icon: Icon, hint } = timeOptions[t];
                       return (
                         <label key={t} className="bk-opt">
-                          <input className="sr" type="radio" name="ui-time" checked={time === t} onChange={() => setTime(t)} />
+                          <input className="sr-only" type="radio" name="ui-time" checked={time === t} onChange={() => setTime(t)} />
                           <span className="bk-ico">
                             <Icon size={16} />
                           </span>
@@ -234,42 +234,36 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                   </h2>
                   <p className="bk-sub">So the clinic team can call you back to confirm your consultation.</p>
                   {state.status === "error" && (
-                    <p className="form-alert" role="alert">
-                      {state.message}
-                    </p>
+                    <FormAlert role="alert">{state.message}</FormAlert>
                   )}
-                  <div className="form-grid">
+                  <div className={formGrid()}>
                     <Field label="Full name *" error={errors.name}>
-                      <input name="name" autoComplete="name" required placeholder="Your name" defaultValue={values.name} />
+                      <TextInput name="name" autoComplete="name" required placeholder="Your name" defaultValue={values.name} />
                     </Field>
                     <Field label="Mobile number *" error={errors.mobile}>
-                      <span className="field-prefix">
-                        <span>+91</span>
-                        <input
-                          name="mobile"
-                          type="tel"
-                          inputMode="numeric"
-                          autoComplete="tel-national"
-                          required
-                          placeholder="10-digit mobile"
-                          defaultValue={values.mobile}
-                        />
-                      </span>
+                      <PhoneInput
+                        name="mobile"
+                        type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        required
+                        placeholder="10-digit mobile"
+                        defaultValue={values.mobile}
+                      />
                     </Field>
                     <Field label="Email (optional)" error={errors.email} wide>
-                      <input name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
+                      <TextInput name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
                     </Field>
                     <Field label="Anything you'd like the clinic to know? (optional)" error={errors.message} wide>
-                      <textarea name="message" rows={2} maxLength={1000} placeholder="Briefly describe your concern" defaultValue={values.message} />
+                      <TextArea name="message" rows={2} maxLength={1000} placeholder="Briefly describe your concern" defaultValue={values.message} />
                     </Field>
                   </div>
-                  <label className="consent">
-                    <input type="checkbox" name="consent" required defaultChecked={values.consent === "on"} />
+                  <Consent name="consent" required defaultChecked={values.consent === "on"}>
                     <span>
                       I agree to be contacted by Virtue Aesthetic Clinic about my enquiry.
-                      {errors.consent && <em className="field-error">{errors.consent}</em>}
+                      {errors.consent && <FieldError>{errors.consent}</FieldError>}
                     </span>
-                  </label>
+                  </Consent>
                 </>
               )}
             </div>

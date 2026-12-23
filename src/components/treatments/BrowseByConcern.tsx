@@ -34,7 +34,7 @@ export default function BrowseByConcern({ hrefs }: { hrefs: Record<string, strin
         <div className="hb-ctools rv">
           <label className="hb-csearch">
             <SearchIcon size={18} />
-            <span className="sr">Search concerns</span>
+            <span className="sr-only">Search concerns</span>
             <input type="search" placeholder="Type a concern, e.g. scars, hair fall, tan" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
           <span style={{ fontSize: 14, color: "#5F7471" }} aria-live="polite">

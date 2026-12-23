@@ -56,7 +56,10 @@ export default async function ContactHero() {
         </div>
       </div>
     </section>
-    <nav className="vc-quick" aria-label="Quick contact">
+    <nav
+      aria-label="Quick contact"
+      className="hidden max-[760px]:fixed max-[760px]:inset-x-0 max-[760px]:bottom-0 max-[760px]:z-60 max-[760px]:grid max-[760px]:grid-cols-3 max-[760px]:gap-1.5 max-[760px]:bg-ink max-[760px]:p-2 max-[760px]:pb-[calc(8px+env(safe-area-inset-bottom))] [&_a]:flex [&_a]:flex-col [&_a]:items-center [&_a]:gap-1 [&_a]:rounded-[14px] [&_a]:py-2 [&_a]:font-body [&_a]:text-[12px] [&_a]:leading-normal [&_a]:font-semibold [&_a]:text-white [&_a]:no-underline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-gold [&_svg]:text-gold"
+    >
       <a href={phone.href}><PhoneIcon size={20} />Call</a>
       <a href={whatsapp.href}><WhatsAppIcon size={20} />WhatsApp</a>
       <a href={map.directionsUrl}><PinIcon size={20} />Directions</a>
