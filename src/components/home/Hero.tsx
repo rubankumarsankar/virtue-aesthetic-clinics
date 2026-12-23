@@ -2,6 +2,7 @@ import BookButton from "@/components/booking/BookButton";
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
 import { homeImages } from "@/data/home";
+import { chip } from "@/components/ui/canvas";
 
 const headline = [
   { word: "Understand", delay: ".1s" },
@@ -74,11 +75,11 @@ export default function Hero() {
             />
           </div>
         </div>
-        <span className="cv-chip hero-chip" style={{ left: "30%", bottom: 40 }}>
+        <span className={chip} style={{ left: "30%", bottom: 40 }}>
           <i />
           Consultations by appointment
         </span>
-        <span className="cv-chip hero-chip" style={{ right: "26%", top: 60, animationDelay: "-3.5s" }}>
+        <span className={chip} style={{ right: "26%", top: 60, animationDelay: "-3.5s" }}>
           <i />
           Ambattur, Chennai
         </span>

@@ -131,6 +131,12 @@ p{margin:0;text-wrap:pretty}
 .bigm{display:flex;width:max-content;animation:marq 30s linear infinite}
 .bigm span{font:600 150px/1 var(--display);letter-spacing:-.05em;padding-right:60px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35)}
 .bigm span.s{color:var(--gold);-webkit-text-stroke:0}
+.bigm span{letter-spacing:-.02em}
+.bigm span.s{font-style:italic}
+#book [aria-hidden="true"]:has(> .bigm){position:relative;z-index:1}
+/* italic accent words in headings: teal, gold on dark sections */
+h1 em,h2 em,h3 em{font-style:italic;color:var(--teal)}
+.cv-dark h1 em,.cv-dark h2 em,.cv-dark h3 em{color:var(--gold)}
 .foot a{color:#C9DBD7;text-decoration:none;font-size:14px;transition:color .25s}.foot a:hover{color:#fff}
 .mbar{display:none}
 /* ---------- Tablet & below (≤960px) ---------- */
@@ -239,16 +245,6 @@ html:has(dialog[data-booking][open]){overflow:hidden}
 @media (max-width:960px){.doc-g2{grid-template-columns:minmax(0,1fr)}.doc-arch{height:440px}}
 @media (max-width:640px){.doc-arch{height:380px}.doc-card{padding:24px}}
 
-/* ================= Home page photography (public/images/home) ================= */
-/* Keep each 16:9 consultation fully visible above the copy. */
-.cv-gal.photo { grid-auto-rows: auto; }
-.cv-gal.photo .cv-tile { grid-column: span 4; }
-.cv-gal.photo .cv-tile:nth-child(n+4) { grid-column: span 6; }
-.cv-gal.photo .cv-tile .media { height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
-.cv-gal.photo .cv-tile:hover .media img { transform: none; }
-.cv-gal.photo .cv-tile .tin { display: flex; padding: clamp(20px, 6cqi, 30px); }
-.cv-gal.photo .cv-tile .tt { align-self: start; }
-.cv-gal.photo .cv-tile .tx { color: #fff; }
 
 .jn-side{display:flex;flex-direction:column;gap:22px}
 

@@ -1,6 +1,7 @@
 import { pillars } from "@/data/home";
 import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
+import { cx, how } from "@/components/ui/canvas";
 
 export default function Pillars() {
   return (
@@ -21,17 +22,17 @@ export default function Pillars() {
             on understanding your concerns, discussing suitable options and helping you make informed decisions about your care.
           </p>
         </div>
-        <div className="cv-how">
-          <div className="cv-hline" aria-hidden="true">
-            <i className="cv-grow" />
+        <div className={how.grid}>
+          <div className={how.line} aria-hidden="true">
+            <i className={how.lineFill} />
           </div>
           {pillars.map((p) => (
-            <div key={p.n} className="cv-hcard rv">
+            <div key={p.n} className={cx("rv", how.card)}>
               <div className="img still hc-pic">
                 <Photo src={p.image.src} alt={p.image.alt} sizes="(max-width: 960px) 100vw, 260px" />
               </div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
+              <h3 className={how.title}>{p.title}</h3>
+              <p className={how.text}>{p.text}</p>
             </div>
           ))}
         </div>

@@ -16,6 +16,7 @@ import HubCta from "@/components/hub/HubCta";
 import TreatmentCategories from "@/components/treatments/TreatmentCategories";
 import BrowseByConcern from "@/components/treatments/BrowseByConcern";
 import TreatmentsBento from "@/components/treatments/TreatmentsBento";
+import { quickLink, quickRow } from "@/components/ui/canvas";
 
 const title = "Skin, Hair & Aesthetic Treatments in Ambattur";
 const description =
@@ -89,10 +90,10 @@ export default function TreatmentsPage() {
         variant="center"
         below={<TreatmentsBento image={treatmentsOverviewImage} />}
       >
-        <div className="cv-qrow" style={{ justifyContent: "center" }}>
+        <div className={quickRow} style={{ justifyContent: "center" }}>
           <span style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase", color: "#5F7471" }}>Popular concerns</span>
           {popularConcerns.map((c) => (
-            <a key={c} className="cv-qc" href="#browse-by-concern">
+            <a key={c} className={quickLink} href="#browse-by-concern">
               {c}
             </a>
           ))}

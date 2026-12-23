@@ -37,4 +37,58 @@ a.tc-svc:hover{transform:translateY(-5px)}
   .hb-cta-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
   .hb-cta:hover .hb-cta-card{transform:translateY(-5px)}
 }
+
+/* canvas kit (home page, hub heroes, FAQ blocks) */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spinp { to { --spin: 360deg; } }
+@keyframes cvRise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cvGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes wBar { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* slow rotating conic glow (decorative; each use sets its size and place inline) */
+.cv-glow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;background:conic-gradient(from var(--spin),color-mix(in oklab,var(--teal) 62%,transparent),color-mix(in oklab,var(--gold) 58%,transparent),color-mix(in oklab,#b9d3cd 55%,transparent),color-mix(in oklab,var(--teal) 62%,transparent));filter:blur(72px);opacity:.45;animation:spinp 22s linear infinite}
+
+.cv-badge{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cv-badge:hover{transform:scale(1.06)}
+.cv-badge .ba{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cv-badge:hover .ba{transform:rotate(45deg)}
+
+.cv-tile{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.cv-tile:hover{transform:translateY(-6px)}
+.cv-tile::before{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cv-tile:hover::before{transform:scale(1.5)}
+.cv-tile .ta{transition:transform .55s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.cv-tile:hover .ta{transform:rotate(-45deg)}
+
+.cv-hcard{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cv-hcard:hover{transform:translateY(-6px)}
+
+.cv-wcard{transition:transform .55s cubic-bezier(.2,.8,.2,1),background-color .4s,box-shadow .4s}
+.cv-wcard:hover{transform:translateY(-6px)}
+.cv-wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);translate:-110% 0;transition:translate .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.cv-wcard:hover::after{translate:110% 0}
+
+.cv-fcard{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cv-fcard:hover{transform:translateY(-6px)}
+.cv-fcard .fi img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cv-fcard:hover .fi img{transform:scale(1.08)}
+.cv-fcard .fa span{transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .35s}
+.cv-fcard:hover .fa span{transform:rotate(-45deg)}
+
+.cv-bfc .bfc-arrow{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cv-bfc:hover .bfc-arrow{transform:rotate(45deg)}
+
+/* FAQ accordion: the plus turns into a cross, the answer rises, the panel height animates where supported */
+.cv-qa .pm{transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
+.cv-qa[open] .pm{transform:rotate(45deg)}
+.cv-qa[open] .ans{animation:cvRise .5s cubic-bezier(.2,.8,.2,1) both}
+@supports selector(::details-content){
+  .cv-qa::details-content{block-size:0;overflow:clip;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
+  .cv-qa[open]::details-content{block-size:auto}
+}
+
+@supports (animation-timeline: view()){
+  .cv-grow{animation:cvGrow linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+  .cv-wcard .wbar{animation:wBar linear both;animation-timeline:view();animation-range:entry 40% cover 55%}
+}
 }

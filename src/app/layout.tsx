@@ -6,7 +6,6 @@ import { siteConfig } from "@/lib/seo";
 import "./globals.css";
 import "@/styles/home-motion.css";
 import "@/styles/admin.css";
-import "@/styles/canvas.css";
 import "@/styles/editorial.css";
 import "@/styles/motion.css";
 

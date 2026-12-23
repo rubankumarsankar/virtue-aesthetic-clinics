@@ -2,6 +2,7 @@ import { homeImages, whys } from "@/data/home";
 import Photo from "@/components/ui/Photo";
 import BookButton from "@/components/booking/BookButton";
 import Words from "@/components/ui/Words";
+import { cx, why } from "@/components/ui/canvas";
 
 const bodyText = { fontSize: 16, lineHeight: 1.7, color: "#C9DBD7" } as const;
 
@@ -36,29 +37,29 @@ export default function WhyChoose() {
           </div>
         </div>
 
-        <div className="cv-whyg">
-          <article className="cv-wcard wlead wphoto-card rv">
+        <div className={why.grid}>
+          <article className={cx("wphoto-card rv", why.card(true))}>
             <div className="img still wlead-media">
               <Photo src={homeImages.why.src} alt={homeImages.why.alt} sizes="(max-width: 960px) 100vw, 600px" objectPosition="center 25%" />
             </div>
-            <div className="wbody">
-              <h3>{lead.title}</h3>
-              <p>{lead.text}</p>
+            <div className={why.body}>
+              <h3 className={why.title}>{lead.title}</h3>
+              <p className={why.text}>{lead.text}</p>
             </div>
           </article>
-          <div className="wlist">
+          <div className={why.list}>
             {rest.map((w) => (
-              <article key={w.n} className="cv-wcard rv">
+              <article key={w.n} className={cx("rv", why.card(false))}>
                 {w.image && (
                   <span className="img still wside" aria-hidden="true">
                     <Photo src={w.image.src} alt="" sizes="200px" />
                   </span>
                 )}
-                <div className="wbody">
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
+                <div className={why.body}>
+                  <h3 className={why.title}>{w.title}</h3>
+                  <p className={why.text}>{w.text}</p>
                 </div>
-                <span className="wbar" aria-hidden="true" />
+                <span className={why.bar} aria-hidden="true" />
               </article>
             ))}
           </div>

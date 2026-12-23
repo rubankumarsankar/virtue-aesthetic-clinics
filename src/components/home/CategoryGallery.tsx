@@ -3,6 +3,7 @@ import { bodyFaceContouring, categories } from "@/data/home";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
+import { cx, tile } from "@/components/ui/canvas";
 
 /** Category bento: one linked tile per category, with Body & Face Contouring's other pages listed underneath. */
 export default function CategoryGallery() {
@@ -26,20 +27,20 @@ export default function CategoryGallery() {
           </p> */}
         </div>
 
-        <div className="cv-gal photo">
+        <div className="cv-gal photo grid grid-cols-12 gap-4 max-[960px]:grid-cols-[minmax(0,1fr)] max-[960px]:[&>*]:col-span-full! max-[960px]:[&>*]:row-auto!">
           {categories.map((c, i) => (
-            <Link key={c.title} href={c.link} className="cv-tile t-dark rv" style={{ background: c.bg }}>
-              <div className="media img still">
+            <Link key={c.title} href={c.link} className={cx("rv", tile.root("dark"), i < 3 ? "col-span-4" : "col-span-6")} style={{ background: c.bg }}>
+              <div className={tile.media}>
                 <Photo src={c.image.src} alt={c.image.alt} sizes={i < 3 ? "(max-width: 960px) 100vw, 410px" : "(max-width: 960px) 100vw, 610px"} />
               </div>
-              <div className="tin">
-                <h3 className="tt">{c.title}</h3>
-                <div className="tb">
-                  <p className="tx">{c.text}</p>
+              <div className={tile.body(true)}>
+                <h3 className={tile.title}>{c.title}</h3>
+                <div className={tile.textBlock}>
+                  <p className={tile.text}>{c.text}</p>
                 </div>
-                <span className="tf">
+                <span className={tile.foot}>
                   {c.cta}{" "}
-                  <span className="ta">
+                  <span className={tile.arrow("dark")}>
                     <ArrowUpRight size={18} />
                   </span>
                 </span>

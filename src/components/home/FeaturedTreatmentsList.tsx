@@ -8,6 +8,7 @@ import Photo from "@/components/ui/Photo";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { ArrowRight } from "@/components/ui/Icons";
 import type { ImageRef } from "@/data/home";
+import { cx, featured } from "@/components/ui/canvas";
 
 type Option = { title: string; label: string; href: string; image: ImageRef };
 
@@ -42,7 +43,7 @@ export default function FeaturedTreatmentsList({ services, options }: { services
               <button
                 key={label}
                 type="button"
-                className={`pill ${label === filter ? "on" : ""}`}
+                className={cx("pill", label === filter && "on", featured.pill)}
                 aria-pressed={label === filter}
                 onClick={() => setFilter(label)}
               >
@@ -52,20 +53,20 @@ export default function FeaturedTreatmentsList({ services, options }: { services
           </div>
         </div>
 
-        <div className="cv-fgrid">
+        <div className={featured.grid}>
           {shown.map((t, i) => (
             // filter in the key remounts cards so the staggered pop-in replays on every filter change
-            <Link key={`${filter}-${t.slug}`} className="cv-fcard cv-pop" href={t.link || "/contact"} style={{ animationDelay: `${i * 0.07}s` }}>
-              <div className="fi img" style={{ background: tints[i % tints.length] }}>
+            <Link key={`${filter}-${t.slug}`} className={featured.card} href={t.link || "/contact"} style={{ animationDelay: `${i * 0.07}s` }}>
+              <div className={featured.media} style={{ background: tints[i % tints.length] }}>
                 {t.imageUrl && <Photo src={t.imageUrl} alt={t.imageAlt} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" />}
               </div>
-              <div className="fb">
-                <span className="fk">{t.category}</span>
-                <h3>{t.title}</h3>
-                <p>{t.summary}</p>
-                <span className="fa">
+              <div className={featured.body}>
+                <span className={featured.kicker}>{t.category}</span>
+                <h3 className={featured.title}>{t.title}</h3>
+                <p className={featured.text}>{t.summary}</p>
+                <span className={featured.more}>
                   Learn more{" "}
-                  <span aria-hidden="true">
+                  <span aria-hidden="true" className={featured.arrow}>
                     <ArrowRight size={16} />
                   </span>
                 </span>

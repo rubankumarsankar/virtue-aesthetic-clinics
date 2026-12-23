@@ -1,6 +1,7 @@
 import FaqList from "@/components/ui/FaqList";
 import { Tbc } from "./Tbc";
 import Words from "@/components/ui/Words";
+import { faq } from "@/components/ui/canvas";
 
 type Props = {
   title: string;
@@ -14,7 +15,7 @@ type Props = {
 export default function HubFaq({ title, faqs, kicker = "FAQs", note }: Props) {
   return (
     <section id="faqs" className="sec" style={{ paddingBlock: "90px 110px" }}>
-      <div className="wrap cv-faqg">
+      <div className={`wrap ${faq.grid}`}>
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <span className="kick">{kicker}</span>
           <h2 className="h2" style={{ fontSize: 54, lineHeight: 1.02 }}>

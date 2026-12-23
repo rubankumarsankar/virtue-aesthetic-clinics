@@ -4,8 +4,9 @@ import Photo from "@/components/ui/Photo";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { bodyContouringCard, hubCategories } from "@/data/treatments-hub";
 import { cx, hx } from "@/components/hub/hb";
+import { contouringArrow, contouringBar, tile, type TileTone } from "@/components/ui/canvas";
 
-const tones = ["t-teal", "t-sand", "t-ink", "t-mist"];
+const tones: TileTone[] = ["teal", "sand", "ink", "mist"];
 
 /** Hero bento: clinic photo, one tile per category, then the Body & Face Contouring bar. */
 export default function TreatmentsBento({ image }: { image: { src: string; alt: string } }) {
@@ -16,11 +17,11 @@ export default function TreatmentsBento({ image }: { image: { src: string; alt: 
       </div>
       <div className={hx.bentoTiles}>
         {hubCategories.map((c, i) => (
-          <Link key={c.hub.path} href={c.hub.path} className={`cv-tile ${tones[i % tones.length]}`} data-track="category_tile_click" data-track-label={c.hub.name}>
-            <div className="tin">
-              <span className="tf">
+          <Link key={c.hub.path} href={c.hub.path} className={tile.root(tones[i % tones.length])} data-track="category_tile_click" data-track-label={c.hub.name}>
+            <div className={tile.body(false)}>
+              <span className={tile.foot}>
                 {c.hub.name.replace(/ Treatments$/, "")}{" "}
-                <span className="ta" aria-hidden="true">
+                <span className={tile.arrow(tones[i % tones.length])} aria-hidden="true">
                   <ArrowUpRight size={18} />
                 </span>
               </span>
@@ -28,11 +29,11 @@ export default function TreatmentsBento({ image }: { image: { src: string; alt: 
           </Link>
         ))}
       </div>
-      <a className="cv-bfc" href="#cat-body">
+      <a className={contouringBar} href="#cat-body">
         <span>
           <b>{bodyContouringCard.title}</b> · {bodyContouringCard.includes.join(" · ")}
         </span>
-        <span className="ta" aria-hidden="true">
+        <span className={contouringArrow} aria-hidden="true">
           <ArrowUpRight size={18} />
         </span>
       </a>

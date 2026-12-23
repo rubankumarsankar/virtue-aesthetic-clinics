@@ -3,11 +3,12 @@ import FaqList from "@/components/ui/FaqList";
 import Photo from "@/components/ui/Photo";
 import Words from "@/components/ui/Words";
 import { homeImages } from "@/data/home";
+import { faq } from "@/components/ui/canvas";
 
 export default function Faq() {
   return (
     <section id="faqs" className="sec cv-mist" style={{ paddingBlock: 120, background: "#EEF4F2" }}>
-      <div className="wrap cv-faqg">
+      <div className={`wrap ${faq.grid}`}>
         <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <span className="kick">FAQs</span>
           <h2 className="h2" style={{ fontSize: 60, lineHeight: 1 }}>
