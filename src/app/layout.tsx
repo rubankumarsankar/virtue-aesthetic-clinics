@@ -4,7 +4,6 @@ import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { clinic } from "@/data/site";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
-import "@/styles/booking.css";
 import "@/styles/header.css";
 import "@/styles/treatments.css";
 import "@/styles/hub.css";

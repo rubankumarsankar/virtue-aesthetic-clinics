@@ -6,7 +6,7 @@ import { useActionState, useEffect, useRef, useState, type ComponentType } from 
 import { submitEnquirySafely } from "@/lib/submit-enquiry";
 import { bookingConcerns, initialEnquiryState, preferredTimes, type PreferredTime } from "@/lib/enquiry";
 import { clinic } from "@/data/site";
-import { Consent, Field, FieldError, FormAlert, PhoneInput, TextArea, TextInput, formGrid } from "@/components/ui/form";
+import { Consent, Field, FieldError, FormAlert, PhoneInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
 import {
   ArrowLeft,
   ArrowRight,
@@ -47,6 +47,38 @@ const timeOptions: Record<PreferredTime, { icon: IconComponent; hint: string }> 
 
 const stepLabels = ["Your concern", "Preferred time", "Your details"] as const;
 
+/* ---- Tailwind class sets ---- */
+const dialogClass = cx(
+  "m-auto h-[min(720px,calc(100dvh-32px))] max-h-none w-[min(1080px,calc(100%-32px))] max-w-none overflow-hidden rounded-[32px] border-0 bg-white p-0 text-ink shadow-[0_40px_100px_-30px_rgba(10,30,28,.55)]",
+  "max-[900px]:h-[calc(100dvh-16px)] max-[900px]:w-[calc(100%-16px)] max-[900px]:rounded-3xl",
+  // enter/exit: fade + rise, with @starting-style for the opening frame
+  "translate-y-6 scale-[.97] opacity-0 open:translate-y-0 open:scale-100 open:opacity-100 starting:open:translate-y-6 starting:open:scale-[.97] starting:open:opacity-0",
+  "[transition:opacity_.35s_cubic-bezier(.2,.8,.2,1),translate_.5s_cubic-bezier(.2,.8,.2,1),scale_.5s_cubic-bezier(.2,.8,.2,1),overlay_.35s_allow-discrete,display_.35s_allow-discrete]",
+  "backdrop:bg-[rgba(23,53,50,0)] backdrop:[backdrop-filter:blur(0)] backdrop:[transition:all_.35s,overlay_.35s_allow-discrete,display_.35s_allow-discrete]",
+  "open:backdrop:bg-[rgba(23,53,50,.45)] open:backdrop:[backdrop-filter:blur(8px)] starting:open:backdrop:bg-[rgba(23,53,50,0)] starting:open:backdrop:[backdrop-filter:blur(0)]",
+);
+const pad40 = "px-10 max-[900px]:px-[22px]";
+const bodyClass = cx("panel flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pt-[30px] pb-6", pad40);
+const titleClass = "text-[30px] leading-[1.1] font-semibold max-[560px]:text-[26px]";
+const subClass = "mb-2 text-[15px] leading-[1.6] text-muted";
+const labelClass = "mt-1 text-[13px] font-semibold";
+const optGrid = "grid grid-cols-2 gap-3 max-[560px]:grid-cols-1";
+const optClass = cx(
+  "group/opt relative flex min-h-[66px] cursor-pointer items-center gap-3.5 rounded-[18px] border border-line px-[18px] py-3 text-[15px] font-medium select-none transition-all duration-300 ease-out-soft",
+  "hover:-translate-y-0.5 hover:border-[#B9D3CD] hover:shadow-[0_12px_24px_-18px_rgba(23,53,50,.5)]",
+  "has-[:checked]:border-ink has-[:checked]:bg-[#F6FAF9] has-[:checked]:shadow-[inset_0_0_0_1px_var(--ink)] has-[:checked]:hover:border-ink has-[:checked]:hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+  "has-[:focus-visible]:shadow-[0_0_0_4px_rgba(49,104,99,.2)]!",
+);
+const icoClass = "grid size-[38px] flex-none place-items-center rounded-xl bg-mint transition-all duration-300 group-has-[:checked]/opt:bg-ink group-has-[:checked]/opt:text-gold";
+const dayClass = (flexible = false) =>
+  cx(
+    "flex min-h-[82px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border border-line select-none transition-all duration-300 ease-out-soft",
+    "hover:-translate-y-0.5 hover:border-[#B9D3CD] has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:shadow-[0_0_0_4px_rgba(49,104,99,.2)]",
+    "[&_small]:text-[12px] [&_small]:tracking-[.06em] [&_small]:text-[#5F7471] [&_small]:uppercase has-[:checked]:[&_small]:text-gold",
+    "[&_b]:font-display [&_b]:font-semibold [&_b]:tracking-[-.02em]",
+    flexible ? "[&_b]:text-[14px]" : "[&_b]:text-[22px]",
+  );
+
 type Day = { value: string; weekday: string; day: string; month: string };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -83,7 +115,8 @@ export default function BookingModal({ open, session, onClose }: BookingModalPro
   return (
     <dialog
       ref={ref}
-      className="bk"
+      data-booking=""
+      className={dialogClass}
       aria-labelledby="bk-title"
       onClose={onClose}
       onClick={(e) => {
@@ -111,39 +144,39 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
   const progress = done ? 100 : ((step + 1) / stepLabels.length) * 100;
 
   return (
-    <div className="bk-shell">
+    <div className="grid h-full grid-cols-[360px_minmax(0,1fr)] max-[900px]:grid-cols-[minmax(0,1fr)]">
       <BookingSidebar step={done ? stepLabels.length : step} />
 
-      <form className="bk-main" action={formAction} noValidate>
+      <form className="flex min-h-0 min-w-0 flex-col" action={formAction} noValidate>
         <input type="hidden" name="source" value="booking-modal" />
         <Honeypot />
         <input type="hidden" name="concern" value={concern} />
         <input type="hidden" name="date" value={date === "flexible" ? "" : date} />
         <input type="hidden" name="time" value={time} />
 
-        <div className="bk-head">
-          <span className="bk-count">{done ? "All done" : `Step ${step + 1} of ${stepLabels.length}`}</span>
-          <button type="button" className="bk-x" aria-label="Close booking" onClick={onClose}>
+        <div className={cx("flex items-center justify-between pt-7", pad40)}>
+          <span className="text-[13px] font-semibold tracking-[.14em] text-teal uppercase">{done ? "All done" : `Step ${step + 1} of ${stepLabels.length}`}</span>
+          <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-mint text-ink transition-all duration-[350ms] ease-out-soft hover:rotate-90 hover:bg-line" aria-label="Close booking" onClick={onClose}>
             <CloseIcon size={18} />
           </button>
         </div>
-        <div className="bk-progress" aria-hidden="true">
-          <i style={{ width: `${progress}%` }} />
+        <div className="mx-10 mt-[18px] h-[3px] overflow-hidden rounded-[3px] bg-mint max-[900px]:mx-[22px]" aria-hidden="true">
+          <i className="block h-full rounded-[3px] bg-[linear-gradient(90deg,var(--teal),var(--gold))] transition-[width] duration-700 ease-out-soft" style={{ width: `${progress}%` }} />
         </div>
 
         {done ? (
-          <div className="bk-body bk-done panel">
-            <span className="bk-tick">
+          <div className={cx(bodyClass, "items-start justify-center")}>
+            <span className={successTick}>
               <CheckIcon size={34} />
             </span>
-            <h2 id="bk-title" className="bk-title">
+            <h2 id="bk-title" className={titleClass}>
               Request received
             </h2>
-            <p className="bk-sub" style={{ maxWidth: 440 }}>
+            <p className={cx(subClass, "max-w-[440px]")}>
               Thank you, {state.name}. The clinic team will call you on <strong>+91 {state.mobile}</strong> to confirm a consultation
               time that suits you.
             </p>
-            <button type="button" className="btn b1" onClick={onClose} style={{ marginTop: 8 }}>
+            <button type="button" className="btn b1 mt-2" onClick={onClose}>
               Done{" "}
               <span className="bi">
                 <ArrowRight />
@@ -153,18 +186,18 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
         ) : (
           <>
             {/* key replays the slide-in animation between steps */}
-            <div className="bk-body panel" key={step}>
+            <div className={bodyClass} key={step}>
               {step === 0 && (
                 <>
-                  <h2 id="bk-title" className="bk-title">
+                  <h2 id="bk-title" className={titleClass}>
                     What would you like help with?
                   </h2>
-                  <p className="bk-sub">Choose the area closest to your concern. Not sure? That is fine — pick “Not sure yet”.</p>
-                  <div className="bk-grid" role="radiogroup" aria-label="Concern">
+                  <p className={subClass}>Choose the area closest to your concern. Not sure? That is fine — pick “Not sure yet”.</p>
+                  <div className={optGrid} role="radiogroup" aria-label="Concern">
                     {bookingConcerns.map((label) => {
                       const Icon = concernIcons[label];
                       return (
-                        <label key={label} className="bk-opt">
+                        <label key={label} className={optClass}>
                           <input
                             className="sr-only"
                             type="radio"
@@ -173,7 +206,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                             checked={concern === label}
                             onChange={() => setConcern(label)}
                           />
-                          <span className="bk-ico">
+                          <span className={icoClass}>
                             <Icon size={16} />
                           </span>
                           {label}
@@ -186,37 +219,37 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 
               {step === 1 && (
                 <>
-                  <h2 id="bk-title" className="bk-title">
+                  <h2 id="bk-title" className={titleClass}>
                     When suits you?
                   </h2>
-                  <p className="bk-sub">Pick a preferred day and time. The clinic will call to confirm the exact slot.</p>
-                  <span className="bk-label">Preferred day</span>
-                  <div className="bk-days" role="radiogroup" aria-label="Preferred day">
+                  <p className={subClass}>Pick a preferred day and time. The clinic will call to confirm the exact slot.</p>
+                  <span className={labelClass}>Preferred day</span>
+                  <div className="mb-1.5 grid grid-cols-7 gap-2 max-[900px]:grid-cols-4" role="radiogroup" aria-label="Preferred day">
                     {days.map((d) => (
-                      <label key={d.value} className="bk-day">
+                      <label key={d.value} className={dayClass()}>
                         <input className="sr-only" type="radio" name="ui-date" checked={date === d.value} onChange={() => setDate(d.value)} />
                         <small>{d.weekday}</small>
                         <b>{d.day}</b>
                         <small>{d.month}</small>
                       </label>
                     ))}
-                    <label className="bk-day bk-flex">
+                    <label className={dayClass(true)}>
                       <input className="sr-only" type="radio" name="ui-date" checked={date === "flexible"} onChange={() => setDate("flexible")} />
                       <b>Flexible</b>
                       <small>Any day</small>
                     </label>
                   </div>
-                  <span className="bk-label">Preferred time</span>
-                  <div className="bk-grid" role="radiogroup" aria-label="Preferred time">
+                  <span className={labelClass}>Preferred time</span>
+                  <div className={optGrid} role="radiogroup" aria-label="Preferred time">
                     {preferredTimes.map((t) => {
                       const { icon: Icon, hint } = timeOptions[t];
                       return (
-                        <label key={t} className="bk-opt">
+                        <label key={t} className={optClass}>
                           <input className="sr-only" type="radio" name="ui-time" checked={time === t} onChange={() => setTime(t)} />
-                          <span className="bk-ico">
+                          <span className={icoClass}>
                             <Icon size={16} />
                           </span>
-                          <span className="bk-opt-text">
+                          <span className="flex flex-col gap-0.5 [&_small]:text-[12.5px] [&_small]:font-normal [&_small]:text-[#5F7471]">
                             {t}
                             <small>{hint}</small>
                           </span>
@@ -229,10 +262,10 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 
               {step === 2 && (
                 <>
-                  <h2 id="bk-title" className="bk-title">
+                  <h2 id="bk-title" className={titleClass}>
                     Your details
                   </h2>
-                  <p className="bk-sub">So the clinic team can call you back to confirm your consultation.</p>
+                  <p className={subClass}>So the clinic team can call you back to confirm your consultation.</p>
                   {state.status === "error" && (
                     <FormAlert role="alert">{state.message}</FormAlert>
                   )}
@@ -268,13 +301,13 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
               )}
             </div>
 
-            <div className="bk-foot">
+            <div className={cx("flex items-center justify-between gap-4 border-t border-mint py-5", pad40)}>
               {step > 0 ? (
-                <button type="button" className="bk-back" onClick={() => setStep((s) => s - 1)}>
+                <button type="button" className="inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent px-1 py-2.5 font-body text-[14px] font-semibold text-ink transition-[gap] duration-300 hover:gap-3" onClick={() => setStep((s) => s - 1)}>
                   <ArrowLeft size={16} /> Back
                 </button>
               ) : (
-                <span className="bk-note">Takes under a minute</span>
+                <span className="text-[13px] text-[#5F7471]">Takes under a minute</span>
               )}
               {step < stepLabels.length - 1 ? (
                 <button type="button" className="btn b1 bk-next" disabled={!canContinue} onClick={() => setStep((s) => s + 1)}>
@@ -301,22 +334,30 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 
 function BookingSidebar({ step }: { step: number }) {
   return (
-    <aside className="bk-side">
-      <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={120} height={69} style={{ height: 60, width: "auto" }} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-        <p className="bk-side-title">Book a Consultation</p>
-        <p className="bk-side-text">Tell us a little about your concern and when suits you. The clinic team will call to confirm.</p>
+    <aside className="relative flex flex-col gap-8 overflow-hidden bg-ink px-9 py-10 text-white max-[900px]:hidden [&>:not([data-deco])]:relative [&>:not([data-deco])]:z-1">
+      <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={120} height={69} className="h-[60px] w-auto" />
+      <div className="flex flex-col gap-3.5">
+        <p className="font-display text-[34px] leading-[1.05] font-semibold tracking-[-.035em]">Book a Consultation</p>
+        <p className="text-[15px] leading-[1.65] text-mist">Tell us a little about your concern and when suits you. The clinic team will call to confirm.</p>
       </div>
-      <ol className="bk-steps">
+      <ol className="m-0 flex list-none flex-col gap-[18px] p-0">
         {stepLabels.map((label, i) => (
-          <li key={label} className={i === step ? "on" : i < step ? "done" : undefined}>
-            <span>{i < step ? <CheckIcon size={14} /> : i + 1}</span>
+          <li
+            key={label}
+            className={cx("flex items-center gap-3.5 text-[15px] transition-colors duration-300", i === step ? "font-medium text-white" : i < step ? "text-line" : "text-[#A9C2BD]")}
+          >
+            <span
+              className={cx(
+                "grid size-[34px] place-items-center rounded-full border text-[13px] font-semibold transition-all duration-[400ms] ease-out-soft",
+                i === step ? "border-gold bg-gold text-ink shadow-[0_0_0_6px_rgba(217,185,138,.16)]" : i < step ? "border-teal bg-teal text-white" : "border-white/28",
+              )}
+            >{i < step ? <CheckIcon size={14} /> : i + 1}</span>
             {label}
           </li>
         ))}
       </ol>
-      <div className="bk-talk">
-        <span className="kick" style={{ color: "#D9B98A", fontSize: 12 }}>
+      <div className="mt-auto flex flex-col gap-2 text-[14px] text-line [&_a]:inline-flex [&_a]:min-h-7 [&_a]:items-center [&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-[250ms] [&_a:hover]:text-white [&_a:hover]:underline [&_a:hover]:underline-offset-[3px]">
+        <span className="kick text-[12px] text-gold">
           Prefer to talk?
         </span>
         <a href={clinic.phone.href}>Call {clinic.phone.display}</a>
@@ -324,8 +365,8 @@ function BookingSidebar({ step }: { step: number }) {
           WhatsApp {clinic.whatsapp.display}
         </a>
       </div>
-      <span className="bk-orb" aria-hidden="true" />
-      <span className="bk-ring" aria-hidden="true" />
+      <span data-deco="" aria-hidden="true" className="absolute -right-[120px] -bottom-[110px] size-[340px] rounded-full bg-[#24504B]" />
+      <span data-deco="" aria-hidden="true" className="absolute right-[30px] bottom-[110px] size-40 rounded-full border border-dashed border-[rgba(217,185,138,.4)]" />
     </aside>
   );
 }

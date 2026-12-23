@@ -24,6 +24,7 @@
 
 /* Keyframes used by Tailwind classes (kept outside @theme so they are always emitted). */
 @keyframes ct-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ct-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @layer legacy {
@@ -222,6 +223,7 @@ html{scroll-padding-top:100px}
 .skip-link{position:fixed;top:8px;left:8px;z-index:10000;transform:translateY(-150%);padding:14px 20px;background:var(--ink);color:white;border-radius:10px}
 .skip-link:focus{transform:none;color:white}
 #main-content{scroll-margin-top:120px}
+html:has(dialog[data-booking][open]){overflow:hidden}
 .btn:disabled{cursor:not-allowed;background:#C9DDD8;color:var(--ink)}
 .btn:disabled .bi{background:#fff;color:var(--ink);transform:none}
 @media(max-width:960px){

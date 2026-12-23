@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import Honeypot from "@/components/ui/Honeypot";
 import { submitEnquirySafely } from "@/lib/submit-enquiry";
 import { type EnquiryField, contactConcerns, initialEnquiryState, preferredTimes } from "@/lib/enquiry";
-import { Chip, Consent, Field, FieldError, FormAlert, PhoneInput, SelectInput, TextArea, TextInput, cx, formGrid } from "@/components/ui/form";
+import { Chip, Consent, Field, FieldError, FormAlert, PhoneInput, SelectInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 
 const card = "flex min-w-0 flex-col gap-[22px] rounded-[32px] border border-line bg-[#f7faf9] p-10 max-[960px]:px-[22px] max-[960px]:py-7";
@@ -22,7 +22,7 @@ export default function EnquiryForm() {
   if (state.status === "success") {
     return (
       <div className={cx(card, "panel min-h-[360px] items-start justify-center")} role="status">
-        <span className="bk-tick">
+        <span className={successTick}>
           <CheckIcon size={34} />
         </span>
         <h3 className="text-[32px] font-semibold">Thank you, {state.name}</h3>

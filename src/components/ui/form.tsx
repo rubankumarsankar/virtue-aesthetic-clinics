@@ -136,3 +136,7 @@ export function Consent({ size = "md", children, ...input }: Omit<WithSize<"inpu
     </label>
   );
 }
+
+/** Round check mark shown after a successful submission (contact form + booking modal). */
+export const successTick =
+  "mb-3 grid size-[76px] place-items-center rounded-full bg-ink text-gold shadow-[0_0_0_10px_var(--mint)] animate-[pop_.6s_cubic-bezier(.2,.8,.2,1.4)_both]";
