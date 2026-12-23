@@ -28,8 +28,8 @@ export default function DoctorsPage() {
         )}
       />
 
-      <section className="ad-doctors-hero">
-        <div className="wrap ad-doctors-intro">
+      <section className="bg-[linear-gradient(180deg,#fff,var(--mint))] pt-11 pb-28 max-[640px]:pt-7 max-[640px]:pb-[72px]">
+        <div className="wrap flex flex-col items-start gap-[22px] [&_.h1]:text-[clamp(52px,7vw,96px)] [&_.h1]:leading-[.98] [&>.h1]:max-w-[960px] [&>p]:max-w-[700px] [&>p]:text-[19px] [&>p]:leading-[1.65] [&>p]:text-muted">
           <nav aria-label="Breadcrumb" className="hb-crumbs f1">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Our Doctors</span>
           </nav>
@@ -39,17 +39,17 @@ export default function DoctorsPage() {
             Learn who assesses your concern and how treatment decisions are made at Virtue Aesthetic Clinic, Ambattur.
           </p>
         </div>
-        <div className="wrap ad-doctor-feature">
+        <div className="wrap mt-16 max-[960px]:mt-6">
           {doctors.map((doctor) => (
-            <article key={doctor.name} className="ad-doctor-card">
-              <div className="ad-doctor-portrait" style={{ background: doctor.bg }} aria-hidden="true">
+            <article key={doctor.name} className="grid grid-cols-[minmax(360px,.82fr)_minmax(0,1.18fr)] overflow-hidden rounded-[34px] bg-white shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[960px]:grid-cols-[minmax(0,1fr)]">
+              <div className="flex min-h-[260px] flex-col items-center justify-center gap-[18px] max-[960px]:hidden [&>span]:font-display [&>span]:text-[clamp(56px,7vw,104px)] [&>span]:font-normal [&>span]:text-[#24504B]" style={{ background: doctor.bg }} aria-hidden="true">
                 <span>{doctor.initials}</span>
               </div>
-              <div className="ad-doctor-copy">
+              <div className="flex flex-col items-start justify-center gap-5 p-16 max-[960px]:p-6 [&_.h2]:text-[clamp(44px,5vw,68px)] [&>p]:text-[18px] [&>p]:leading-[1.7] [&>p]:text-muted">
                 <span className="kick">{doctor.role}</span>
                 <h2 className="h2">{doctor.name}</h2>
                 <p>{doctor.text}</p>
-                <div className="ad-actions">
+                <div className="flex flex-wrap gap-3 pt-1.5 max-[640px]:w-full max-[640px]:[&_.btn]:w-full">
                   <BookButton trackLocation="doctors_page" />
                   <Link href={doctor.link} className="btn b2 plain">View Doctor Profile</Link>
                 </div>
@@ -59,16 +59,16 @@ export default function DoctorsPage() {
         </div>
       </section>
 
-      <section className="ad-team-process">
-        <div className="wrap ad-team-grid">
-          <div className="ad-team-media img rv">
+      <section className="py-28 max-[640px]:py-[76px]">
+        <div className="wrap grid grid-cols-2 items-center gap-[72px] max-[960px]:grid-cols-[minmax(0,1fr)] max-[640px]:gap-[42px]">
+          <div className="img rv h-[560px] rounded-[32px] max-[960px]:h-[500px] max-[640px]:h-[420px]">
             <Photo
               src="/images/home/editorial/clinical-assessment.webp"
               alt="Clinician carrying out a focused skin assessment"
               sizes="(max-width: 960px) 100vw, 560px"
             />
           </div>
-          <div className="ad-team-copy rv">
+          <div className="rv flex flex-col items-start gap-5 [&_.h2]:text-[clamp(42px,5vw,64px)] [&_p]:text-[18px] [&_p]:leading-[1.7] [&_p]:text-muted [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col [&_ul]:gap-3 [&_ul]:p-0 [&_li]:relative [&_li]:pl-6 [&_li]:leading-[1.55] [&_li]:before:absolute [&_li]:before:top-[.55em] [&_li]:before:left-0 [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-gold [&_li]:before:content-['']">
             <span className="kick">At your consultation</span>
             <h2 className="h2">The right professional for the concern</h2>
             <p>
