@@ -1,10 +1,9 @@
 "use client";
 
-import { use, useActionState } from "react";
+import { useActionState } from "react";
 import { loginAction, type LoginState } from "@/app/admin/actions";
 
-export default function LoginForm({ nextPromise }: { nextPromise: Promise<string> }) {
-  const next = use(nextPromise);
+export default function LoginForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(loginAction, {});
 
   return (

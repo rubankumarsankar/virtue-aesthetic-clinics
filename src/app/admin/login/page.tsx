@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { redirect } from "next/navigation";
+import { getAdminSession } from "@/lib/auth";
 import { Suspense } from "react";
 import LoginForm from "@/components/admin/LoginForm";
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+type LoginProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+async function SignIn({ searchParams }: LoginProps) {
+  if (await getAdminSession()) redirect("/admin");
+  const { next } = await searchParams;
+  return <LoginForm next={typeof next === "string" ? next : ""} />;
+}
+
+export default function LoginPage({ searchParams }: LoginProps) {
   return (
     <main className="adm-login">
       <div className="adm-login-card">
@@ -15,7 +25,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<Reco
           <p>Manage bookings, contact enquiries and services.</p>
         </div>
         <Suspense fallback={<div className="adm-skel" style={{ height: 220 }} />}>
-          <LoginForm nextPromise={searchParams.then((sp) => (typeof sp.next === "string" ? sp.next : ""))} />
+          <SignIn searchParams={searchParams} />
         </Suspense>
       </div>
     </main>
