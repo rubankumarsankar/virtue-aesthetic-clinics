@@ -5,6 +5,7 @@ import { catchError, type ErrorInfo } from "next/error";
 import Honeypot from "@/components/ui/Honeypot";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { unreachableState } from "@/lib/submit-enquiry";
+import { track } from "@/lib/track";
 import {
   type EnquiryField,
   type EnquiryState,
@@ -62,6 +63,9 @@ function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState;
 
   // A send that came back, with any result, is no longer in flight.
   useEffect(() => onSend(null), [state, onSend]);
+  useEffect(() => {
+    if (state.status === "success") track("generate_lead", { source: "contact-page" });
+  }, [state.status]);
 
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {

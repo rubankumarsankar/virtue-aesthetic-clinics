@@ -4,6 +4,7 @@ import Honeypot from "@/components/ui/Honeypot";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState, type ComponentType } from "react";
 import { submitEnquirySafely } from "@/lib/submit-enquiry";
+import { track } from "@/lib/track";
 import { bookingConcerns, initialEnquiryState, preferredTimes, type PreferredTime } from "@/lib/enquiry";
 import { clinic } from "@/data/site";
 import { Consent, Field, FieldError, FormAlert, PhoneInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
@@ -141,13 +142,25 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
   const errors = state.status === "error" ? state.errors : {};
   const values = state.status === "error" ? state.values : {};
   const canContinue = step === 0 ? concern !== "" : step === 1 ? date !== "" && time !== "" : true;
+  const isDetailsStep = step === stepLabels.length - 1;
   const progress = done ? 100 : ((step + 1) / stepLabels.length) * 100;
+
+  useEffect(() => {
+    if (done) track("generate_lead", { source: "booking-modal" });
+  }, [done]);
 
   return (
     <div className="grid h-full grid-cols-[360px_minmax(0,1fr)] max-[900px]:grid-cols-[minmax(0,1fr)]">
       <BookingSidebar step={done ? stepLabels.length : step} />
 
-      <form className="flex min-h-0 min-w-0 flex-col" action={formAction} noValidate>
+      <form
+        className="flex min-h-0 min-w-0 flex-col"
+        action={formAction}
+        noValidate
+        onSubmit={(event) => {
+          if (!isDetailsStep || done || isPending) event.preventDefault();
+        }}
+      >
         <input type="hidden" name="source" value="booking-modal" />
         <Honeypot />
         <input type="hidden" name="concern" value={concern} />
@@ -186,120 +199,121 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
         ) : (
           <>
             {/* key replays the slide-in animation between steps */}
-            <div className={bodyClass} key={step}>
-              {step === 0 && (
-                <>
-                  <h2 id="bk-title" className={titleClass}>
-                    What would you like help with?
-                  </h2>
-                  <p className={subClass}>Choose the area closest to your concern. Not sure? That is fine — pick “Not sure yet”.</p>
-                  <div className={optGrid} role="radiogroup" aria-label="Concern">
-                    {bookingConcerns.map((label) => {
-                      const Icon = concernIcons[label];
-                      return (
-                        <label key={label} className={optClass}>
-                          <input
-                            className="sr-only"
-                            type="radio"
-                            name="ui-concern"
-                            value={label}
-                            checked={concern === label}
-                            onChange={() => setConcern(label)}
-                          />
-                          <span className={icoClass}>
-                            <Icon size={16} />
-                          </span>
-                          {label}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
+            {!isDetailsStep && (
+              <div className={bodyClass} key={step}>
+                {step === 0 && (
+                  <>
+                    <h2 id="bk-title" className={titleClass}>
+                      What would you like help with?
+                    </h2>
+                    <p className={subClass}>Choose the area closest to your concern. Not sure? That is fine — pick “Not sure yet”.</p>
+                    <div className={optGrid} role="radiogroup" aria-label="Concern">
+                      {bookingConcerns.map((label) => {
+                        const Icon = concernIcons[label];
+                        return (
+                          <label key={label} className={optClass}>
+                            <input
+                              className="sr-only"
+                              type="radio"
+                              name="ui-concern"
+                              value={label}
+                              checked={concern === label}
+                              onChange={() => setConcern(label)}
+                            />
+                            <span className={icoClass}>
+                              <Icon size={16} />
+                            </span>
+                            {label}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
 
-              {step === 1 && (
-                <>
-                  <h2 id="bk-title" className={titleClass}>
-                    When suits you?
-                  </h2>
-                  <p className={subClass}>Pick a preferred day and time. The clinic will call to confirm the exact slot.</p>
-                  <span className={labelClass}>Preferred day</span>
-                  <div className="mb-1.5 grid grid-cols-7 gap-2 max-[900px]:grid-cols-4" role="radiogroup" aria-label="Preferred day">
-                    {days.map((d) => (
-                      <label key={d.value} className={dayClass()}>
-                        <input className="sr-only" type="radio" name="ui-date" checked={date === d.value} onChange={() => setDate(d.value)} />
-                        <small>{d.weekday}</small>
-                        <b>{d.day}</b>
-                        <small>{d.month}</small>
+                {step === 1 && (
+                  <>
+                    <h2 id="bk-title" className={titleClass}>
+                      When suits you?
+                    </h2>
+                    <p className={subClass}>Pick a preferred day and time. The clinic will call to confirm the exact slot.</p>
+                    <span className={labelClass}>Preferred day</span>
+                    <div className="mb-1.5 grid grid-cols-7 gap-2 max-[900px]:grid-cols-4" role="radiogroup" aria-label="Preferred day">
+                      {days.map((d) => (
+                        <label key={d.value} className={dayClass()}>
+                          <input className="sr-only" type="radio" name="ui-date" checked={date === d.value} onChange={() => setDate(d.value)} />
+                          <small>{d.weekday}</small>
+                          <b>{d.day}</b>
+                          <small>{d.month}</small>
+                        </label>
+                      ))}
+                      <label className={dayClass(true)}>
+                        <input className="sr-only" type="radio" name="ui-date" checked={date === "flexible"} onChange={() => setDate("flexible")} />
+                        <b>Flexible</b>
+                        <small>Any day</small>
                       </label>
-                    ))}
-                    <label className={dayClass(true)}>
-                      <input className="sr-only" type="radio" name="ui-date" checked={date === "flexible"} onChange={() => setDate("flexible")} />
-                      <b>Flexible</b>
-                      <small>Any day</small>
-                    </label>
-                  </div>
-                  <span className={labelClass}>Preferred time</span>
-                  <div className={optGrid} role="radiogroup" aria-label="Preferred time">
-                    {preferredTimes.map((t) => {
-                      const { icon: Icon, hint } = timeOptions[t];
-                      return (
-                        <label key={t} className={optClass}>
-                          <input className="sr-only" type="radio" name="ui-time" checked={time === t} onChange={() => setTime(t)} />
-                          <span className={icoClass}>
-                            <Icon size={16} />
-                          </span>
-                          <span className="flex flex-col gap-0.5 [&_small]:text-[12.5px] [&_small]:font-normal [&_small]:text-[#5F7471]">
-                            {t}
-                            <small>{hint}</small>
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
+                    </div>
+                    <span className={labelClass}>Preferred time</span>
+                    <div className={optGrid} role="radiogroup" aria-label="Preferred time">
+                      {preferredTimes.map((t) => {
+                        const { icon: Icon, hint } = timeOptions[t];
+                        return (
+                          <label key={t} className={optClass}>
+                            <input className="sr-only" type="radio" name="ui-time" checked={time === t} onChange={() => setTime(t)} />
+                            <span className={icoClass}>
+                              <Icon size={16} />
+                            </span>
+                            <span className="flex flex-col gap-0.5 [&_small]:text-[12.5px] [&_small]:font-normal [&_small]:text-[#5F7471]">
+                              {t}
+                              <small>{hint}</small>
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
 
-              {step === 2 && (
-                <>
-                  <h2 id="bk-title" className={titleClass}>
-                    Your details
-                  </h2>
-                  <p className={subClass}>So the clinic team can call you back to confirm your consultation.</p>
-                  {state.status === "error" && (
-                    <FormAlert role="alert">{state.message}</FormAlert>
-                  )}
-                  <div className={formGrid()}>
-                    <Field label="Full name *" error={errors.name}>
-                      <TextInput name="name" autoComplete="name" required placeholder="Your name" defaultValue={values.name} />
-                    </Field>
-                    <Field label="Mobile number *" error={errors.mobile}>
-                      <PhoneInput
-                        name="mobile"
-                        type="tel"
-                        inputMode="numeric"
-                        autoComplete="tel-national"
-                        required
-                        placeholder="10-digit mobile"
-                        defaultValue={values.mobile}
-                      />
-                    </Field>
-                    <Field label="Email (optional)" error={errors.email} wide>
-                      <TextInput name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
-                    </Field>
-                    <Field label="Anything you'd like the clinic to know? (optional)" error={errors.message} wide>
-                      <TextArea name="message" rows={2} maxLength={1000} placeholder="Briefly describe your concern" defaultValue={values.message} />
-                    </Field>
-                  </div>
-                  <Consent name="consent" required defaultChecked={values.consent === "on"}>
-                    <span>
-                      I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.{" "}
-                      <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
-                      {errors.consent && <FieldError>{errors.consent}</FieldError>}
-                    </span>
-                  </Consent>
-                </>
+            {/* Keep drafts mounted when visitors go back to change their time. */}
+            <div className={isDetailsStep ? bodyClass : "hidden"}>
+              <h2 id={isDetailsStep ? "bk-title" : undefined} className={titleClass}>
+                Your details
+              </h2>
+              <p className={subClass}>So the clinic team can call you back to confirm your consultation.</p>
+              {state.status === "error" && (
+                <FormAlert role="alert">{state.message}</FormAlert>
               )}
+              <div className={formGrid()}>
+                <Field label="Full name *" error={errors.name}>
+                  <TextInput name="name" autoComplete="name" required placeholder="Your name" defaultValue={values.name} />
+                </Field>
+                <Field label="Mobile number *" error={errors.mobile}>
+                  <PhoneInput
+                    name="mobile"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    required
+                    placeholder="10-digit mobile"
+                    defaultValue={values.mobile}
+                  />
+                </Field>
+                <Field label="Email (optional)" error={errors.email} wide>
+                  <TextInput name="email" type="email" autoComplete="email" maxLength={160} placeholder="you@example.com" defaultValue={values.email} />
+                </Field>
+                <Field label="Anything you'd like the clinic to know? (optional)" error={errors.message} wide>
+                  <TextArea name="message" rows={2} maxLength={1000} placeholder="Briefly describe your concern" defaultValue={values.message} />
+                </Field>
+              </div>
+              <Consent name="consent" required defaultChecked={values.consent === "on"}>
+                <span>
+                  I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.{" "}
+                  <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+                  {errors.consent && <FieldError>{errors.consent}</FieldError>}
+                </span>
+              </Consent>
             </div>
 
             <div className={cx("flex items-center justify-between gap-4 border-t border-mint py-5", pad40)}>
@@ -310,15 +324,24 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
               ) : (
                 <span className="text-[13px] text-[#5F7471]">Takes under a minute</span>
               )}
-              {step < stepLabels.length - 1 ? (
-                <button type="button" className="btn b1 bk-next" disabled={!canContinue} onClick={() => setStep((s) => s + 1)}>
+              {!isDetailsStep ? (
+                <button
+                  key="continue"
+                  type="button"
+                  className="btn b1 bk-next"
+                  disabled={!canContinue}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setStep(step + 1);
+                  }}
+                >
                   Continue{" "}
                   <span className="bi">
                     <ArrowRight />
                   </span>
                 </button>
               ) : (
-                <button type="submit" className="btn b1 bk-next" disabled={isPending}>
+                <button key="request-consultation" type="submit" className="btn b1 bk-next" disabled={isPending}>
                   {isPending ? "Sending…" : "Request Consultation"}{" "}
                   <span className="bi">
                     <ArrowRight />
@@ -336,7 +359,7 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
 function BookingSidebar({ step }: { step: number }) {
   return (
     <aside className="relative flex flex-col gap-8 overflow-hidden bg-ink px-9 py-10 text-white max-[900px]:hidden [&>:not([data-deco])]:relative [&>:not([data-deco])]:z-1">
-      <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={120} height={69} className="h-[60px] w-auto" />
+      <Image src="/images/brand/logo-light.png" alt="Virtue Aesthetic Clinic" width={120} height={69} className="h-[60px] w-auto self-start object-contain" />
       <div className="flex flex-col gap-3.5">
         <p className="font-display text-[34px] leading-[1.05] font-semibold tracking-[-.035em]">Book a Consultation</p>
         <p className="text-[15px] leading-[1.65] text-mist">Tell us a little about your concern and when suits you. The clinic team will call to confirm.</p>
