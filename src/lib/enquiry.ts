@@ -39,6 +39,8 @@ export type Enquiry = {
   date?: string;
   time: PreferredTime;
   message?: string;
+  /** How the visitor would like to be contacted (contact page only). */
+  preference?: "Call" | "WhatsApp";
   source: "contact-page" | "booking-modal";
 };
 
@@ -135,7 +137,8 @@ export function parseEnquiry(
       concern: values.concern,
       date: values.date || undefined,
       time,
-      message: booking ? values.message || undefined : `Preferred contact: ${values.preference}\n${values.message}`.trim(),
+      message: values.message || undefined,
+      preference: booking ? undefined : values.preference === "WhatsApp" ? "WhatsApp" : "Call",
       source: booking ? "booking-modal" : "contact-page",
     },
   };

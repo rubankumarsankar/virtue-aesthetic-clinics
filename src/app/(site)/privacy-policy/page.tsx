@@ -62,15 +62,18 @@ export default async function PrivacyPolicyPage() {
 
           <h2>What we use it for</h2>
           <p>
-            Only to reply to your enquiry: to call or message you, arrange a consultation and answer your questions. We use your
-            details because you agree to it with the tick box on the form. We do not sell them, and we will not send you
-            marketing messages without asking you first.
+            Only to reply to your enquiry: to call or message you, arrange a consultation and answer your questions. If you give
+            your email address, we send you one email confirming what you asked for. We use your details because you agree to it
+            with the tick box on the form. We do not sell them, and we will not send you marketing messages without asking you
+            first.
           </p>
 
           <h2>Who can see it</h2>
           <p>
             Your enquiry is stored in the clinic’s database with our web hosting provider. Only authorised clinic staff can see it,
-            in a password-protected area of the website. We do not share it with anyone else unless the law requires us to.
+            in a password-protected area of the website, and a copy is emailed to the clinic team’s inbox so they can reply
+            quickly. Emails pass through our email provider. We do not share your details with anyone else unless the law
+            requires us to.
           </p>
 
           <h2>How long we keep it</h2>

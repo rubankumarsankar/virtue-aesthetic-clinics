@@ -17,6 +17,8 @@ import {
   type ServiceInput,
 } from "@/lib/services";
 import { clientIp, hit, isLimited, reset } from "@/lib/rate-limit";
+import { mailErrorReason, mailStatus } from "@/lib/mail";
+import { parseAddressList, saveNotificationSettings, sendTestNotification, type NotificationSettings } from "@/lib/notifications";
 
 const LOGIN_MAX_FAILURES = 8;
 /** Failures allowed per account from all IPs together, so rotating IPs cannot brute-force one password. */
@@ -229,4 +231,54 @@ export async function saveSettings(_prev: SettingsState, fd: FormData): Promise<
   }
   updateTag(settingsTag);
   return { values, saved: true };
+}
+
+/* ---------------- Email notifications ---------------- */
+
+export type EmailSettingsState = { values: NotificationSettings; error?: string; notice?: string };
+
+const TEST_EMAIL_LIMIT = 10;
+const TEST_EMAIL_WINDOW_MS = 15 * 60 * 1000;
+
+/** Saves who is emailed about enquiries. With intent=test it also sends a sample email to those addresses. */
+export async function saveEmailSettings(prev: EmailSettingsState, fd: FormData): Promise<EmailSettingsState> {
+  await requireAdmin();
+  const lists = { to: parseAddressList(text(fd, "to")), cc: parseAddressList(text(fd, "cc")), bcc: parseAddressList(text(fd, "bcc")) };
+  const flags = {
+    notifyContact: fd.get("notifyContact") === "on",
+    notifyBooking: fd.get("notifyBooking") === "on",
+    confirmCustomer: fd.get("confirmCustomer") === "on",
+  };
+  const draft = (key: "to" | "cc" | "bcc") => (lists[key].ok ? lists[key].list : prev.values[key]);
+  const values: NotificationSettings = { to: draft("to"), cc: draft("cc"), bcc: draft("bcc"), ...flags };
+
+  for (const [key, label] of [["to", "Send to"], ["cc", "CC"], ["bcc", "BCC"]] as const) {
+    const result = lists[key];
+    if (!result.ok) return { values, error: `${label}: ${result.error}` };
+  }
+  const test = fd.get("intent") === "test";
+  if ((flags.notifyContact || flags.notifyBooking || test) && values.to.length === 0) {
+    return { values, error: "Add at least one address under Send to, or untick both forms." };
+  }
+
+  try {
+    await saveNotificationSettings(values);
+  } catch {
+    return { values, error: "Email settings could not be saved. Check the database connection and try again." };
+  }
+  if (!test) return { values, notice: "Email settings saved." };
+
+  if (!mailStatus().configured) {
+    return { values, error: "Settings saved, but email sending is not set up yet: add the SMTP settings to the environment variables." };
+  }
+  if (!(await hit("mail-test", TEST_EMAIL_LIMIT, TEST_EMAIL_WINDOW_MS))) {
+    return { values, error: "Settings saved. Too many test emails: please wait a few minutes before sending another." };
+  }
+  try {
+    await sendTestNotification(values);
+  } catch (error) {
+    return { values, error: `Settings saved, but the test email failed. ${mailErrorReason(error)}` };
+  }
+  const all = [...values.to, ...values.cc, ...values.bcc].length;
+  return { values, notice: `Saved. Test email sent to ${all === 1 ? "1 address" : `${all} addresses`}; check the inbox and spam folder.` };
 }

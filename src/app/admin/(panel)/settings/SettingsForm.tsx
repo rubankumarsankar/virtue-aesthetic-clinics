@@ -12,7 +12,7 @@ export default function SettingsForm({ values }: { values: typeof defaults }) {
     <div className="adm-form-grid">
       <label className="adm-field wide">Public email
         <input name="email" type="email" required maxLength={254} defaultValue={current.email} />
-        <small>This address appears on the website. Enquiries still go to your dashboard.</small>
+        <small>This address appears on the website. Customers who reply to a confirmation email reach it here.</small>
       </label>
       <label className="adm-field">Opens daily (IST)
         <input name="opens" type="time" required defaultValue={current.opens} />

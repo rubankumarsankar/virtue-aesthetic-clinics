@@ -57,10 +57,12 @@ const toRecord = (r: EnquiryRow): EnquiryRecord => ({
 
 /** Public write path — called by the submitEnquiry server action after validation. */
 export async function insertEnquiry(e: Enquiry): Promise<number> {
+  // The preferred contact is kept as the message's first line, which is how the dashboard has always shown it.
+  const message = e.preference ? `Preferred contact: ${e.preference}\n${e.message ?? ""}`.trim() : (e.message ?? null);
   const r = await execute(
     `INSERT INTO enquiries (source, name, mobile, email, concern, preferred_date, preferred_time, message)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [e.source, e.name, e.mobile, e.email ?? null, e.concern, e.date ?? null, e.time, e.message ?? null],
+    [e.source, e.name, e.mobile, e.email ?? null, e.concern, e.date ?? null, e.time, message],
   );
   return r.insertId;
 }

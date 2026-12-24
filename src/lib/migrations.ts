@@ -111,6 +111,23 @@ const migrations: Migration[] = [
       }
     },
   },
+  {
+    id: 4,
+    name: "notification_settings (email recipients)",
+    async up(db) {
+      await db.query(
+        `CREATE TABLE IF NOT EXISTS notification_settings (
+          id TINYINT PRIMARY KEY,
+          to_addresses VARCHAR(1000) NOT NULL DEFAULT '',
+          cc_addresses VARCHAR(1000) NOT NULL DEFAULT '',
+          bcc_addresses VARCHAR(1000) NOT NULL DEFAULT '',
+          notify_contact TINYINT(1) NOT NULL DEFAULT 1,
+          notify_booking TINYINT(1) NOT NULL DEFAULT 1,
+          confirm_customer TINYINT(1) NOT NULL DEFAULT 1
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+      );
+    },
+  },
 ];
 
 /** Applies the migrations this database has not had yet. Call it while holding the setup lock. Returns their names. */

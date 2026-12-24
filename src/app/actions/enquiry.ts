@@ -1,7 +1,9 @@
 "use server";
 
+import { after } from "next/server";
 import { parseEnquiry, type Enquiry, type EnquiryState } from "@/lib/enquiry";
 import { insertEnquiry } from "@/lib/enquiries";
+import { notifyEnquiry } from "@/lib/notifications";
 import { clientIp, hit } from "@/lib/rate-limit";
 import { HONEYPOT_FIELD } from "@/components/ui/Honeypot";
 
@@ -12,11 +14,12 @@ const ENQUIRY_WINDOW_MS = 15 * 60 * 1000;
 const ENQUIRY_GLOBAL_LIMIT = 100;
 
 /**
- * Persists a validated enquiry to MySQL (visible in /admin/bookings and /admin/enquiries).
- * Add email / WhatsApp notifications here later if wanted.
+ * Saves a validated enquiry to MySQL (visible in /admin/bookings and /admin/enquiries), then, once the visitor
+ * has their reply, emails the clinic team and the visitor as set in admin Settings.
  */
 async function deliverEnquiry(enquiry: Enquiry): Promise<void> {
-  await insertEnquiry(enquiry);
+  const id = await insertEnquiry(enquiry);
+  after(() => notifyEnquiry({ ...enquiry, id }));
 }
 
 export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Promise<EnquiryState> {

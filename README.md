@@ -1,96 +1,101 @@
-# Virtue Aesthetic Clinic — website & admin panel
+# Virtue Aesthetic Clinic
 
-Use Node.js 22.18+ on the 22.x line or Node.js 24+ with native TypeScript enabled. The production host relies on Node to load `next.config.mts` without native SWC.
+The website and admin panel for Virtue Aesthetic Clinic in Ambattur, Chennai. Visitors can explore treatments and request appointments. Staff use [/admin](http://localhost:3000/admin) to manage enquiries, booking requests, notes, and featured services.
 
-Install dependencies with `npm ci`. Run `npm run typecheck` and `npm run lint` to check the app and scripts.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and MySQL 8.
 
-For a release, set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS origin and run `npm run build:release` in a separate checkout. Never rebuild a directory while a server uses it. Promote the tested build as a new release and verify the live sitemap and robots file.
+## Run locally
 
-The marketing site and enquiry/booking admin for Virtue Aesthetic Clinic, Ambattur (Chennai).
+Use **Node.js 24** or a compatible version (`22.18+` on the 22.x line or `24+`). Keep native TypeScript support enabled for `next.config.mts` and the maintenance scripts.
 
-- **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, MySQL (`mysql2`), CSS animations.
-- **Public site:** home, contact, treatments hub, four category hubs (skin, hair, laser, skin rejuvenation), one page per service, and body contouring.
-- **Admin (`/admin`):** bookings and enquiries (status and notes), and the services shown on the home page.
+1. Install dependencies with `npm ci`.
+2. If you already have a `.env` file, keep it. Otherwise, copy [.env.example](.env.example) to `.env` using `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` on macOS/Linux.
+3. For bookings, enquiries, and admin access, configure MySQL and the admin account below. For a public site preview, the home page can fall back to bundled services if MySQL is unavailable.
+4. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
-## Getting started
+## Configure the app
 
-Requires Node.js 20+ (24 recommended) and a MySQL 8 server.
+Keep `.env` private. Use a dedicated development database and synthetic enquiry data for local testing.
 
-```bash
-npm install
-cp .env.example .env      # then fill it in, see below
-npm run admin:hash -- "a-strong-password"   # prints ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET
-npm run dev                     # http://localhost:3000
-```
+| Variable | What to set |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Approved HTTPS origin for canonical links, sitemap, robots, Open Graph, and structured data. Set before the release build. |
+| `DB_HOST`, `DB_PORT` | MySQL host and port. |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Database name and credentials for a user that can apply migrations. |
+| `DB_SSL` | Set to `true` for a remote database to enable TLS and verify the server certificate. Optional for localhost. |
+| `ADMIN_USERNAME` | Email address for the single active admin account. |
+| `ADMIN_PASSWORD_HASH` | Preferred password setting. Takes precedence over `ADMIN_PASSWORD`. |
+| `ADMIN_PASSWORD` | Plaintext alternative. The app stores a scrypt hash in MySQL. Escape a literal `$` as `\$` in `.env`. |
+| `ADMIN_SESSION_SECRET` | At least 32 random characters for signing session cookies. |
+| `TRUSTED_PROXY_HOPS` | Number of trusted proxies appending to `X-Forwarded-For`. Defaults to `1`. |
+| `SMTP_HOST`, `SMTP_PORT` | Mail server for enquiry emails. Hostinger email: `smtp.hostinger.com` and `465`. Optional: without them no email is sent. |
+| `SMTP_USER`, `SMTP_PASSWORD` | Mailbox login. For Gmail, use an app password, not the account password. |
+| `SMTP_FROM` | Optional sender, such as `"Virtue Aesthetic Clinic" <hello@example.com>`. Defaults to `SMTP_USER`. Must be an address the mailbox may send as. |
 
-When the server starts, it sets up the database by itself: it creates the database if it is missing and the user is allowed to, applies any pending migrations from `src/lib/migrations.ts`, seeds the services from `src/data/home.ts` on first run, and creates or updates the admin account from `.env`. The log shows `[db] database ready`, or the reason it failed. Without a database the public site still works, using the bundled service list. Only enquiries and the admin panel need MySQL.
+### Admin credentials
 
-### Database migrations
+Run `npm run admin:hash -- "<password>"` with a password of at least 10 characters. The command takes the password as an argument, so avoid exposing it in shell history or shared logs. Copy both output lines into `.env`, preserving the escapes. Leave `ADMIN_PASSWORD` blank when using the hash.
 
-Applied migrations are recorded in the `schema_migrations` table, so each runs once. To change the schema, append a migration with the next id to `src/lib/migrations.ts` and deploy: it runs on the next start. Never edit one that has shipped. A database lock makes parallel processes (build workers, several instances) wait, so nothing runs twice.
+Restart the server after changing credentials. Changing the email deactivates the previous account. Changing the password invalidates existing sessions.
 
-### Environment variables (`.env`)
+### Email notifications
 
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Production origin. Used for canonical URLs, the sitemap, Open Graph and structured data |
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection |
-| `ADMIN_USERNAME` | Admin login (an email address) |
-| `ADMIN_PASSWORD` | Admin password in plain text. The app stores only a scrypt hash of it. Write a literal `$` as `\$` |
-| `ADMIN_PASSWORD_HASH` | Optional alternative to `ADMIN_PASSWORD`, from `npm run admin:hash`; wins if both are set |
-| `ADMIN_SESSION_SECRET` | At least 32 random characters, used to sign the admin session cookie |
+When `SMTP_*` is set, each enquiry and booking is emailed to the clinic team, and customers who give an email address get a confirmation. Choose the recipients (To, CC, BCC), which forms send emails, and whether customers get a confirmation in **Admin → Settings**, then use **Save and send test email** to check delivery. Emails are sent after the visitor sees the thank-you message, so a mail failure never blocks a form; failures are logged as `[mail] ...` without the visitor's details. Every enquiry is still saved in the dashboard.
 
-Changing the admin password in `.env` updates the stored password on the next server start and signs out existing admin sessions.
+### Database startup and migrations
 
-Development and production both read `.env`. Never commit it.
+On startup, the app creates the database if permitted, applies pending migrations, seeds the initial home page services, and synchronizes the admin account. Look for `[db] database ready` in the server log. If startup fails, check the logged error, database name, credentials, and permissions.
 
-## Scripts
+Append schema changes to [migrations.ts](src/lib/migrations.ts) with the next migration ID. Leave shipped migrations unchanged. A database lock coordinates concurrent starts, and `schema_migrations` records completed migrations.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build / serve it |
-| `npm run lint` | ESLint |
-| `npm run admin:hash -- "<password>"` | Generate the admin password hash and session secret |
+## Development commands
 
-## Where things live
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run typecheck` | Check TypeScript without emitting files. |
+| `npm run lint` | Run ESLint. |
+| `npm run build` | Build locally with webpack. |
+| `npm run build:release` | Validate the public origin, then build for release. |
+| `npm start` | Serve an existing production build. |
 
-```
-src/app/(site)/          public pages (treatments/<hub>/[service] = one page per service)
-src/app/admin/           admin panel, its Server Actions and login
-src/app/actions/         public Server Actions (enquiry / booking form)
-src/data/                all page copy: site.ts (clinic facts), home.ts, hubs/*.ts, …
-src/components/          UI by area (home, hub, contact, booking, admin, layout, ui)
-src/lib/                 db, auth, enquiries, services, seo, rate limiting, tracking
-src/proxy.ts             redirects /admin to the login page when there is no session cookie
-```
+## Edit the site
 
-### Editing content
+| Task | Where to work |
+| --- | --- |
+| Update contact details, opening hours, map, or social links | [Clinic details](src/data/site.ts) |
+| Edit treatment categories and service pages | [Treatment data](src/data/hubs/) and [public routes](src/app/(site)/) |
+| Change the initial featured services | [Home page data](src/data/home.ts) |
+| Update shared controls, typography, or colors | [UI components](src/components/ui/) and [global styles](src/app/globals.css) |
+| Change enquiry handling or admin workflows | [Public actions](src/app/actions/), [admin](src/app/admin/), and [shared logic](src/lib/) |
+| Review event tracking | [Tracking helpers](src/lib/track.ts) push events to `window.dataLayer`. |
 
-- **Clinic facts** (phone, WhatsApp, email, address, hours, map) are in `src/data/site.ts`.
-- **Treatment hubs and services** are in `src/data/hubs/*.ts`. Adding a service there creates its page, sitemap entry and links automatically.
-- Text in `[square brackets]` is a fact still to be confirmed. The Tbc component strips these notes before rendering. Replace all of them before launch.
+### Sync featured services
 
-## Before going live
+For routine edits, use the admin panel. To synchronize an existing database with the bundled list, first compare `wanted` and `removed` in [the sync script](scripts/sync-home-services.mts) with [home.ts](src/data/home.ts). The script maintains its own list and reads database settings from `.env`.
 
-1. Put the real contact details in `src/data/site.ts` and set `USING_DUMMY_CONTACTS = false`. Until then they are shown on pages but kept out of structured data and `/llms.txt`.
-2. Replace every `[bracketed]` placeholder in `src/data`.
-3. Fill in `clinic.geo` and `clinic.sameAs` (Google Business Profile, social profiles).
-4. Set `NEXT_PUBLIC_SITE_URL` and bump `LAST_UPDATED` in `src/app/sitemap.ts` when content changes.
-5. Add a Google Tag Manager / GA4 tag if you want analytics. Clicks are already pushed to `window.dataLayer` (see `src/lib/track.ts`).
+1. Preview changes with `npm run services:sync`.
+2. Confirm the target database and review every change. **Applying the sync can overwrite admin edits and delete listed services.**
+3. Run `npm run services:sync -- --apply` to commit the changes in one transaction.
 
-## Deploying on Hostinger
+## Release on Hostinger
 
-1. In hPanel, open **Databases > MySQL Databases** and create a database and a user with all privileges on it. Hostinger adds a prefix, e.g. `u123456789_virtue`: use the full names.
-2. Create the Node.js app from the GitHub repository. Build command `npm run build:release`, start command `npm start`, Node.js 22.18+ or 24.
-3. Add the environment variables from the table above in the app's settings. `DB_HOST` is the MySQL host hPanel shows for the database (usually `localhost`). `NEXT_PUBLIC_SITE_URL` goes into the build, so set it before the first build and rebuild after changing it.
-4. Deploy. On start the app creates the tables, seeds the services and creates the admin account. Later deploys apply new migrations the same way. The app log shows `[db] database ready`, or the reason it failed.
+### Before building
 
-To change the admin email or password, change the variable and restart the app. The previous admin account is switched off and every admin session is signed out.
+- Verify contact details and `USING_DUMMY_CONTACTS` in [site.ts](src/data/site.ts). Review `clinic.geo` and `clinic.sameAs` and resolve any bracketed editorial notes in `src/data`.
+- Update `LAST_UPDATED` in [sitemap.ts](src/app/sitemap.ts) when page content changes.
+- Run `npm run typecheck` and `npm run lint`.
 
-## Spam and abuse protection
+### Deploy and verify
 
-- Enquiry forms have a hidden spam-trap field, a limit of 5 submissions per IP per 15 minutes, and a site-wide ceiling of 100 per 15 minutes.
-- Admin login locks an IP out for 15 minutes after 8 failed attempts, and an account after 20 failed attempts from any IPs.
-- Both limits are stored in MySQL (table `rate_limits`), so they survive restarts and are shared by every instance. If the database is unreachable they fall back to per-process memory.
-- The client IP is read from the right of `X-Forwarded-For`, where your proxy appends the address it saw (the left side is whatever the visitor sent, so it is ignored). Set `TRUSTED_PROXY_HOPS` to the number of proxies in front of the app (default 1, e.g. Nginx with `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`).
+1. Create the MySQL database and user in hPanel. Grant the user privileges on that database. Use the full prefixed names and the host shown in hPanel.
+2. Configure the Node.js app from the repository with Node.js 24, build command `npm run build:release`, and start command `npm start`.
+3. Set the environment variables before building. Use the approved public HTTPS origin without a path, query, or fragment. Rebuild whenever `NEXT_PUBLIC_SITE_URL` changes.
+4. Build in a separate checkout. Never rebuild the directory serving live traffic. Test the new build before promoting it.
+5. Check the database startup log, home page, a treatment page, `/admin`, `/sitemap.xml`, and `/robots.txt`. Verify that the sitemap uses the approved domain.
+
+### Abuse protection
+
+Enquiry forms use a hidden honeypot and allow up to 5 submissions per IP and 100 site-wide per 15 minutes. Admin login limits failed attempts to 8 per IP and 20 per account per 15 minutes.
+
+Limits are shared across instances through the MySQL `rate_limits` table and fall back to process memory during database outages. Check `TRUSTED_PROXY_HOPS` against the deployment's proxy chain because the app reads client addresses from the right of `X-Forwarded-For`.

@@ -1,10 +1,13 @@
 ﻿"use client";
 
-import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { catchError, type ErrorInfo } from "next/error";
 import Honeypot from "@/components/ui/Honeypot";
-import { submitEnquirySafely } from "@/lib/submit-enquiry";
+import { submitEnquiry } from "@/app/actions/enquiry";
+import { unreachableState } from "@/lib/submit-enquiry";
 import {
   type EnquiryField,
+  type EnquiryState,
   contactConcerns,
   initialEnquiryState,
   latestPreferredDate,
@@ -20,9 +23,53 @@ const noSubscription = () => () => {};
 /** Today in India, read in the browser only: the page is prerendered, so a server date would go stale. */
 const useToday = () => useSyncExternalStore(noSubscription, () => todayInIndia(), () => undefined);
 
+/**
+ * Catches a send that never reached the server (offline, dropped connection, server restart). The form calls the
+ * Server Action directly, so a failed request throws here instead of returning a state.
+ */
+const SendFailure = catchError(function SendFailure({ onFailure }: { onFailure: (error: unknown) => void }, { error, reset }: ErrorInfo) {
+  useEffect(() => {
+    onFailure(error);
+    reset();
+  }, [error, onFailure, reset]);
+  return null;
+});
+
+/**
+ * The contact page enquiry form. It passes the Server Action straight to the form, so the page HTML is a real
+ * POST form: it sends before JavaScript has loaded, or without it, and the visitor's details never go in the URL.
+ * If a send fails on the way, the form is rebuilt with what they typed and a message to try again.
+ */
 export default function EnquiryForm() {
-  const [state, formAction, isPending] = useActionState(submitEnquirySafely, initialEnquiryState);
+  const sent = useRef<FormData | null>(null);
+  const [attempt, setAttempt] = useState<{ key: number; initial: EnquiryState }>({ key: 0, initial: initialEnquiryState });
+  const [fatal, setFatal] = useState<{ error: unknown } | null>(null);
+  if (fatal) throw fatal.error;
+
+  const onSend = useCallback((formData: FormData | null) => {
+    sent.current = formData;
+  }, []);
+  const onFailure = useCallback((error: unknown) => {
+    const formData = sent.current;
+    sent.current = null;
+    // Nothing was being sent: an unrelated error, so pass it up to the page's error screen.
+    if (!formData) return setFatal({ error });
+    setAttempt((a) => ({ key: a.key + 1, initial: unreachableState(formData) }));
+  }, []);
+
+  return (
+    <SendFailure onFailure={onFailure}>
+      <EnquiryFormBody key={attempt.key} initialState={attempt.initial} onSend={onSend} />
+    </SendFailure>
+  );
+}
+
+function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState; onSend: (formData: FormData | null) => void }) {
+  const [state, formAction, isPending] = useActionState(submitEnquiry, initialState);
   const today = useToday();
+
+  // A send that came back, with any result, is no longer in flight.
+  useEffect(() => onSend(null), [state, onSend]);
 
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -52,7 +99,13 @@ export default function EnquiryForm() {
     errors[field] ? { "aria-invalid": true, "aria-describedby": `contact-${field}-error` } : {};
 
   return (
-    <form ref={form} className={card} action={formAction} noValidate>
+    <form
+      ref={form}
+      className={card}
+      action={formAction}
+      onSubmit={(event: FormEvent<HTMLFormElement>) => onSend(new FormData(event.currentTarget))}
+      noValidate
+    >
       <input type="hidden" name="source" value="contact-page" />
       <Honeypot />
       {state.status === "error" && (
@@ -75,6 +128,18 @@ export default function EnquiryForm() {
             autoComplete="tel-national"
             required
             defaultValue={values.mobile}
+          />
+        </Field>
+        <Field size="lg" label="Email (optional, for a confirmation)" error={errors.email} errorId="contact-email-error" wide>
+          <TextInput
+            size="lg"
+            name="email"
+            {...validation("email")}
+            type="email"
+            autoComplete="email"
+            maxLength={160}
+            placeholder="you@example.com"
+            defaultValue={values.email}
           />
         </Field>
         <fieldset className="col-span-full m-0 flex min-w-0 flex-col gap-2 border-0 p-0 leading-[1.45]">
