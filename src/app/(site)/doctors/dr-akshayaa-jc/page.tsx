@@ -14,7 +14,7 @@ import Words from "@/components/ui/Words";
 import { cx, sd, table } from "@/components/hub/sd";
 import { hb } from "@/components/hub/hb";
 
-const portrait = "grid aspect-[4/5] place-items-center rounded-[220px_220px_32px_32px] bg-[linear-gradient(160deg,var(--mint)_0%,#B9D3CD_55%,var(--teal)_100%)] shadow-[0_40px_80px_-40px_rgba(23,53,50,.5)]";
+const portrait = "relative aspect-[4/5] overflow-hidden rounded-[220px_220px_32px_32px] bg-mint shadow-[0_40px_80px_-40px_rgba(23,53,50,.5)]";
 const listLink = "[&_a]:underline [&_a]:decoration-[1.5px] [&_a]:underline-offset-4";
 /** Ticked treatment cards: light ones link in ink with a gold underline, the dark one in sand. */
 const yesList = cx("p-7", listLink, "[&_a]:text-inherit [&_a]:decoration-gold [&_a:hover]:text-teal");
@@ -125,24 +125,29 @@ export default function DrAkshayaaPage() {
                 </a>
               </div>
             </div>
-            <div className="f2" style={{ position: "relative" }}>
-              {d.portrait ? (
+            <figure className="f2 m-0 max-[960px]:mx-auto max-[960px]:w-full max-[960px]:max-w-[420px]">
+              <div className="relative">
                 <div className={portrait}>
-                  <Image src={d.portrait} alt={`Dr. Akshayaa JC, aesthetic doctor at Virtue Aesthetic Clinic`} fill sizes="(max-width: 960px) 100vw, 480px" style={{ objectFit: "cover", objectPosition: "center top" }} />
+                  <Image
+                    src={d.portrait ?? "/images/doctors/akshayaa-profile-illustration.webp"}
+                    alt={d.portrait ? d.name : ""}
+                    fill
+                    sizes="(max-width: 460px) 100vw, (max-width: 960px) 420px, 480px"
+                    className="object-cover"
+                  />
                 </div>
-              ) : (
-                <div role="img" aria-label={`Portrait of ${d.name}`} className={portrait}>
-                  <span aria-hidden="true" className="font-display text-[120px] leading-none font-semibold text-white/85">AJ</span>
+                <div className="absolute bottom-8 -left-6 flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4 text-ink shadow-[0_20px_40px_-20px_rgba(23,53,50,.4)] max-[960px]:left-3">
+                  <span className="font-body text-[12px] leading-none font-bold tracking-[.12em] text-[#8A6A48] uppercase">Consults in</span>
+                  <span style={{ fontSize: 16, fontWeight: 600 }}>{d.languages.join(" · ")}</span>
+                  <span style={{ fontSize: 14, color: "#4A5F5C" }}>
+                    <Tbc text={d.hours} />
+                  </span>
                 </div>
-              )}
-              <div className="absolute bottom-8 -left-6 flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4 text-ink shadow-[0_20px_40px_-20px_rgba(23,53,50,.4)] max-[960px]:left-3">
-                <span className="font-body text-[12px] leading-none font-bold tracking-[.12em] text-[#8A6A48] uppercase">Consults in</span>
-                <span style={{ fontSize: 16, fontWeight: 600 }}>{d.languages.join(" · ")}</span>
-                <span style={{ fontSize: 14, color: "#4A5F5C" }}>
-                  <Tbc text={d.hours} />
-                </span>
               </div>
-            </div>
+              {!d.portrait && (
+                <figcaption className="mt-2 text-center text-sm text-muted">AI-generated placeholder portrait</figcaption>
+              )}
+            </figure>
           </div>
         </div>
       </section>

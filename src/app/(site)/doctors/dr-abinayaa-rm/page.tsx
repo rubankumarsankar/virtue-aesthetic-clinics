@@ -1,15 +1,12 @@
 ﻿import ClinicEditorial from "@/components/ui/ClinicEditorial";
 import Link from "next/link";
+import Image from "next/image";
 import BookButton from "@/components/booking/BookButton";
 import { CheckIcon } from "@/components/ui/Icons";
 import { Closing, Crumbs, Questions, Title, cx, introButtons, vcActions, vcGrid, vcMint, vcProseSection, vcSection } from "@/components/ui/ClinicPage";
 
 const profileGrid = "vc-profile grid grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] items-center gap-14 pb-20 max-[960px]:grid-cols-[minmax(0,1fr)] max-[960px]:gap-8 max-[960px]:pb-16";
-const archClass = cx(
-  "vc-arch relative grid aspect-[4/5] place-items-center rounded-[50%_50%_32px_32px/40%_40%_32px_32px] shadow-[0_40px_80px_-40px_#17353280]",
-  "bg-[#316863] bg-[linear-gradient(transparent_10%,#123f3930_50%,transparent_85%),url(/images/doctors/abinayaa-monogram.webp)] bg-cover bg-center bg-no-repeat",
-  "max-[960px]:m-auto max-[960px]:w-[min(80%,330px)] max-[640px]:max-w-[235px]",
-);
+const archClass = "vc-arch relative aspect-[4/5] rounded-[50%_50%_32px_32px/40%_40%_32px_32px] bg-mint shadow-[0_40px_80px_-40px_#17353280]";
 const archCard = "absolute bottom-8 -left-6 grid gap-1 rounded-[20px] bg-white px-5 py-4 text-[14px] leading-[1.35] shadow-[0_16px_40px_-24px_#17353280] max-[640px]:bottom-3 max-[640px]:-left-4";
 /** White card on the mint sections. */
 const panel = "overflow-auto rounded-[28px] bg-white shadow-[0_24px_48px_-36px_#17353242]";
@@ -97,10 +94,19 @@ export default function DoctorProfile() {
             <a href={clinic.whatsapp.href} className="btn b2 plain">Ask a Question on WhatsApp</a>
           </div>
         </div>
-        <div className={archClass}>
-          <span aria-hidden="true">AR</span>
-          <div className={archCard}><small>Consults in</small><strong>Tamil · English</strong>With prior appointment</div>
-        </div>
+        <figure className="m-0 max-[960px]:mx-auto max-[960px]:w-[min(80%,330px)] max-[640px]:max-w-[235px]">
+          <div className={archClass}>
+            <Image
+              src="/images/doctors/abinayaa-profile-illustration.webp"
+              alt=""
+              fill
+              sizes="(max-width: 640px) 235px, (max-width: 960px) 330px, 480px"
+              className="rounded-[inherit] object-cover"
+            />
+            <div className={archCard}><small>Consults in</small><strong>Tamil · English</strong>With prior appointment</div>
+          </div>
+          <figcaption className="mt-2 text-center text-sm text-muted">AI-generated placeholder portrait</figcaption>
+        </figure>
       </div>
     </section>
     <section className={cx(vcMint, vcSection())}>

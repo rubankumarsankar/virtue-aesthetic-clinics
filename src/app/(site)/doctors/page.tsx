@@ -63,13 +63,16 @@ export default function DoctorsPage() {
 
       <section className="py-28 max-[640px]:py-[76px]">
         <div className="wrap grid grid-cols-2 items-center gap-[72px] max-[960px]:grid-cols-[minmax(0,1fr)] max-[640px]:gap-[42px]">
-          <div className="img rv h-[560px] rounded-[32px] max-[960px]:h-[500px] max-[640px]:h-[420px]">
-            <Photo
-              src="/images/home/editorial/clinical-assessment.webp"
-              alt="Clinician carrying out a focused skin assessment"
-              sizes="(max-width: 960px) 100vw, 560px"
-            />
-          </div>
+          <figure className="rv m-0">
+            <div className="img h-[560px] rounded-[32px] bg-mint max-[960px]:h-[500px] max-[640px]:h-[340px]">
+              <Photo
+                src="/images/doctors/skin-assessment-illustration.webp"
+                alt="Clinician using a skin diagram to explain an assessment"
+                sizes="(max-width: 960px) 100vw, 560px"
+              />
+            </div>
+            <figcaption className="mt-2 text-center text-sm text-muted">AI-generated consultation illustration</figcaption>
+          </figure>
           <div className="rv flex flex-col items-start gap-5 [&_.h2]:text-[clamp(42px,5vw,64px)] [&_p]:text-[18px] [&_p]:leading-[1.7] [&_p]:text-muted [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col [&_ul]:gap-3 [&_ul]:p-0 [&_li]:relative [&_li]:pl-6 [&_li]:leading-[1.55] [&_li]:before:absolute [&_li]:before:top-[.55em] [&_li]:before:left-0 [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-gold [&_li]:before:content-['']">
             <span className="kick">At your consultation</span>
             <h2 className="h2"><Words text="The right professional for the concern" /></h2>
