@@ -122,6 +122,18 @@ function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState;
             defaultValue={values.mobile}
           />
         </Field>
+        <Field size="lg" label="Email (optional, for a confirmation)" error={errors.email} errorId="contact-email-error" wide>
+          <TextInput
+            size="lg"
+            name="email"
+            {...validation("email")}
+            type="email"
+            autoComplete="email"
+            maxLength={160}
+            placeholder="you@example.com"
+            defaultValue={values.email}
+          />
+        </Field>
         <Field size="lg" label="I’d like help with *" error={errors.concern} errorId="contact-concern-error" wide>
           <SelectInput size="lg" name="concern" required defaultValue={values.concern ?? ""} {...validation("concern")}>
             <option value="">Choose one</option>
