@@ -8,6 +8,8 @@ import type { Enquiry } from "./enquiry";
  */
 type Clinic = typeof siteClinic;
 export type EmailContent = { subject: string; html: string; text: string };
+/** The clinic's details and the site's address (e.g. https://virtueaestheticclinics.com), for the header and footer. */
+export type EmailBrand = { clinic: Clinic; siteUrl: string };
 
 const ink = "#173532";
 const teal = "#316863";
@@ -57,7 +59,11 @@ function detailsTable(rows: Row[]): string {
     .join("")}</table>`;
 }
 
-function layout({ preheader, kicker, heading, body, footer }: { preheader: string; kicker: string; heading: string; body: string; footer: string }): string {
+function layout({ preheader, kicker, heading, body, footer, brand }: { preheader: string; kicker: string; heading: string; body: string; footer: string; brand: EmailBrand }): string {
+  const { clinic, siteUrl } = brand;
+  const site = siteUrl.replace(/\/$/, "");
+  const host = new URL(site).host;
+  const link = `color:${teal};text-decoration:none`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,14 +77,21 @@ function layout({ preheader, kicker, heading, body, footer }: { preheader: strin
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${page}">
   <tr><td align="center" style="padding:32px 16px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-      <tr><td style="padding:0 4px 20px;font:400 20px ${serif};color:${ink}">Virtue <span style="color:${teal}">Aesthetic Clinic</span></td></tr>
-      <tr><td style="background:#ffffff;border-radius:24px;border:1px solid ${line};padding:36px 32px">
+      <tr><td style="background:${ink};border-radius:24px 24px 0 0;padding:24px 32px">
+        <a href="${esc(site)}" style="text-decoration:none"><img src="${esc(site)}/images/brand/logo-light.png" width="104" height="60" alt="${esc(clinic.name)}" style="display:block;border:0;outline:none;color:#ffffff;font:400 20px ${serif}"></a>
+      </td></tr>
+      <tr><td style="background:#ffffff;border-radius:0 0 24px 24px;border:1px solid ${line};border-top:0;padding:36px 32px">
         <div style="font:600 12px ${sans};letter-spacing:.14em;text-transform:uppercase;color:${teal}">${esc(kicker)}</div>
         <div style="width:36px;height:2px;background:${gold};margin:14px 0 18px;line-height:2px;font-size:0">&nbsp;</div>
         <h1 style="margin:0 0 12px;font:400 30px/1.2 ${serif};color:${ink}">${esc(heading)}</h1>
         ${body}
       </td></tr>
-      <tr><td style="padding:20px 8px 0;font:400 12.5px/1.6 ${sans};color:#7a8c89">${footer}</td></tr>
+      <tr><td style="padding:24px 8px 0;font:400 13px/1.6 ${sans};color:${muted}">
+        <strong style="color:${ink};font-weight:600">${esc(clinic.name)}</strong><br>
+        ${esc(clinic.address)}<br>
+        ${clinic.phone.href ? `<a href="${esc(clinic.phone.href)}" style="${link}">${esc(clinic.phone.display)}</a> · ` : ""}<a href="${esc(site)}" style="${link}">${esc(host)}</a>
+      </td></tr>
+      <tr><td style="padding:14px 8px 0;font:400 12px/1.6 ${sans};color:#7a8c89">${footer}</td></tr>
     </table>
   </td></tr>
 </table>
@@ -88,21 +101,24 @@ function layout({ preheader, kicker, heading, body, footer }: { preheader: strin
 
 const para = (html: string) => `<p style="margin:0 0 16px;font:400 15.5px/1.65 ${sans};color:${muted}">${html}</p>`;
 
+/** What was asked for. The contact form doesn't ask for a day or time, so those rows appear only when given. */
 function requestRows(e: Enquiry): Row[] {
+  const booking = e.source === "booking-modal";
   return [
-    row(e.source === "booking-modal" ? "Treatment" : "Help with", e.concern),
-    row("Preferred day", e.date ? displayDay(e.date) : "Flexible"),
-    row("Preferred time", e.time),
+    row(booking ? "Treatment" : "Help with", e.concern),
+    ...(booking || e.date ? [row("Preferred day", e.date ? displayDay(e.date) : "Flexible")] : []),
+    ...(booking || e.time !== "Any time" ? [row("Preferred time", e.time)] : []),
   ];
 }
 
 /** To the clinic team: everything needed to call the visitor back, with one-tap call and WhatsApp buttons. */
 export function clinicNotification(
   e: Enquiry & { id: number },
-  { dashboardUrl, siteHost, test = false, now = new Date() }: { dashboardUrl: string; siteHost: string; test?: boolean; now?: Date },
+  { dashboardUrl, brand, test = false, now = new Date() }: { dashboardUrl: string; brand: EmailBrand; test?: boolean; now?: Date },
 ): EmailContent {
   const booking = e.source === "booking-modal";
   const kind = booking ? "appointment request" : "enquiry";
+  const siteHost = new URL(brand.siteUrl).host;
   const mobile = displayMobile(e.mobile);
   const rows: Row[] = [
     row("Mobile", mobile, `tel:+91${e.mobile}`),
@@ -127,8 +143,11 @@ export function clinicNotification(
         ${button("WhatsApp", `https://wa.me/91${e.mobile}`, false)}
       </tr></table>
       ${detailsTable(rows)}
-      <p style="margin:24px 0 0;font:400 14px ${sans}"><a href="${esc(dashboardUrl)}" style="color:${teal};font-weight:600;text-decoration:none">Open in the dashboard &rarr;</a></p>`,
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 0"><tr>
+        ${button("Open in the dashboard →", dashboardUrl, false)}
+      </tr></table>`,
     footer,
+    brand,
   });
 
   const text = [
@@ -147,7 +166,8 @@ export function clinicNotification(
 }
 
 /** To the visitor, when they gave an email address: what was received, what happens next, how to reach the clinic. */
-export function customerConfirmation(e: Enquiry, { clinic, privacyUrl }: { clinic: Clinic; privacyUrl: string }): EmailContent {
+export function customerConfirmation(e: Enquiry, { brand, privacyUrl }: { brand: EmailBrand; privacyUrl: string }): EmailContent {
+  const { clinic } = brand;
   const booking = e.source === "booking-modal";
   const mobile = displayMobile(e.mobile);
   const how =
@@ -181,6 +201,7 @@ export function customerConfirmation(e: Enquiry, { clinic, privacyUrl }: { clini
     footer: `You're receiving this because you asked ${esc(clinic.name)} to contact you about ${
       booking ? "an appointment" : "an enquiry"
     }. We send one email per request. <a href="${esc(privacyUrl)}" style="color:#7a8c89">Privacy policy</a>`,
+    brand,
   });
 
   const text = [

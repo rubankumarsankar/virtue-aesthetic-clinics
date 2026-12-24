@@ -70,7 +70,6 @@ export async function saveNotificationSettings(s: NotificationSettings): Promise
 }
 
 const dashboardPath = (source: Enquiry["source"]) => (source === "booking-modal" ? "/admin/bookings" : "/admin/enquiries");
-const siteHost = () => new URL(siteConfig.url).host;
 
 /**
  * Emails the clinic team and, when they gave an address, the visitor. Runs after the visitor has seen
@@ -95,7 +94,7 @@ export async function notifyEnquiry(enquiry: Enquiry & { id: number }): Promise<
         cc: settings.cc,
         bcc: settings.bcc,
         replyTo: enquiry.email,
-        ...clinicNotification(enquiry, { dashboardUrl: absoluteUrl(dashboardPath(enquiry.source)), siteHost: siteHost() }),
+        ...clinicNotification(enquiry, { dashboardUrl: absoluteUrl(dashboardPath(enquiry.source)), brand: { clinic: await publicClinic(), siteUrl: siteConfig.url } }),
       });
     } catch (error) {
       console.error(`[mail] enquiry #${enquiry.id}: clinic email failed: ${mailErrorReason(error)}`);
@@ -108,7 +107,7 @@ export async function notifyEnquiry(enquiry: Enquiry & { id: number }): Promise<
       await sendMail({
         to: [enquiry.email],
         replyTo: clinic.emailContact.display,
-        ...customerConfirmation(enquiry, { clinic, privacyUrl: absoluteUrl("/privacy-policy") }),
+        ...customerConfirmation(enquiry, { brand: { clinic, siteUrl: siteConfig.url }, privacyUrl: absoluteUrl("/privacy-policy") }),
       });
     } catch (error) {
       console.error(`[mail] enquiry #${enquiry.id}: customer confirmation failed: ${mailErrorReason(error)}`);
@@ -133,6 +132,6 @@ export async function sendTestNotification(settings: Pick<NotificationSettings, 
     to: settings.to,
     cc: settings.cc,
     bcc: settings.bcc,
-    ...clinicNotification(sample, { dashboardUrl: absoluteUrl("/admin/settings"), siteHost: siteHost(), test: true }),
+    ...clinicNotification(sample, { dashboardUrl: absoluteUrl("/admin/settings"), brand: { clinic: await publicClinic(), siteUrl: siteConfig.url }, test: true }),
   });
 }
