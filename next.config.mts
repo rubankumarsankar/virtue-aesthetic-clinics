@@ -34,7 +34,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
+  // Links prefetch the whole prerendered page (every page here is static), so content stays in the HTML and
+  // navigations are instant. Partial Prefetching would need Suspense around every params read.
+  partialPrefetching: false,
   poweredByHeader: false,
   images: {
     qualities: [75, 85],
