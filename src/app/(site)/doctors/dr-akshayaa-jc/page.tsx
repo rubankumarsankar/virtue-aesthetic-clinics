@@ -144,9 +144,6 @@ export default function DrAkshayaaPage() {
                   </span>
                 </div>
               </div>
-              {!d.portrait && (
-                <figcaption className="mt-2 text-center text-sm text-muted">AI-generated placeholder portrait</figcaption>
-              )}
             </figure>
           </div>
         </div>

@@ -105,7 +105,6 @@ export default function DoctorProfile() {
             />
             <div className={archCard}><small>Consults in</small><strong>Tamil · English</strong>With prior appointment</div>
           </div>
-          <figcaption className="mt-2 text-center text-sm text-muted">AI-generated placeholder portrait</figcaption>
         </figure>
       </div>
     </section>
