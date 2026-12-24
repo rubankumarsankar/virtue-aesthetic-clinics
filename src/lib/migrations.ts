@@ -128,6 +128,40 @@ const migrations: Migration[] = [
       );
     },
   },
+  {
+    id: 5,
+    name: "service images: old /images/generated paths to the current files",
+    async up(db) {
+      for (const [from, to] of renamedServiceImages) {
+        await db.execute("UPDATE services SET image_url = ? WHERE image_url = ?", [to, from]);
+      }
+    },
+  },
+];
+
+/** Service image paths from before the images were renamed (used by migration 5). */
+const renamedServiceImages: readonly (readonly [string, string])[] = [
+  ["/images/generated/body-contouring.png", "/images/features/categories/body-contouring-800x450.webp"],
+  ["/images/generated/hair-scalp.png", "/images/features/categories/hair-scalp-800x450.webp"],
+  ["/images/generated/laser-treatment.png", "/images/features/categories/laser-treatment-800x450.webp"],
+  ["/images/generated/skin-dermatology.png", "/images/features/categories/skin-dermatology-800x450.webp"],
+  ["/images/generated/skin-rejuvenation.png", "/images/features/categories/skin-rejuvenation-800x450.webp"],
+  ["/images/generated/treatments-consultation.png", "/images/features/categories/treatments-consultation-800x450.webp"],
+  ["/treatment-thumbnails/01-skin-treatment.png", "/images/home/editorial/acne-treatment.webp"],
+  ["/treatment-thumbnails/02-pigmentation-treatment.png", "/images/home/editorial/pigmentation-treatment.webp"],
+  ["/treatment-thumbnails/03-hair-loss-treatment.png", "/images/home/editorial/hair-loss-treatment.webp"],
+  ["/treatment-thumbnails/04-laser-hair-reduction.png", "/images/home/editorial/laser-hair-reduction.webp"],
+  ["/concerns/04-skin-ageing-and-rejuvenation.png", "/images/home/editorial/skin-boosters.webp"],
+  ["/hero/03-right-hair-portrait.png", "/images/home/editorial/hair-boosters.webp"],
+  ["/images/logo.png", "/images/brand/logo.png"],
+  ["/images/logo-footer.png", "/images/brand/logo-light.png"],
+  ["/images/home/05-why-virtue/evidence-based.webp", "/images/features/why-virtue/evidence-led-assessment@2x.webp"],
+  ["/images/home/05-why-virtue/advanced-technology.webp", "/images/features/why-virtue/personalized-planning@2x.webp"],
+  ["/images/home/05-why-virtue/personalized-care.webp", "/images/features/why-virtue/attentive-aftercare@2x.webp"],
+  ["/images/home/07-consultation-journey/book.webp", "/images/icons/journey-share-concern.svg"],
+  ["/images/home/07-consultation-journey/consult.webp", "/images/icons/journey-consultation.svg"],
+  ["/images/home/07-consultation-journey/treat.webp", "/images/icons/journey-understand-options.svg"],
+  ["/images/home/07-consultation-journey/maintain.webp", "/images/icons/journey-next-step.svg"],
 ];
 
 /** Applies the migrations this database has not had yet. Call it while holding the setup lock. Returns their names. */
