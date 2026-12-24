@@ -98,7 +98,7 @@ export function parseEnquiry(
     time: text(formData, "time") || "Any time",
     message: text(formData, "message"),
     consent: text(formData, "consent"),
-    preference: text(formData, "preference") === "WhatsApp" ? "WhatsApp" : "Call",
+    preference: text(formData, "preference"),
   } satisfies EnquiryValues;
 
   const errors: Partial<Record<EnquiryField, string>> = {};
@@ -138,7 +138,8 @@ export function parseEnquiry(
       date: values.date || undefined,
       time,
       message: values.message || undefined,
-      preference: booking ? undefined : values.preference === "WhatsApp" ? "WhatsApp" : "Call",
+      // Only recorded when the form asked for it.
+      preference: values.preference === "Call" || values.preference === "WhatsApp" ? values.preference : undefined,
       source: booking ? "booking-modal" : "contact-page",
     },
   };

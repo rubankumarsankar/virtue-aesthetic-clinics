@@ -1,10 +1,10 @@
 ﻿import Link from "next/link";
 import Button from "@/components/ui/Button";
-import { Title, cx, vcActions, vcMint, vcSection } from "@/components/ui/ClinicPage";
+import { Title, cx, vcActions, vcSection } from "@/components/ui/ClinicPage";
 import { clinic } from "@/data/site";
 
 export default function Directions() {
-  return <section id="directions" className={cx(vcSection(), vcMint)}>
+  return <section id="directions" className={vcSection()}>
     <div className="wrap">
       <Title label="Directions">Find the Clinic</Title>
       <p>We’re in Venkatapuram, Ambattur.</p>

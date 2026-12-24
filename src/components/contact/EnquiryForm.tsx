@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useActionState, useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { catchError, type ErrorInfo } from "next/error";
 import Honeypot from "@/components/ui/Honeypot";
 import { submitEnquiry } from "@/app/actions/enquiry";
@@ -10,18 +10,11 @@ import {
   type EnquiryState,
   contactConcerns,
   initialEnquiryState,
-  latestPreferredDate,
-  preferredTimes,
-  todayInIndia,
 } from "@/lib/enquiry";
-import { Chip, Consent, Field, FieldError, FormAlert, PhoneInput, SelectInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
+import { Consent, Field, FieldError, FormAlert, PhoneInput, SelectInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 
-const card = "flex min-w-0 flex-col gap-[22px] rounded-[32px] border border-line bg-[#f7faf9] p-10 max-[960px]:px-[22px] max-[960px]:py-7";
-
-const noSubscription = () => () => {};
-/** Today in India, read in the browser only: the page is prerendered, so a server date would go stale. */
-const useToday = () => useSyncExternalStore(noSubscription, () => todayInIndia(), () => undefined);
+const card = "flex min-w-0 flex-col gap-[22px] rounded-[32px] border border-line bg-white p-10 shadow-[0_30px_60px_-48px_#17353266] max-[960px]:px-[22px] max-[960px]:py-7";
 
 /**
  * Catches a send that never reached the server (offline, dropped connection, server restart). The form calls the
@@ -66,7 +59,6 @@ export default function EnquiryForm() {
 
 function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState; onSend: (formData: FormData | null) => void }) {
   const [state, formAction, isPending] = useActionState(submitEnquiry, initialState);
-  const today = useToday();
 
   // A send that came back, with any result, is no longer in flight.
   useEffect(() => onSend(null), [state, onSend]);
@@ -130,28 +122,6 @@ function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState;
             defaultValue={values.mobile}
           />
         </Field>
-        <Field size="lg" label="Email (optional, for a confirmation)" error={errors.email} errorId="contact-email-error" wide>
-          <TextInput
-            size="lg"
-            name="email"
-            {...validation("email")}
-            type="email"
-            autoComplete="email"
-            maxLength={160}
-            placeholder="you@example.com"
-            defaultValue={values.email}
-          />
-        </Field>
-        <fieldset className="col-span-full m-0 flex min-w-0 flex-col gap-2 border-0 p-0 leading-[1.45]">
-          <legend className="mb-2.5 text-[13px] font-semibold text-ink">Preferred contact *</legend>
-          <div className="flex flex-wrap gap-2">
-            {(["Call", "WhatsApp"] as const).map((option) => (
-              <Chip key={option} size="lg" name="preference" value={option} required defaultChecked={(values.preference ?? "Call") === option}>
-                {option}
-              </Chip>
-            ))}
-          </div>
-        </fieldset>
         <Field size="lg" label="I’d like help with *" error={errors.concern} errorId="contact-concern-error" wide>
           <SelectInput size="lg" name="concern" required defaultValue={values.concern ?? ""} {...validation("concern")}>
             <option value="">Choose one</option>
@@ -160,30 +130,12 @@ function EnquiryFormBody({ initialState, onSend }: { initialState: EnquiryState;
             ))}
           </SelectInput>
         </Field>
-        <Field size="lg" label="Preferred day" error={errors.date} errorId="contact-date-error">
-          <TextInput
-            size="lg"
-            name="date"
-            {...validation("date")}
-            type="date"
-            min={today}
-            max={today && latestPreferredDate(today)}
-            defaultValue={values.date}
-          />
-        </Field>
-        <Field size="lg" label="Preferred time" error={errors.time} errorId="contact-time-error">
-          <SelectInput size="lg" name="time" {...validation("time")} defaultValue={values.time ?? "Any time"}>
-            {preferredTimes.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </SelectInput>
-        </Field>
         <Field size="lg" label="Message (optional)" error={errors.message} errorId="contact-message-error" wide>
           <TextArea
             size="lg"
             name="message"
             {...validation("message")}
-            rows={3}
+            rows={4}
             maxLength={960}
             placeholder="Briefly describe your concern (optional)"
             defaultValue={values.message}
