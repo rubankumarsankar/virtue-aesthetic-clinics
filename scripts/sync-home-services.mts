@@ -3,8 +3,8 @@
  * treatment list in src/data/home.ts. Removes services that were dropped from the site, adds missing ones and
  * updates text, links and image paths of the rest. Runs in one transaction.
  *
- * Dry run (shows what would change):  node --env-file=.env.local scripts/sync-home-services.mts
- * Apply:                              node --env-file=.env.local scripts/sync-home-services.mts --apply
+ * Dry run (shows what would change):  node --env-file=.env scripts/sync-home-services.mts
+ * Apply:                              node --env-file=.env scripts/sync-home-services.mts --apply
  *
  * Keep `wanted` in step with `treatments` in src/data/home.ts.
  */
@@ -27,7 +27,7 @@ const removed = ["co2-laser-treatment", "hair-transplant"];
 const apply = process.argv.includes("--apply");
 const database = process.env.DB_NAME;
 const user = process.env.DB_USER;
-if (!database || !user) throw new Error("Set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD and DB_NAME (e.g. --env-file=.env.local).");
+if (!database || !user) throw new Error("Set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD and DB_NAME (e.g. --env-file=.env).");
 
 const connection = await mysql.createConnection({
   host: process.env.DB_HOST ?? "127.0.0.1",

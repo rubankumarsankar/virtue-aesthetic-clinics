@@ -18,24 +18,31 @@ Requires Node.js 20+ (24 recommended) and a MySQL 8 server.
 
 ```bash
 npm install
-cp .env.example .env.local      # then fill it in, see below
+cp .env.example .env      # then fill it in, see below
 npm run admin:hash -- "a-strong-password"   # prints ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET
 npm run dev                     # http://localhost:3000
 ```
 
-On the first request that touches the database, the app creates the database (if the user is allowed to), its tables, seeds the services from `src/data/home.ts`, and creates the admin account from `.env.local`. Without a database the public site still works, using the bundled service list. Only enquiries and the admin panel need MySQL.
+When the server starts, it sets up the database by itself: it creates the database if it is missing and the user is allowed to, applies any pending migrations from `src/lib/migrations.ts`, seeds the services from `src/data/home.ts` on first run, and creates or updates the admin account from `.env`. The log shows `[db] database ready`, or the reason it failed. Without a database the public site still works, using the bundled service list. Only enquiries and the admin panel need MySQL.
 
-### Environment variables (`.env.local`)
+### Database migrations
+
+Applied migrations are recorded in the `schema_migrations` table, so each runs once. To change the schema, append a migration with the next id to `src/lib/migrations.ts` and deploy: it runs on the next start. Never edit one that has shipped. A database lock makes parallel processes (build workers, several instances) wait, so nothing runs twice.
+
+### Environment variables (`.env`)
 
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Production origin. Used for canonical URLs, the sitemap, Open Graph and structured data |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection |
 | `ADMIN_USERNAME` | Admin login (an email address) |
-| `ADMIN_PASSWORD_HASH` | From `npm run admin:hash`. Changing it here updates the stored password on the next server start |
+| `ADMIN_PASSWORD` | Admin password in plain text. The app stores only a scrypt hash of it. Write a literal `$` as `\$` |
+| `ADMIN_PASSWORD_HASH` | Optional alternative to `ADMIN_PASSWORD`, from `npm run admin:hash`; wins if both are set |
 | `ADMIN_SESSION_SECRET` | At least 32 random characters, used to sign the admin session cookie |
 
-Never commit `.env.local`.
+Changing the admin password in `.env` updates the stored password on the next server start and signs out existing admin sessions.
+
+Development and production both read `.env`. Never commit it.
 
 ## Scripts
 
@@ -71,6 +78,15 @@ src/proxy.ts             redirects /admin to the login page when there is no ses
 3. Fill in `clinic.geo` and `clinic.sameAs` (Google Business Profile, social profiles).
 4. Set `NEXT_PUBLIC_SITE_URL` and bump `LAST_UPDATED` in `src/app/sitemap.ts` when content changes.
 5. Add a Google Tag Manager / GA4 tag if you want analytics. Clicks are already pushed to `window.dataLayer` (see `src/lib/track.ts`).
+
+## Deploying on Hostinger
+
+1. In hPanel, open **Databases > MySQL Databases** and create a database and a user with all privileges on it. Hostinger adds a prefix, e.g. `u123456789_virtue`: use the full names.
+2. Create the Node.js app from the GitHub repository. Build command `npm run build:release`, start command `npm start`, Node.js 22.18+ or 24.
+3. Add the environment variables from the table above in the app's settings. `DB_HOST` is the MySQL host hPanel shows for the database (usually `localhost`). `NEXT_PUBLIC_SITE_URL` goes into the build, so set it before the first build and rebuild after changing it.
+4. Deploy. On start the app creates the tables, seeds the services and creates the admin account. Later deploys apply new migrations the same way. The app log shows `[db] database ready`, or the reason it failed.
+
+To change the admin email or password, change the variable and restart the app. The previous admin account is switched off and every admin session is signed out.
 
 ## Spam and abuse protection
 

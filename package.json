@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "admin:hash": "node scripts/hash-password.mts",
-    "services:sync": "node --env-file=.env.local scripts/sync-home-services.mts"
+    "services:sync": "node --env-file=.env scripts/sync-home-services.mts"
   },
   "engines": { "node": "^22.18.0 || >=24.0.0" },
   "dependencies": {

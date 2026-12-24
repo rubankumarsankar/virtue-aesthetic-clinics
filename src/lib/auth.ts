@@ -1,14 +1,12 @@
 import "server-only";
-import { createHmac, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { createHmac } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import type { RowDataPacket } from "mysql2/promise";
 import { execute, query } from "./db";
-
-const scrypt = promisify(scryptCb) as (password: string, salt: Buffer, keylen: number) => Promise<Buffer>;
+import { passwordMatches, safeEqual, sameSecret } from "./password";
 
 export const SESSION_COOKIE = "vac_admin";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
@@ -23,8 +21,6 @@ function secret(): Buffer {
 }
 
 const sign = (payload: string) => createHmac("sha256", secret()).update(payload).digest("base64url");
-
-const safeEqual = (a: Buffer, b: Buffer) => a.length === b.length && timingSafeEqual(a, b);
 
 function encode(session: AdminSession): string {
   const payload = Buffer.from(JSON.stringify(session)).toString("base64url");
@@ -46,22 +42,13 @@ function decode(token: string | undefined): AdminSession | null {
   }
 }
 
-/** Checks a password against a stored `scrypt$<saltHex>$<hashHex>` hash in constant time. */
-async function passwordMatches(password: string, stored: string): Promise<boolean> {
-  const [scheme, saltHex, hashHex] = stored.split("$");
-  if (scheme !== "scrypt" || !saltHex || !hashHex) return false;
-  const expected = Buffer.from(hashHex, "hex");
-  const actual = await scrypt(password, Buffer.from(saltHex, "hex"), expected.length);
-  return safeEqual(actual, expected);
-}
-
 // Used when no account exists, so response time doesn't reveal whether an email is registered.
 const DUMMY_HASH = `scrypt$${"0".repeat(32)}$${"0".repeat(128)}`;
 
 /**
  * Verifies admin credentials against the `admin_users` table (seeded/synced from
- * ADMIN_USERNAME + ADMIN_PASSWORD_HASH in .env.local). If MySQL is unreachable,
- * falls back to the .env.local account so the owner is never locked out.
+ * ADMIN_USERNAME + ADMIN_PASSWORD or ADMIN_PASSWORD_HASH in .env). If MySQL is unreachable,
+ * falls back to the .env account so the owner is never locked out.
  * Returns the canonical email on success, otherwise null.
  */
 export async function verifyCredentials(username: string, password: string): Promise<string | null> {
@@ -78,15 +65,17 @@ export async function verifyCredentials(username: string, password: string): Pro
     await execute("UPDATE admin_users SET last_login_at = NOW() WHERE id = ?", [user.id]);
     return user.email;
   } catch (error) {
-    console.error("[auth] admin_users lookup failed, falling back to .env.local account:", error);
+    console.error("[auth] admin_users lookup failed, falling back to .env account:", error);
   }
 
   const envUser = process.env.ADMIN_USERNAME?.trim().toLowerCase() ?? "";
   const envHash = process.env.ADMIN_PASSWORD_HASH ?? "";
-  if (!envUser || !envHash.startsWith("scrypt$")) {
-    throw new Error("Admin login not configured: set ADMIN_USERNAME and ADMIN_PASSWORD_HASH (run `npm run admin:hash`)");
+  const envPassword = process.env.ADMIN_PASSWORD ?? "";
+  const hasHash = envHash.startsWith("scrypt$");
+  if (!envUser || (!hasHash && !envPassword)) {
+    throw new Error("Admin login not configured: set ADMIN_USERNAME and ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH)");
   }
-  const passOk = await passwordMatches(password, envHash);
+  const passOk = hasHash ? await passwordMatches(password, envHash) : sameSecret(password, envPassword);
   return safeEqual(Buffer.from(email), Buffer.from(envUser)) && passOk ? envUser : null;
 }
 
@@ -96,7 +85,7 @@ const accountState = async (email: string) =>
 
 export async function createSession(username: string): Promise<void> {
   const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
-  let v = 0; // 0 = signed in with the .env.local fallback while the database was down
+  let v = 0; // 0 = signed in with the .env fallback while the database was down
   try {
     v = (await accountState(username))?.session_version ?? 0;
   } catch (error) {
@@ -140,7 +129,7 @@ export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
   try {
     const account = await accountState(session.username);
     if (account) return account.is_active === 1 && account.session_version === session.v ? session : null;
-    // No row: only a session created through the .env.local fallback (v = 0) for the configured admin is valid.
+    // No row: only a session created through the .env fallback (v = 0) for the configured admin is valid.
     return session.v === 0 && session.username === process.env.ADMIN_USERNAME?.trim().toLowerCase() ? session : null;
   } catch (error) {
     console.error("[auth] could not verify the session against admin_users:", error);

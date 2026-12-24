@@ -49,7 +49,7 @@ export function DbErrorNotice({ error }: { error: unknown }) {
       <span>{message}</span>
       <span>
         Check <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code> and <code>DB_NAME</code> in{" "}
-        <code>.env.local</code>, then restart the dev server.
+        <code>.env</code>, then restart the dev server.
       </span>
     </div>
   );

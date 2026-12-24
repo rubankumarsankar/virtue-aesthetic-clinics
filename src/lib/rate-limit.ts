@@ -96,7 +96,7 @@ export function reset(key: string): Promise<void> {
 
 /**
  * Number of reverse proxies in front of the app that append the caller to X-Forwarded-For
- * (e.g. Nginx with `proxy_add_x_forwarded_for`). Default 1. Set TRUSTED_PROXY_HOPS in .env.local.
+ * (e.g. Nginx with `proxy_add_x_forwarded_for`). Default 1. Set TRUSTED_PROXY_HOPS in .env.
  */
 const proxyHops = () => {
   const n = Number(process.env.TRUSTED_PROXY_HOPS ?? 1);

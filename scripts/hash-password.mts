@@ -1,5 +1,5 @@
 /**
- * Generates ADMIN_PASSWORD_HASH for .env.local
+ * Generates ADMIN_PASSWORD_HASH for .env
  * Usage: npm run admin:hash -- "your-strong-password"
  */
 import { randomBytes, scryptSync } from "node:crypto";
