@@ -3,7 +3,17 @@ import mysql, { type Pool, type PoolConnection, type ResultSetHeader, type RowDa
 import { runMigrations } from "./migrations";
 import { hashPassword, passwordMatches } from "./password";
 
-type DbConfig = { host: string; port: number; user: string; password: string; database: string };
+type DbConfig = {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  database: string;
+  ssl?: { rejectUnauthorized: true };
+  allowPublicKeyRetrieval: boolean;
+};
+
+const loopback = new Set(["localhost", "127.0.0.1", "::1"]);
 
 function readConfig(): DbConfig {
   const database = process.env.DB_NAME;
@@ -12,12 +22,20 @@ function readConfig(): DbConfig {
     throw new Error("Database not configured: set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD and DB_NAME in .env");
   }
   if (!/^[A-Za-z0-9_]+$/.test(database)) throw new Error("DB_NAME may only contain letters, numbers and underscores");
+  const host = process.env.DB_HOST ?? "127.0.0.1";
+  const ssl = process.env.DB_SSL === "true";
   return {
-    host: process.env.DB_HOST ?? "127.0.0.1",
+    host,
     port: Number(process.env.DB_PORT ?? 3306),
     user,
     password: process.env.DB_PASSWORD ?? "",
     database,
+    // DB_SSL=true: connect over TLS and check the server's certificate (for a database on another machine).
+    ...(ssl && { ssl: { rejectUnauthorized: true } }),
+    // MySQL 8's caching_sha2_password asks for the server's RSA key on the first login after a restart. mysql2
+    // refuses to fetch it without TLS in case someone on the network swaps it; on the same machine (Hostinger's
+    // DB_HOST=localhost) nothing sits in between, so allow it there.
+    allowPublicKeyRetrieval: !ssl && loopback.has(host.toLowerCase()),
   };
 }
 
@@ -43,7 +61,7 @@ const errno = (error: unknown) => (error as { errno?: number }).errno;
 
 /** Creates the database when the account may; on shared hosting (e.g. Hostinger) it is made in the panel instead. */
 async function createDatabase(cfg: DbConfig): Promise<void> {
-  const server = await mysql.createConnection({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password });
+  const server = await mysql.createConnection({ ...cfg, database: undefined });
   try {
     await server.query(`CREATE DATABASE IF NOT EXISTS \`${cfg.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   } catch (error) {
