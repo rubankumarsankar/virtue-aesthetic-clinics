@@ -54,6 +54,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [absoluteUrl(treatmentsOverviewImage.src)],
     },
+    {
+      url: absoluteUrl("/doctors/dr-abinayaa-rm"),
+    },
     ...hubs.map((hub) => ({
       url: absoluteUrl(hub.path),
       lastModified: LAST_UPDATED,

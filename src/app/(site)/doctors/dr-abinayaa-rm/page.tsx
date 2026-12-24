@@ -28,7 +28,6 @@ export const metadata = {
     title: "Dr. Abinayaa RM, Dermatologist",
     description: "Read about Dr. Abinayaa RM’s training, research and approach to skin, hair and scalp consultations in Ambattur.",
   }),
-  robots: { index: false, follow: true },
 };
 
 const registration = "Tamil Nadu Medical Council, No. 167349";

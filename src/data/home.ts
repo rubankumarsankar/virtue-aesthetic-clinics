@@ -42,7 +42,7 @@ export type Doctor = {
   text: string;
   link: string;
   bg: string;
-  /** Set this once an approved, consented clinician portrait is supplied. */
+  /** Illustration used until an approved clinician photo is available. */
   image?: ImageRef;
 };
 
@@ -87,7 +87,7 @@ export const concerns: Concern[] = [
   { title: "Acne & Acne Scars", text: "Explore options for active acne, post-acne marks and different types of acne scarring.", cta: "Explore Acne Care", link: "/treatments/skin/acne-treatment/", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)", image: { src: "/images/home/03-concerns/acne.webp", alt: "Close-up of active acne on the cheek" } },
   { title: "Pigmentation & Uneven Skin Tone", text: "Understand possible causes of pigmentation and the treatment options that may be considered.", cta: "Explore Pigmentation Care", link: "/treatments/skin/pigmentation-treatment/", bg: "linear-gradient(160deg,#F1E4D4,#E2C3A3)", image: { src: "/images/home/03-concerns/pigmentation.webp", alt: "Close-up of pigmentation and uneven skin tone on the cheek" } },
   { title: "Hair Fall & Hair Thinning", text: "Learn about assessment-led options for hair loss, thinning and hair restoration, including hair boosters.", cta: "Explore Hair Treatments", link: "/treatments/hair/", bg: "linear-gradient(160deg,#B9D3CD,#5A8F87)", image: { src: "/images/home/03-concerns/hair-loss.webp", alt: "Woman checking thinning hair along her parting" } },
-  { title: "Skin Ageing & Rejuvenation", text: "Explore skin boosters, anti-wrinkle injections, fillers, skin lifting and other options that may address individual skin rejuvenation concerns.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/", bg: "linear-gradient(160deg,#EEF4F2,#D9B98A)", image: { src: "/images/home/editorial/skin-ageing.webp", alt: "Portrait showing natural fine lines" } },
+  { title: "Skin Ageing & Rejuvenation", text: "Explore skin boosters, anti-wrinkle injections, fillers, skin lifting and other options that may address individual skin rejuvenation concerns.", cta: "Explore Skin Rejuvenation", link: "/treatments/skin-rejuvenation/skin-boosters", bg: "linear-gradient(160deg,#EEF4F2,#D9B98A)", image: { src: "/images/home/editorial/skin-ageing.webp", alt: "Portrait showing natural fine lines" } },
   { title: "Laser & Skin Procedures", text: "Discover available laser and energy-based procedures and understand their suitability.", cta: "Explore Laser Treatments", link: "/treatments/laser/", bg: "linear-gradient(160deg,#D5E6E2,#8DB8B0)", image: { src: "/images/home/editorial/laser-procedures.webp", alt: "Laser handpiece resting in its cradle" } },
   { title: "Body Contouring", text: "Learn about non-surgical options for stubborn fat, including cryolipolysis, radiofrequency, ultrasound cavitation, lipolysis injections and double chin reduction, and why individual assessment matters.", cta: "Explore Body Contouring", link: "/treatments/body-contouring/", bg: "linear-gradient(160deg,#F1E4D4,#D2A98F)", image: { src: "/images/home/editorial/body-contouring-equipment.webp", alt: "Body contouring console beside a treatment bed" } },
 ];
@@ -105,7 +105,7 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
  * The portrait is a design mockup: replace it with Dr. Abinayaa RM's approved headshot before publishing.
  */
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinayaa RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinayaa RM and learn about her approach to dermatology consultations.", link: "/doctors/dr-abinayaa-rm", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)" },
+  { name: "Dr. Abinayaa RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinayaa RM and learn about her approach to dermatology consultations.", link: "/doctors/dr-abinayaa-rm", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)", image: { src: "/images/doctors/abinayaa-profile-illustration.webp", alt: "" } },
 ];
 
 /**

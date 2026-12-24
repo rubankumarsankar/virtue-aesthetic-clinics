@@ -18,7 +18,7 @@ export const siteConfig = {
   language: "en-IN",
   title: "Virtue Aesthetic Clinic | Dermatologist in Ambattur, Chennai",
   description:
-    "Consult dermatologists at Virtue Aesthetic Clinic, Ambattur for skin, hair and aesthetic concerns. Explore treatments and book a consultation.",
+    "Consult a dermatologist at Virtue Aesthetic Clinic in Ambattur for skin and hair concerns. Explore treatments and book a consultation.",
   keywords: [
     "skin clinic in Ambattur",
     "dermatologist in Ambattur",

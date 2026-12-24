@@ -4,6 +4,7 @@ import BookButton from "@/components/booking/BookButton";
 import Photo from "@/components/ui/Photo";
 import JsonLd from "@/components/seo/JsonLd";
 import { doctors } from "@/data/home";
+import { drAkshayaa } from "@/data/doctor-akshayaa";
 import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import Words from "@/components/ui/Words";
 import { cx, hb } from "@/components/hub/hb";
@@ -41,12 +42,20 @@ export default function DoctorsPage() {
             Learn who assesses your concern and how treatment decisions are made at Virtue Aesthetic Clinic, Ambattur.
           </p>
         </div>
-        <div className="wrap mt-16 max-[960px]:mt-6">
+        <div className="wrap mt-16 grid gap-6 max-[960px]:mt-6">
           {doctors.map((doctor) => (
             <article key={doctor.name} className="grid grid-cols-[minmax(360px,.82fr)_minmax(0,1.18fr)] overflow-hidden rounded-[34px] bg-white shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[960px]:grid-cols-[minmax(0,1fr)]">
-              <div className="flex min-h-[260px] flex-col items-center justify-center gap-[18px] max-[960px]:hidden [&>span]:font-display [&>span]:text-[clamp(56px,7vw,104px)] [&>span]:font-normal [&>span]:text-[#24504B]" style={{ background: doctor.bg }} aria-hidden="true">
-                <span>{doctor.initials}</span>
-              </div>
+              {doctor.image ? (
+                <figure className="m-0 flex flex-col bg-mint">
+                  <div className="img min-h-[280px] flex-1 max-[960px]:flex-none">
+                    <Photo src={doctor.image.src} alt={doctor.image.alt} sizes="(max-width: 960px) 100vw, 480px" objectPosition="center 35%" />
+                  </div>
+                </figure>
+              ) : (
+                <div className="grid min-h-[260px] place-items-center font-display text-[clamp(56px,7vw,104px)] text-teal max-[960px]:hidden" style={{ background: doctor.bg }} aria-hidden="true">
+                  {doctor.initials}
+                </div>
+              )}
               <div className="flex flex-col items-start justify-center gap-5 p-16 max-[960px]:p-6 [&_.h2]:text-[clamp(44px,5vw,68px)] [&>p]:text-[18px] [&>p]:leading-[1.7] [&>p]:text-muted">
                 <span className="kick">{doctor.role}</span>
                 <h2 className="h2"><Words text={doctor.name} /></h2>
@@ -58,6 +67,11 @@ export default function DoctorsPage() {
               </div>
             </article>
           ))}
+          <article className="rounded-[34px] bg-white p-16 shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[960px]:p-6">
+            <span className="kick">Clinical Cosmetologist</span>
+            <h2 className="h2 mt-2 text-[clamp(36px,5vw,56px)]">{drAkshayaa.name}</h2>
+            <p className="mt-3 text-[18px] text-muted">Cares for cosmetic skin concerns alongside the dermatologist.</p>
+          </article>
         </div>
       </section>
 

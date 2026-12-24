@@ -50,6 +50,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.virtueaestheticclinics.com" }],
+        destination: "https://virtueaestheticclinics.com/:path*",
+        statusCode: 301,
+      },
       // The Laser Hair Removal brief names /laser-hair-removal/; the Laser hub brief and live links use /laser-hair-reduction/.
       { source: "/treatments/laser/laser-hair-removal", destination: "/treatments/laser/laser-hair-reduction", permanent: true },
     ];

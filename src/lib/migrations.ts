@@ -137,6 +137,16 @@ const migrations: Migration[] = [
       }
     },
   },
+  {
+    id: 6,
+    name: "link the featured Skin Boosters card to its treatment page",
+    async up(db) {
+      await db.execute(
+        "UPDATE services SET link = ? WHERE slug = ? AND link IN (?, ?)",
+        ["/treatments/skin-rejuvenation/skin-boosters", "skin-boosters", "/treatments/skin-rejuvenation", "/treatments/skin-rejuvenation/"],
+      );
+    },
+  },
 ];
 
 /** Service image paths from before the images were renamed (used by migration 5). */

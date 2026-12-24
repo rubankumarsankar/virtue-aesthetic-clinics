@@ -43,7 +43,7 @@ export default function AboutPage() {
         <section className={cx("wrap vc-intro pt-10", introButtons)}>
           <Crumbs current="About Us" spacing="about" />
           <span className="vc-label">About Us · Ambattur, Chennai</span>
-          <h1>About <em>Virtue</em><br />Aesthetic Clinic</h1>
+          <h1>About <em>Virtue</em><br /> Aesthetic Clinic</h1>
           <p className="vc-lead">A familiar name, a more careful kind of care.</p>
           <p>Our skin and hair aesthetic clinic in Ambattur, Chennai, opened in March 2025.</p>
           <div className={vcActions("mt-[26px]")}>
