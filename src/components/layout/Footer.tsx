@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { bodyFaceContouring, categories, quickLinks } from "@/data/home";
 
+import EmailText from "@/components/ui/EmailText";
 import SmartLink from "@/components/ui/SmartLink";
 
 // Static on purpose: `new Date()` in a prerendered Server Component breaks Cache Components.
@@ -73,13 +74,18 @@ export default async function Footer() {
             <h2 className={heading}>Contact</h2>
             <span className={info}>{clinic.address}</span>
             {clinic.phone.href ? <a href={clinic.phone.href} className={link}>{clinic.phone.display}</a> : <span className={info}>{clinic.phone.display}</span>}
-            <a href={clinic.emailContact.href} className={link}>{clinic.emailContact.display}</a>
+            <a href={clinic.emailContact.href} className={`${link} max-[960px]:flex-wrap`}>
+              <EmailText value={clinic.emailContact.display} />
+            </a>
             <span className={info}>{clinic.hours}</span>
           </address>
         </div>
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-[rgba(255,255,255,.12)] pt-7 text-[13px] text-mist">
-          <span>© {COPYRIGHT_YEAR} Virtue Aesthetic Clinic. All rights reserved.</span>
+          <span>
+            © {COPYRIGHT_YEAR} Virtue Aesthetic Clinic. All rights reserved. ·{" "}
+            <Link href="/privacy-policy" className="text-mist underline-offset-[3px] hover:text-white">Privacy Policy</Link>
+          </span>
           <span className="foot-credit text-[13px] text-mist">
             Designed &amp; developed by{" "}
             <a href="https://www.virginiabusinesssolutions.in/" target="_blank" rel="noopener" data-track="footer_credit_click" className="no-underline max-[960px]:inline-flex max-[960px]:min-h-11 max-[960px]:items-center">

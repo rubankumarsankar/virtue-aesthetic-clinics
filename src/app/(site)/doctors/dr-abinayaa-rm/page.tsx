@@ -28,7 +28,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = {
   ...pageMetadata({
     path: "/doctors/dr-abinayaa-rm",
-    title: "Dr. Abinayaa RM, Consultant Dermatologist",
+    title: "Dr. Abinayaa RM, Dermatologist",
     description: "Read about Dr. Abinayaa RM’s training, research and approach to skin, hair and scalp consultations in Ambattur.",
   }),
   robots: { index: false, follow: true },

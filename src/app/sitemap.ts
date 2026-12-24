@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [absoluteUrl("/images/home/editorial/aesthetic-services.webp"), absoluteUrl("/images/home/editorial/why-virtue.webp")],
     },
     {
+      url: absoluteUrl("/privacy-policy"),
+      lastModified: new Date("2026-12-24"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: absoluteUrl("/doctors"),
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",

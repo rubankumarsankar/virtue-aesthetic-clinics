@@ -1,16 +1,28 @@
 ﻿"use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
 import Honeypot from "@/components/ui/Honeypot";
 import { submitEnquirySafely } from "@/lib/submit-enquiry";
-import { type EnquiryField, contactConcerns, initialEnquiryState, preferredTimes } from "@/lib/enquiry";
+import {
+  type EnquiryField,
+  contactConcerns,
+  initialEnquiryState,
+  latestPreferredDate,
+  preferredTimes,
+  todayInIndia,
+} from "@/lib/enquiry";
 import { Chip, Consent, Field, FieldError, FormAlert, PhoneInput, SelectInput, TextArea, TextInput, cx, formGrid, successTick } from "@/components/ui/form";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 
 const card = "flex min-w-0 flex-col gap-[22px] rounded-[32px] border border-line bg-[#f7faf9] p-10 max-[960px]:px-[22px] max-[960px]:py-7";
 
+const noSubscription = () => () => {};
+/** Today in India, read in the browser only: the page is prerendered, so a server date would go stale. */
+const useToday = () => useSyncExternalStore(noSubscription, () => todayInIndia(), () => undefined);
+
 export default function EnquiryForm() {
   const [state, formAction, isPending] = useActionState(submitEnquirySafely, initialEnquiryState);
+  const today = useToday();
 
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -84,7 +96,15 @@ export default function EnquiryForm() {
           </SelectInput>
         </Field>
         <Field size="lg" label="Preferred day" error={errors.date} errorId="contact-date-error">
-          <TextInput size="lg" name="date" {...validation("date")} type="date" defaultValue={values.date} />
+          <TextInput
+            size="lg"
+            name="date"
+            {...validation("date")}
+            type="date"
+            min={today}
+            max={today && latestPreferredDate(today)}
+            defaultValue={values.date}
+          />
         </Field>
         <Field size="lg" label="Preferred time" error={errors.time} errorId="contact-time-error">
           <SelectInput size="lg" name="time" {...validation("time")} defaultValue={values.time ?? "Any time"}>
@@ -108,7 +128,8 @@ export default function EnquiryForm() {
 
       <Consent size="lg" name="consent" {...validation("consent")} required defaultChecked={values.consent === "on"}>
         <span>
-          I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.
+          I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.{" "}
+          <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
           {errors.consent && <FieldError id="contact-consent-error">{errors.consent}</FieldError>}
         </span>
       </Consent>

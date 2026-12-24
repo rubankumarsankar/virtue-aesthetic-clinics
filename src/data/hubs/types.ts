@@ -9,6 +9,8 @@ export type HubService = {
   cta: string;
   /** URL slug when it differs from the slugified title (per the internal-linking spec). */
   slug?: string;
+  /** Page title when `${title} in Ambattur` would be too long; the template adds " | Virtue Aesthetic Clinic" (keep the total ≤ 60). */
+  metaTitle?: string;
   alt: string;
   image?: Img;
 };

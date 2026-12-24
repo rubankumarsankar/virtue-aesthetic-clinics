@@ -293,7 +293,8 @@ function BookingFlow({ onClose }: { onClose: () => void }) {
                   </div>
                   <Consent name="consent" required defaultChecked={values.consent === "on"}>
                     <span>
-                      I agree to be contacted by Virtue Aesthetic Clinic about my enquiry.
+                      I agree to Virtue Aesthetic Clinic storing my details and contacting me about my enquiry.{" "}
+                      <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
                       {errors.consent && <FieldError>{errors.consent}</FieldError>}
                     </span>
                   </Consent>

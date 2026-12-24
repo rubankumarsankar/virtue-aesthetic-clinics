@@ -62,7 +62,10 @@ export function normaliseIndianMobile(raw: string): string | null {
 
 const DAY_MS = 86_400_000;
 /** Today in India (the clinic's time zone) as YYYY-MM-DD. */
-const todayInIndia = (now = Date.now()) => new Date(now + 5.5 * 3_600_000).toISOString().slice(0, 10);
+export const todayInIndia = (now = Date.now()) => new Date(now + 5.5 * 3_600_000).toISOString().slice(0, 10);
+/** The last preferred date accepted, one year from `today` (YYYY-MM-DD). */
+export const latestPreferredDate = (today: string) =>
+  new Date(Date.parse(`${today}T00:00:00Z`) + 366 * DAY_MS).toISOString().slice(0, 10);
 
 /**
  * A preferred date must be a real calendar day (no 31 February), from today in India up to one year ahead.
@@ -75,9 +78,9 @@ export function checkPreferredDate(value: string, now = Date.now()): string | nu
   const t = Date.UTC(y, mo - 1, d);
   const back = new Date(t);
   if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return "Please choose a valid date.";
-  const today = Date.parse(`${todayInIndia(now)}T00:00:00Z`);
-  if (t < today) return "Please choose today or a later date.";
-  if (t > today + 366 * DAY_MS) return "Please choose a date within the next year.";
+  const today = todayInIndia(now);
+  if (t < Date.parse(`${today}T00:00:00Z`)) return "Please choose today or a later date.";
+  if (t > Date.parse(`${latestPreferredDate(today)}T00:00:00Z`)) return "Please choose a date within the next year.";
   return null;
 }
 

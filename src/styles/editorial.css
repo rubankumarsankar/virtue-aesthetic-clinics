@@ -35,6 +35,14 @@
 .vc-editorial .vc-prose p:first-of-type{margin-top:22px}
 .vc-editorial .vc-section h2{font-size:50px;line-height:1.04;margin-bottom:22px}
 .vc-about .vc-prose h2{font-size:52px;line-height:1.05;margin-top:22px}
+/* policy pages: long reading, so quieter section headings and real lists */
+.vc-policy .vc-prose{font-size:18px}
+.vc-policy .vc-prose h2{font-size:clamp(26px,2.6vw,32px);line-height:1.2;margin:64px 0 0}
+.vc-policy .vc-prose h2:first-child{margin-top:0}
+.vc-policy .vc-prose :is(p,ul){margin-top:16px}
+.vc-policy .vc-prose ul{padding-left:1.15em;list-style:disc}
+.vc-policy .vc-prose li+li{margin-top:6px}
+.vc-policy .vc-prose li::marker{color:var(--gold)}
 
 /* FAQs and info lists */
 .vc-faq dt{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.035em;color:var(--ink)}

@@ -193,7 +193,7 @@ export const quickLinks = [
   { label: "About Us", link: "/about" },
   { label: "Our Doctors", link: "/doctors" },
   ...(PATIENT_STORIES_PUBLISHED ? [{ label: "Patient Stories", link: "/#stories" }] : []),
-  { label: "FAQs", link: "/#" },
-  { label: "Learn", link: "/#" },
+  { label: "FAQs", link: "/#faqs" },
+  { label: "Learn", link: "/#blogs" },
   { label: "Contact", link: "/contact" },
 ];

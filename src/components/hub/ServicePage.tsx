@@ -79,7 +79,7 @@ export function serviceMetadata(hub: HubContent, slug: string): Metadata {
   const meta = findServiceDetail(hub.path, slug)?.meta;
   if (meta) return detailMetadata(meta, `${hub.path}/${slug}`);
   return pageMetadata({
-    title: `${s.title} in Ambattur`,
+    title: s.metaTitle ?? `${s.title} in Ambattur`,
     description: truncate(clean(s.text)),
     path: `${hub.path}/${slug}`,
   });

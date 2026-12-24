@@ -1,6 +1,7 @@
 import { publicClinic } from "@/lib/settings";
 ﻿
 import Button from "@/components/ui/Button";
+import EmailText from "@/components/ui/EmailText";
 import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Crumbs, Title, cx, vcGrid, vcMint, vcSection } from "@/components/ui/ClinicPage";
 
@@ -56,7 +57,7 @@ export default async function ContactHero() {
           </a>
           <a href={emailContact.href} className={linkCard}>
             <i className={icon}><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></i>
-            <small>Email</small><strong>{emailContact.display}</strong>
+            <small>Email</small><strong><EmailText value={emailContact.display} /></strong>
           </a>
         </div>
       </div>
