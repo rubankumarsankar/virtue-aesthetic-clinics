@@ -11,7 +11,7 @@ const oneColumn = "max-[960px]:grid-cols-[minmax(0,1fr)]";
 
 export const hb = {
   crumbs:
-    "flex flex-wrap gap-1.5 text-[14px] text-[#5F7471] [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center [&_a]:text-[#5F7471] [&_a]:underline-offset-[3px] [&_[aria-current]]:font-medium [&_[aria-current]]:text-ink",
+    "flex flex-wrap items-center gap-1.5 text-[14px] text-[#5F7471] [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center [&_a]:text-[#5F7471] [&_a]:underline-offset-[3px] [&_[aria-current]]:font-medium [&_[aria-current]]:text-ink",
   lead: "flex flex-col gap-[18px] text-[18px] leading-[1.75] text-muted [&>p:first-child]:font-medium [&>p:first-child]:text-ink",
 
   grid3: "grid grid-cols-3 gap-5 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1",

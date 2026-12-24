@@ -84,7 +84,7 @@ export default async function Footer() {
         <div className="flex flex-wrap justify-between gap-4 border-t border-[rgba(255,255,255,.12)] pt-7 text-[13px] text-mist">
           <span>
             © {COPYRIGHT_YEAR} Virtue Aesthetic Clinic. All rights reserved. ·{" "}
-            <Link href="/privacy-policy" className="text-mist underline-offset-[3px] hover:text-white">Privacy Policy</Link>
+            <Link href="/privacy-policy" className="text-mist underline-offset-[3px] hover:text-white max-[960px]:inline-flex max-[960px]:min-h-11 max-[960px]:items-center">Privacy Policy</Link>
           </span>
           <span className="foot-credit text-[13px] text-mist">
             Designed &amp; developed by{" "}
