@@ -28,6 +28,7 @@ const body = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: { google: "dytwSQk397kFoSnhfXAQDmecek53N_6Z01IZi6F8x2U" },
   title: {
     default: siteConfig.title,
     template: "%s | Virtue Aesthetic Clinic",
