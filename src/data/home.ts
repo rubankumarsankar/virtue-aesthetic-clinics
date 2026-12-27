@@ -1,4 +1,5 @@
 import { clinic } from "./site";
+import { drAkshayaaListing } from "./doctor-akshayaa";
 
 export type Category = {
   n: number;
@@ -104,8 +105,23 @@ export const whys: { n: number; title: string; text: string; image?: ImageRef }[
  * Dr. Jaitilak M. A. is held back until the clinic confirms he is still at the clinic.
  * The portrait is a design mockup: replace it with Dr. Abinayaa RM's approved headshot before publishing.
  */
+export const drAbinayaa: Doctor = {
+  name: "Dr. Abinayaa RM",
+  initials: "AR",
+  role: "Consultant Dermatologist",
+  text: "Meet Dr. Abinayaa RM and learn about her approach to dermatology consultations.",
+  link: "/doctors/dr-abinayaa-rm",
+  bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)",
+  image: { src: "/images/doctors/abinayaa-profile-illustration.webp", alt: "" },
+};
+
 export const doctors: Doctor[] = [
-  { name: "Dr. Abinayaa RM", initials: "AR", role: "Consultant Dermatologist", text: "Meet Dr. Abinayaa RM and learn about her approach to dermatology consultations.", link: "/doctors/dr-abinayaa-rm", bg: "linear-gradient(160deg,#DCE9E6,#B9D3CD)", image: { src: "/images/doctors/abinayaa-profile-illustration.webp", alt: "" } },
+  drAbinayaa,
+  {
+    ...drAkshayaaListing,
+    initials: "AJ",
+    bg: "linear-gradient(160deg,#F1E4D4,#E2C3A3)",
+  },
 ];
 
 /**

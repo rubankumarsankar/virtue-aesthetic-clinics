@@ -33,7 +33,7 @@ export default function Doctors() {
               <h3 style={{ fontSize: 40, lineHeight: 1.08 }}>{d.name}</h3>
               <p style={{ fontSize: 15, lineHeight: 1.65, color: "#4A5F5C" }}>{d.text}</p>
               <div style={{ paddingTop: 6 }}>
-                <Button href={d.link}>View Doctor Profile</Button>
+                <Button href={d.link}>View Doctor Profile<span className="sr-only"> for {d.name}</span></Button>
               </div>
             </div>
           ))}

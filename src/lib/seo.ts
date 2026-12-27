@@ -42,6 +42,7 @@ export const liveRoutes = new Set([
   "/contact",
   "/about",
   "/doctors",
+  ...doctors.map((doctor) => doctor.link),
   "/treatments",
   "/treatments/skin",
   "/treatments/hair",
@@ -124,7 +125,7 @@ export function clinicSchema(services: readonly PublicService[], clinic: typeof 
         url: liveUrl(c.link),
       })),
     },
-    employee: doctors.map((d) => ({ "@id": ids.doctor(slugOf(d.link)) })),
+    employee: doctors.map((d) => ({ "@id": doctorId(d.link) })),
     sameAs: [...Object.values(clinic.social).filter(Boolean), ...clinic.sameAs],
   });
 }
@@ -140,11 +141,13 @@ export function websiteSchema(): Thing {
   };
 }
 
+export const doctorId = (path: string) => ids.doctor(slugOf(path));
+
 export function doctorSchemas(): Thing[] {
   return doctors.map((d) =>
     compact({
       "@type": "Person",
-      "@id": ids.doctor(slugOf(d.link)),
+      "@id": doctorId(d.link),
       name: d.name,
       jobTitle: d.role,
       knowsAbout: d.role.toLowerCase().includes("dermatolog") ? ["Dermatology", "Aesthetic medicine"] : undefined,

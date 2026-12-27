@@ -59,7 +59,7 @@ export function Title({ label, children }: { label: string; children: ReactNode 
   );
 }
 
-export function Questions({ title, items }: { title: string; items: readonly { q: string; a: string }[] }) {
+export function Questions({ title, items }: { title: string; items: readonly { q: string; a: ReactNode }[] }) {
   return (
     <section className="wrap vc-section vc-questions scroll-mt-20 pt-[90px] pb-[110px] max-[960px]:py-16">
       <Title label="FAQs">{title}</Title>

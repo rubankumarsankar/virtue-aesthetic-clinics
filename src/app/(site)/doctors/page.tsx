@@ -4,7 +4,6 @@ import BookButton from "@/components/booking/BookButton";
 import Photo from "@/components/ui/Photo";
 import JsonLd from "@/components/seo/JsonLd";
 import { doctors } from "@/data/home";
-import { drAkshayaa } from "@/data/doctor-akshayaa";
 import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import Words from "@/components/ui/Words";
 import { cx, hb } from "@/components/hub/hb";
@@ -44,11 +43,11 @@ export default function DoctorsPage() {
         </div>
         <div className="wrap mt-16 grid gap-6 max-[960px]:mt-6">
           {doctors.map((doctor) => (
-            <article key={doctor.name} className="grid grid-cols-[minmax(360px,.82fr)_minmax(0,1.18fr)] overflow-hidden rounded-[34px] bg-white shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[960px]:grid-cols-[minmax(0,1fr)]">
+            <article key={doctor.name} className="grid grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] overflow-hidden rounded-[34px] bg-white shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[700px]:grid-cols-[minmax(0,1fr)]">
               {doctor.image ? (
                 <figure className="m-0 flex flex-col bg-mint">
-                  <div className="img min-h-[280px] flex-1 max-[960px]:flex-none">
-                    <Photo src={doctor.image.src} alt={doctor.image.alt} sizes="(max-width: 960px) 100vw, 480px" objectPosition="center 35%" />
+                  <div className="img min-h-[280px] flex-1 max-[700px]:aspect-[3/2] max-[700px]:flex-none">
+                    <Photo src={doctor.image.src} alt={doctor.image.alt} sizes="(max-width: 700px) 100vw, (max-width: 1280px) 41vw, 500px" objectPosition="center 42%" />
                   </div>
                 </figure>
               ) : (
@@ -62,16 +61,11 @@ export default function DoctorsPage() {
                 <p>{doctor.text}</p>
                 <div className="flex flex-wrap gap-3 pt-1.5 max-[640px]:w-full max-[640px]:[&_.btn]:w-full">
                   <BookButton trackLocation="doctors_page" />
-                  <Link href={doctor.link} className="btn b2 plain">View Doctor Profile</Link>
+                  <Link href={doctor.link} className="btn b2 plain">View Doctor Profile<span className="sr-only"> for {doctor.name}</span></Link>
                 </div>
               </div>
             </article>
           ))}
-          <article className="rounded-[34px] bg-white p-16 shadow-[0_30px_70px_-52px_rgba(23,53,50,.65)] max-[960px]:p-6">
-            <span className="kick">Clinical Cosmetologist</span>
-            <h2 className="h2 mt-2 text-[clamp(36px,5vw,56px)]">{drAkshayaa.name}</h2>
-            <p className="mt-3 text-[18px] text-muted">Cares for cosmetic skin concerns alongside the dermatologist.</p>
-          </article>
         </div>
       </section>
 

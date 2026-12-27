@@ -1,230 +1,194 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import BookButton from "@/components/booking/BookButton";
-import HubCta from "@/components/hub/HubCta";
-import { Tbc } from "@/components/hub/Tbc";
 import JsonLd from "@/components/seo/JsonLd";
-import { CheckIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { DR_AKSHAYAA_APPROVED, DR_AKSHAYAA_PATH, drAkshayaa as d } from "@/data/doctor-akshayaa";
-import { serviceIndex } from "@/data/hubs";
+import ClinicEditorial from "@/components/ui/ClinicEditorial";
+import { Closing, Crumbs, Questions, Title, cx, introButtons, vcActions, vcGrid, vcMint, vcSection } from "@/components/ui/ClinicPage";
+import { DR_AKSHAYAA_APPROVED, DR_AKSHAYAA_PATH, drAkshayaa as doctor } from "@/data/doctor-akshayaa";
+import { drAbinayaa } from "@/data/home";
+import { hrefForService } from "@/data/hubs";
 import { clinic } from "@/data/site";
-import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
-import Words from "@/components/ui/Words";
-import { cx, sd, table } from "@/components/hub/sd";
-import { hb } from "@/components/hub/hb";
-
-const portrait = "relative aspect-[4/5] overflow-hidden rounded-[220px_220px_32px_32px] bg-mint shadow-[0_40px_80px_-40px_rgba(23,53,50,.5)]";
-const listLink = "[&_a]:underline [&_a]:decoration-[1.5px] [&_a]:underline-offset-4";
-/** Ticked treatment cards: light ones link in ink with a gold underline, the dark one in sand. */
-const yesList = cx("p-7", listLink, "[&_a]:text-inherit [&_a]:decoration-gold [&_a:hover]:text-teal");
-const noList = cx(listLink, "[&_a]:text-[#E9D3A8] [&_a]:decoration-[rgba(233,211,168,.5)] [&_li_span]:text-white");
+import { absoluteUrl, breadcrumbSchema, doctorId, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: d.meta.title, description: d.meta.description, path: DR_AKSHAYAA_PATH, absoluteTitle: true }),
-  // Not published until Dr. Akshayaa JC approves the final text.
+  ...pageMetadata({ ...doctor.meta, path: DR_AKSHAYAA_PATH, absoluteTitle: true }),
   ...(!DR_AKSHAYAA_APPROVED && { robots: { index: false, follow: true } }),
 };
 
-const head = (kicker: string, title: string, text?: string) => (
-  <div className={cx(sd.head, "rv")}>
-    <span className="kick">{kicker}</span>
-    <h2 className="h2"><Words text={title} /></h2>
-    {text && <p className={sd.sub}>{text}</p>}
-  </div>
+const personId = doctorId(DR_AKSHAYAA_PATH);
+const profile = graph(
+  {
+    ...webPageSchema({ path: DR_AKSHAYAA_PATH, name: doctor.meta.title, description: doctor.meta.description, type: "ProfilePage" }),
+    mainEntity: { "@id": personId },
+  },
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Our Doctors", path: "/doctors" },
+    { name: doctor.name, path: DR_AKSHAYAA_PATH },
+  ]),
+  {
+    "@type": "Person",
+    "@id": personId,
+    name: doctor.name,
+    jobTitle: doctor.role,
+    identifier: { "@type": "PropertyValue", propertyID: "Dental registration number", value: doctor.registration },
+    hasCredential: doctor.qualifications.map(([name]) => ({ "@type": "EducationalOccupationalCredential", name })),
+    alumniOf: { "@type": "CollegeOrUniversity", name: doctor.college },
+    knowsLanguage: doctor.languages,
+    worksFor: { "@type": "MedicalClinic", "@id": absoluteUrl("/#clinic"), name: clinic.name },
+    url: absoluteUrl(DR_AKSHAYAA_PATH),
+  },
 );
 
-/** Ticked list of treatments, each linked to its page when one exists. */
-function TreatmentList({ items, dark = false }: { items: [string, string?][]; dark?: boolean }) {
+const dermatologist = <Link href={drAbinayaa.link}>{drAbinayaa.name}</Link>;
+const questions = [
+  {
+    q: "Is Dr. Akshayaa JC a dermatologist?",
+    a: <>No. Dr. Akshayaa JC is a dentist (BDS) trained in clinical cosmetology. The clinic’s dermatologist, {dermatologist}, manages skin, hair and scalp conditions that need medical treatment.</>,
+  },
+  {
+    q: "What does a clinical cosmetologist do?",
+    a: "A clinical cosmetologist helps with cosmetic concerns such as tanning and dullness, advises on skin care and works alongside a dermatologist who treats medical skin conditions.",
+  },
+  { q: "Which languages does Dr. Akshayaa JC speak?", a: "She consults in Tamil, English and Telugu." },
+  {
+    q: "When will I be referred to the dermatologist?",
+    a: "If you have severe acne, a scalp infection, psoriasis, an itchy or red rash, warts or an unusual mole, Dr. Akshayaa will refer you to the dermatologist first.",
+  },
+  { q: "What should I bring to my consultation?", a: "Bring your current medicines, previous prescriptions and any recent test reports." },
+];
+
+const consultation = [
+  ["Languages", doctor.languages.join(", ")],
+  ["Consultation hours", doctor.hours],
+  ["Online consultations", "Not available yet"],
+  ["What to bring", doctor.bring],
+];
+
+function Details({ rows }: { rows: string[][] }) {
   return (
-    <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-      {items.map(([title, note]) => {
-        const href = serviceIndex[title];
-        return (
-          <li key={title} className={cx("flex items-start gap-3.5 text-[16px] leading-[1.55]", dark && "text-[#E6EFED]")}>
-            <span className={cx("-mt-0.5 grid size-[30px] flex-none place-items-center rounded-full", dark ? "bg-gold text-ink" : "bg-teal text-white")}>
-              <CheckIcon size={16} />
-            </span>
-            <span>
-              {href ? <Link href={href}>{title}</Link> : title}
-              {note && ` ${note}`}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <dl className="vc-faq vc-info m-0 overflow-hidden rounded-[28px] border border-line bg-white">
+      {rows.map(([label, value]) => (
+        <div key={label} className="grid grid-cols-[2fr_3fr] gap-6 border-line px-6 py-5 [&+div]:border-t max-[640px]:grid-cols-1 max-[640px]:gap-2">
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 export default function DrAkshayaaPage() {
   return (
-    <>
-      <JsonLd
-        data={graph(
-          webPageSchema({ path: DR_AKSHAYAA_PATH, name: d.meta.title, description: d.meta.description, type: "ProfilePage" }),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: d.name, path: DR_AKSHAYAA_PATH },
-          ]),
-          {
-            // BDS, not a medical degree: Person only, never Physician.
-            "@type": "Person",
-            "@id": absoluteUrl(`${DR_AKSHAYAA_PATH}#person`),
-            name: d.name,
-            jobTitle: d.jobTitle,
-            alumniOf: { "@type": "CollegeOrUniversity", name: d.alumniOf },
-            knowsLanguage: d.languages,
-            worksFor: { "@id": absoluteUrl("/#clinic") },
-            url: absoluteUrl(DR_AKSHAYAA_PATH),
-          },
-        )}
-      />
+    <ClinicEditorial page="doctor">
+      <JsonLd data={profile} />
+      <section className={cx("wrap vc-intro pt-10", introButtons)}>
+        <Crumbs current={doctor.name} doctor />
+        <div className={cx("vc-profile items-center pb-20 max-[960px]:pb-16", vcGrid("grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)]"))}>
+          <div>
+            <span className="vc-label">Virtue Aesthetic Clinic, Ambattur</span>
+            <h1>Dr. <em>Akshayaa</em> JC <span>– {doctor.role}</span></h1>
+            <p className="text-ink">BDS · Certificate in Clinical Cosmetology · Reg. No. {doctor.registration}</p>
+            <p>Dr. Akshayaa works alongside our dermatologist to help with cosmetic skin concerns.</p>
+            <div className={cx(vcActions(), "max-[640px]:[&_.btn]:w-full")}>
+              <BookButton trackLocation="doctor_profile" />
+              <a className="btn b2 plain" href={clinic.whatsapp.href}>Ask a Question on WhatsApp</a>
+            </div>
+          </div>
+          <div className="vc-arch relative aspect-[4/5] w-full rounded-[50%_50%_32px_32px/40%_40%_32px_32px] bg-mint shadow-[0_40px_80px_-40px_#17353280] max-[960px]:mx-auto max-[960px]:max-w-[330px] max-[640px]:max-w-[260px]">
+            <Image src={doctor.image.src} alt={doctor.image.alt} fill sizes="(max-width: 640px) 260px, (max-width: 960px) 330px, 440px" className="rounded-[inherit] object-cover" />
+            <div className="absolute bottom-8 -left-6 grid gap-1 rounded-[20px] bg-white px-5 py-4 text-sm shadow-[0_16px_40px_-24px_#17353280] max-[640px]:bottom-3 max-[640px]:-left-3">
+              <small>Consults in</small>
+              <strong>{doctor.languages.join(" · ")}</strong>
+              {doctor.hours}
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* HERO */}
-      <section className="sec" style={{ paddingBlock: "40px 80px" }}>
-        <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <nav aria-label="Breadcrumb" className={cx("f1", hb.crumbs)}>
-            <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/doctors">Our Doctors</Link> <span aria-hidden="true">/</span>{" "}
-            <span aria-current="page">{d.name}</span>
-          </nav>
-          <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] items-center gap-14 max-[960px]:grid-cols-[minmax(0,1fr)]">
-            <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-              <span className="kick f1">Doctor profile · Virtue Aesthetic Clinic, Ambattur</span>
-              <h1 className="h1" style={{ fontSize: "clamp(48px, 6.4vw, 92px)", lineHeight: 0.98 }}>
-                <span className="w">
-                  <span>Dr.</span>
-                </span>{" "}
-                <span className="w">
-                  <span style={{ animationDelay: ".08s", fontStyle: "italic", color: "#316863" }}>Akshayaa</span>
-                </span>{" "}
-                <span className="w">
-                  <span style={{ animationDelay: ".16s" }}>JC</span>
-                </span>
-              </h1>
-              <p className="f2" style={{ fontSize: 22, lineHeight: 1.45 }}>
-                <Tbc text={d.title} />
-              </p>
-              <p className="f2" style={{ fontSize: 17, lineHeight: 1.7, color: "#4A5F5C", maxWidth: 620 }}>
-                {d.summary}
-              </p>
-              <div className="f2" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                {d.badges.map((b) => (
-                  <span key={b} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[14px] text-ink">
-                    <CheckIcon size={16} />
-                    {b}
-                  </span>
+      <section className={cx(vcMint, vcSection())}>
+        <div className={cx("wrap vc-summary", vcGrid())}>
+          <h2>Dr. Akshayaa JC at a Glance</h2>
+          <div>
+            <p>Dr. Akshayaa JC is a clinical cosmetologist and aesthetic trainer at Virtue Aesthetic Clinic in Ambattur, Chennai. She holds a BDS degree from {doctor.college}.</p>
+            <p>She has practised cosmetology since 2020 and joined Virtue in September 2026. She works alongside consultant dermatologist {dermatologist} and consults in Tamil, English and Telugu.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={cx("wrap", vcSection(), vcGrid())}>
+        <div>
+          <Title label="Training">Qualifications and Registration</Title>
+        </div>
+        <Details rows={[...doctor.qualifications, ["Dental registration", `Reg. No. ${doctor.registration}`]]} />
+      </section>
+
+      <section className={cx(vcSection(), vcMint)}>
+        <div className={cx("wrap", vcGrid())}>
+          <div>
+            <h2>Experience</h2>
+            <p>Dr. Akshayaa also provides dental and cosmetology consultations outside Virtue.</p>
+          </div>
+          <Details rows={doctor.experience} />
+        </div>
+      </section>
+
+      <section className={cx("wrap", vcSection(), vcGrid())}>
+        <div>
+          <Title label="Cosmetic skin care">Skin Concerns Dr. Akshayaa Helps With</Title>
+          <p>Patients most often see Dr. Akshayaa for cosmetic skin concerns. When a skin or scalp condition needs medical treatment, the dermatologist leads your care.</p>
+        </div>
+        <ul className="m-0 list-none p-0">
+          {doctor.concerns.map(({ title, treatments }) => (
+            <li key={title} className="border-b border-line py-5">
+              <h3>{title}</h3>
+              <div className="mt-2 flex flex-wrap gap-x-5">
+                {treatments.map((treatment) => (
+                  <Link key={treatment} className="py-2 text-base underline" href={hrefForService(treatment)}>{treatment}</Link>
                 ))}
               </div>
-              <div className="f2" style={{ display: "flex", flexWrap: "wrap", gap: 12, paddingTop: 6 }}>
-                <BookButton trackLocation="doctor_profile">Book a Consultation</BookButton>
-                <a className="btn b2" href={clinic.whatsapp.href ?? "/contact"}>
-                  Ask a Question on WhatsApp{" "}
-                  <span className="bi">
-                    <WhatsAppIcon size={16} />
-                  </span>
-                </a>
-              </div>
-            </div>
-            <figure className="f2 m-0 max-[960px]:mx-auto max-[960px]:w-full max-[960px]:max-w-[420px]">
-              <div className="relative">
-                <div className={portrait}>
-                  <Image
-                    src={d.portrait ?? "/images/doctors/akshayaa-profile-illustration.webp"}
-                    alt={d.portrait ? d.name : ""}
-                    fill
-                    sizes="(max-width: 460px) 100vw, (max-width: 960px) 420px, 480px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute bottom-8 -left-6 flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4 text-ink shadow-[0_20px_40px_-20px_rgba(23,53,50,.4)] max-[960px]:left-3">
-                  <span className="font-body text-[12px] leading-none font-bold tracking-[.12em] text-[#8A6A48] uppercase">Consults in</span>
-                  <span style={{ fontSize: 16, fontWeight: 600 }}>{d.languages.join(" · ")}</span>
-                  <span style={{ fontSize: 14, color: "#4A5F5C" }}>
-                    <Tbc text={d.hours} />
-                  </span>
-                </div>
-              </div>
-            </figure>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* APPROACH */}
-      <section className={cx("sec", sd.mist)} style={{ paddingBlock: 100 }}>
-        <div className={cx("wrap", sd.side)}>
-          <div className={cx(sd.sticky, sd.head, "rv")}>
-            <span className="kick">In her words</span>
-            <h2 className="h2"><Words text="How Dr. Akshayaa Plans Your Treatment" /></h2>
-            <p className={sd.sub}>{d.quote}</p>
+      <section className={cx(vcSection(), vcMint)}>
+        <div className={cx("wrap", vcGrid())}>
+          <div>
+            <Title label="Her approach">How Dr. Akshayaa Works</Title>
+            {DR_AKSHAYAA_APPROVED && (
+              <>
+                <h3>Why she chose cosmetology</h3>
+                <blockquote className="mx-0 italic">“Helping people with their cosmetic concerns gives me immense happiness, because it helps them feel more confident.”</blockquote>
+              </>
+            )}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {d.approach.map((a) => (
-              <div key={a.title} className={cx(sd.cause, "rv")}>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingTop: 6 }}>
-                  <h3 style={{ fontSize: 19, fontWeight: 600 }}>{a.title}</h3>
-                  <p style={{ fontSize: 16, lineHeight: 1.6, color: "#4A5F5C", paddingTop: 0 }}>{a.text}</p>
-                </div>
+          <div className="grid gap-7 [&_h3]:mb-2">
+            {doctor.approach.map(({ title, text }) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TREATMENTS */}
-      <section className="sec" style={{ paddingBlock: 100 }}>
-        <div className={cx("wrap", sd.stack)}>
-          {head(
-            "At Virtue",
-            "Treatments Dr. Akshayaa Provides",
-            "She assesses, plans and performs the treatments below. Skin infections and skin diseases are treated under the dermatologist's supervision.",
-          )}
-          <div className={sd.grid(2)}>
-            {d.performs.map((g) => (
-              <div key={g.group} className={cx("rv flex flex-col gap-4 rounded-[28px] bg-white shadow-[inset_0_0_0_1.5px_var(--mint-2)]", yesList)}>
-                <span className="kick">{g.group}</span>
-                <TreatmentList items={g.items} />
-              </div>
-            ))}
-          </div>
-          <div className={cx("rv grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-center gap-8 rounded-[28px] bg-ink p-9 text-white max-[960px]:grid-cols-[minmax(0,1fr)]", noList)}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <span className="kick" style={{ color: "#D9B98A" }}>
-                Assessment and planning
-              </span>
-              <h3 style={{ fontSize: 30, lineHeight: 1.1, fontWeight: 600 }}>Treatments she plans, performed by another clinician</h3>
+            <div>
+              <h3>Aftercare she gives most often</h3>
+              <ul className="m-0 grid gap-2 pl-5 text-[17px]">
+                {doctor.aftercare.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </div>
-            <TreatmentList items={d.plans} dark />
           </div>
         </div>
       </section>
 
-      {/* CREDENTIALS */}
-      <section className={cx("sec", sd.mist)} style={{ paddingBlock: 100 }}>
-        <div className={cx("wrap", sd.side)}>
-          <div className={cx(sd.sticky, sd.head, "rv")}>
-            <span className="kick">Qualifications</span>
-            <h2 className="h2"><Words text="Education, Training and Experience" /></h2>
-          </div>
-          <div className="rv">
-            <table className={table.table}>
-              <tbody className={table.body}>
-                {d.credentials.map(([k, v]) => (
-                  <tr key={k} className={table.row}>
-                    <td data-label={k} className={cx(table.td, k !== "" && table.label)} style={{ width: "34%" }}>
-                      {k}
-                    </td>
-                    <td className={table.td}>
-                      <Tbc text={v} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <section className={cx("wrap", vcSection("pt-[100px] max-[960px]:pt-16"), vcGrid())}>
+        <h2>Consultation Details</h2>
+        <Details rows={consultation} />
       </section>
-
-      <HubCta title={d.cta.title} text={d.cta.text} bookLabel="Book a Consultation" />
-    </>
+      <Questions title="Frequently Asked Questions About Dr. Akshayaa JC" items={questions} />
+      <Closing title="Book a Consultation in Ambattur" doctor>
+        Tell us your skin concern. We’ll assess your skin first. If you need medical treatment, the dermatologist will lead your care.
+      </Closing>
+    </ClinicEditorial>
   );
 }

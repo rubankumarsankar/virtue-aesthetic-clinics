@@ -1,67 +1,67 @@
-/**
- * Doctor profile: /doctors/dr-akshayaa-jc (design: DrAkshayaa, 16 Dec 2026).
- * Held back (noindex, out of the sitemap, not linked from treatment pages) until Dr. Akshayaa JC approves the text.
- * No testimonials, patient photos, before-and-after images, success rates or patient numbers (NMC Guidelines).
- * Her degree is BDS: never mark her up as a Physician or a dermatologist.
- */
-export const DR_AKSHAYAA_PATH = "/doctors/dr-akshayaa-jc";
+/** Keep the profile out of search until the clinic verifies credentials, scope and consent. */
 export const DR_AKSHAYAA_APPROVED = false;
-/** Set to `/images/brand/doctors/dr-akshayaa-jc.webp` after the approved portrait is supplied. */
+export const DR_AKSHAYAA_PATH = "/doctors/dr-akshayaa-jc";
+/** Replace only with a clinic-approved portrait. */
 export const DR_AKSHAYAA_PORTRAIT: string | undefined = undefined;
 
-/** A treatment she provides: service title (linked when it has a page), plus an optional note after it. */
-type Treatment = [title: string, note?: string];
+const name = "Dr. Akshayaa JC";
+const college = "Asan Memorial Dental College & Hospital";
+
+export const drAkshayaaListing = {
+  name,
+  role: "Clinical Cosmetologist & Aesthetic Trainer",
+  image: DR_AKSHAYAA_PORTRAIT
+    ? { src: DR_AKSHAYAA_PORTRAIT, alt: `${name}, clinical cosmetologist` }
+    : { src: "/images/doctors/akshayaa-profile-illustration.webp", alt: "" },
+  link: DR_AKSHAYAA_PATH,
+  text: "Dr. Akshayaa works alongside our dermatologist to help with tanning, uneven skin tone and marks left after acne.",
+};
 
 export const drAkshayaa = {
-  name: "Dr. Akshayaa JC",
-  portrait: DR_AKSHAYAA_PORTRAIT,
+  ...drAkshayaaListing,
   meta: {
-    title: "Dr. Akshayaa JC | Aesthetic Doctor in Ambattur",
-    description: "Dr. Akshayaa JC (BDS) at Virtue Aesthetic Clinic, Ambattur: training in clinical cosmetology and facial aesthetics, how she plans treatment and the treatments she provides.",
+    title: "Dr. Akshayaa JC | Clinical Cosmetologist in Ambattur",
+    description: "View Dr. Akshayaa JC's qualifications, dental registration, cosmetology training and experience as a clinical cosmetologist in Ambattur.",
   },
-  jobTitle: "Aesthetic Doctor and Clinical Trainer",
-  title: "Aesthetic Doctor and Clinical Trainer",
-  summary: "BDS, with certified training in clinical cosmetology and facial aesthetics. Practising cosmetology since 2020 and at Virtue since September 2026.",
-  badges: ["BDS", "Certificate in Clinical Cosmetology (NCVTE India)", "Board certified in Facial Aesthetics (IEBDAC)", "Practising since 2020"],
-  languages: ["Tamil", "English", "Telugu"],
-  hours: "10:30 am – 7 pm",
-  alumniOf: "Asan Memorial Dental College & Hospital",
-  quote: "\u201cHelping people address a cosmetic concern, and seeing their confidence grow, is why I chose cosmetology.\u201d",
-  approach: [
-    { title: "A full assessment first", text: "Every plan starts with your history and an examination, followed by a skin test or trichoscopy where needed, a diagnosis, and then a treatment plan." },
-    { title: "Care planned for Indian skin", text: "Peel strength and laser settings are chosen with brown skin in mind, with a close eye on the risk of post-inflammatory pigmentation, and sun protection is part of every plan." },
-    { title: "When she refers you to the dermatologist", text: "Nodular or cystic acne, scalp conditions such as tinea or psoriasis, skin irritation, redness or itching, lichenoid pigmentation, viral warts and suspicious moles are seen by the dermatologist, Dr. Abinaya RM, first." },
-    { title: "Aftercare she gives most often", text: "Strict sun protection, protecting the skin barrier, avoiding active ingredients unless advised, and keeping to review visits or online check-ins." },
+  registration: "25513",
+  college,
+  qualifications: [
+    ["BDS (Bachelor of Dental Surgery)", college],
+    ["Certificate in Clinical Cosmetology", "NCVTE, India"],
+    ["Certificate in Facial Aesthetics", "IEBDAC (International Education Board, Department of Aesthetics and Cosmetology)"],
+    ["Master course in micropigmentation and semi-permanent make-up", "Aesthetics Accreditation International, Arizona, USA"],
   ],
-  performs: [
-    { group: "Skin & Dermatology", items: [["Acne Treatment"], ["Acne Scar Treatment"], ["Pigmentation Treatment"], ["Melasma Treatment"], ["Scar Revision"], ["Wart & Skin Tag Removal"], ["Tan Removal"], ["Stretch Mark Treatment"]] as Treatment[] },
-    { group: "Hair & Scalp", items: [["Hair Fall & Hair Loss Treatment"], ["PRP Hair Treatment"], ["Hair Boosters (Mesotherapy & Exosomes)"]] as Treatment[] },
-    { group: "Laser & Energy-Based", items: [["Laser Hair Removal"], ["CO2 Laser Treatment"], ["Pico Laser Treatment"], ["Carbon Laser Treatment"], ["Laser Tattoo Removal"], ["HIFU Treatment"], ["RF Skin Tightening"], ["RF Microneedling (MNRF)"]] as Treatment[] },
+  experience: [
+    ["Virtue Aesthetic Clinic, Ambattur", "Clinical Cosmetologist & Aesthetic Trainer since September 2026"],
+    ["VCare", "Cosmetologist and Clinical Trainer"],
+    ["Selftune", "Clinical Cosmetology Consultant"],
+  ],
+  concerns: [
+    { title: "Sun tan and uneven tone", treatments: ["Tan Removal"] },
+    { title: "Dull, tired-looking skin", treatments: ["Facial Treatments"] },
+    { title: "Skin care during acne treatment and marks left after acne", treatments: ["Acne Treatment", "Pigmentation Treatment"] },
+    { title: "Early signs of sagging", treatments: ["Skin Tightening & Lifting"] },
+  ],
+  approach: [
     {
-      group: "Skin Rejuvenation & Aesthetics",
-      items: [
-        ["Chemical Peel Treatment"], ["PRP Facial Treatment"], ["Botox (Anti-Wrinkle Injections)"], ["Dermal Fillers"], ["Thread Lift"], ["Skin Boosters"],
-        ["Anti-Aging Treatments"], ["Skin Tightening & Lifting"], ["Lip Pigmentation Treatment"], ["IV Glutathione"], ["Pre-Bridal & Pre-Wedding Treatment"], ["Celebrity Age Reversal"],
-      ] as Treatment[],
+      title: "Your first visit",
+      text: "Dr. Akshayaa asks about your history and examines your skin. She may also do a skin test or scalp check. She plans your treatment after this assessment.",
+    },
+    {
+      title: "When she involves the dermatologist",
+      text: "Dr. Akshayaa refers you to the dermatologist first for painful nodular or cystic acne, scalp infections such as tinea, psoriasis, red, itchy or irritated skin, lichenoid pigmentation, viral warts or any mole that looks unusual.",
+    },
+    {
+      title: "Caring for brown skin",
+      text: "Brown skin can darken after a treatment that is too strong. She chooses the strength of each treatment carefully and makes sun protection part of every plan.",
     },
   ],
-  plans: [
-    ["Hair Transplant"], ["Scalp Micropigmentation"], ["Facial Treatments"], ["Celebrity Facial (ZO Medical-Grade)"], ["Dermaplaning"],
-    ["Brow Enhancement", "(sometimes)"], ["Body Contouring"], ["Double Chin Reduction"], ["Lipolysis Treatment", "(supervises)"],
-  ] as Treatment[],
-  credentials: [
-    ["Primary degree", "BDS, Asan Memorial Dental College & Hospital"],
-    ["Registration", "Registration no. 25513"],
-    ["Cosmetology", "Certificate in Clinical Cosmetology, NCVTE India"],
-    ["Facial aesthetics", "Board certified in Facial Aesthetics, IEBDAC (International Education Board, Department of Aesthetics and Cosmetology)"],
-    ["Further training", "Master course in micropigmentation and semi-permanent make-up, Aesthetics Accreditation International (AZ, USA)"],
-    ["Experience", "Cosmetologist and clinical trainer at VCare; clinical cosmetology consultant at Selftune, S S Esthetics and AHAM Aesthetics"],
-    ["At Virtue since", "September 2026"],
-    ["Languages", "Tamil, English, Telugu"],
-    ["Online consultations", "Not offered yet"],
+  aftercare: [
+    "Use sunscreen every day.",
+    "Protect your skin barrier and avoid active ingredients unless advised to use them.",
+    "Come back for reviews or check in online so she can adjust your plan.",
   ],
-  cta: {
-    title: "Book a Consultation with Dr. Akshayaa JC",
-    text: "Please bring your current medicines, previous prescriptions and any recent test reports to your first visit.",
-  },
+  languages: ["Tamil", "English", "Telugu"],
+  hours: "10:30 am – 7:00 pm",
+  bring: "Your current medicines, previous prescriptions and any recent test reports",
 };
