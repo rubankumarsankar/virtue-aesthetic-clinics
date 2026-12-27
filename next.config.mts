@@ -4,18 +4,19 @@ const isDev = process.env.NODE_ENV !== "production";
 
 /**
  * Content-Security-Policy. Inline scripts stay allowed because pages are prerendered (nonces would force
- * every page to render per request) and the JSON-LD blocks are inline. The only third-party content is the
- * Google Maps embed. If you add Google Tag Manager or GA4 later, add their origins to script-src, img-src and
- * connect-src.
+ * every page to render per request) and the JSON-LD blocks are inline. Keep the Google tag permissions
+ * out of the admin panel.
  */
-const csp = [
+const tagManager = " https://www.googletagmanager.com";
+const analytics = `${tagManager} https://*.google-analytics.com`;
+const csp = (publicSite: boolean) => [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${publicSite ? tagManager : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${publicSite ? analytics : ""}`,
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
-  "frame-src https://maps.google.com https://www.google.com",
+  `connect-src 'self'${isDev ? " ws:" : ""}${publicSite ? analytics + " https://www.google.com" : ""}`,
+  `frame-src https://maps.google.com https://www.google.com${publicSite ? tagManager : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -23,7 +24,6 @@ const csp = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   // Browsers ignore HSTS on plain HTTP, so this only takes effect once the site is served over HTTPS.
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -48,7 +48,10 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 7,
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: [...securityHeaders, { key: "Content-Security-Policy", value: csp(true) }] },
+      { source: "/admin/:path*", headers: [{ key: "Content-Security-Policy", value: csp(false) }] },
+    ];
   },
   async redirects() {
     return [

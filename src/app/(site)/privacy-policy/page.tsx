@@ -8,7 +8,7 @@ import { publicClinic } from "@/lib/settings";
 
 const path = "/privacy-policy";
 /** Change this whenever the policy changes, e.g. when analytics or a new form is added. */
-const LAST_UPDATED = "24 December 2026";
+const LAST_UPDATED = "27 December 2026";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
@@ -82,9 +82,14 @@ export default async function PrivacyPolicyPage() {
             You can ask us to delete it sooner. Spam-protection records of IP addresses are cleared automatically.
           </p>
 
-          <h2>Cookies and the map</h2>
+          <h2>Analytics, cookies and the map</h2>
           <p>
-            This website does not use advertising or analytics cookies. The map on our <Link href="/contact">Contact page</Link> is
+            We use Google Tag Manager on public pages to measure how people use the site, including clicks on consultation
+            links and successful enquiry submissions. The tags we use may set cookies. Our tracking events do not include
+            the information you enter in the forms.
+          </p>
+          <p>
+            The map on our <Link href="/contact">Contact page</Link> is
             provided by Google Maps. When it loads, Google may receive your IP address and set its own cookies, as described in{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.
           </p>

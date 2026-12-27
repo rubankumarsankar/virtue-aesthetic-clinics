@@ -77,7 +77,7 @@ const slugOf = (link: string) => link.split("/").filter(Boolean).pop() ?? link;
 export function clinicSchema(services: readonly PublicService[], clinic: typeof import("@/data/site").clinic): Thing {
   const a = clinic.postalAddress;
   return compact({
-    "@type": ["MedicalClinic", "MedicalBusiness"],
+    "@type": ["LocalBusiness", "Organization", "MedicalClinic", "MedicalBusiness"],
     "@id": ids.clinic,
     name: clinic.name,
     url: absoluteUrl("/"),

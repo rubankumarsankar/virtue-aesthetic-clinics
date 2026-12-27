@@ -70,6 +70,6 @@ export async function GET() {
   ].filter((line): line is string => line !== null);
 
   return new Response(lines.join("\n"), {
-    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+    headers: { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" },
   });
 }
